@@ -1,0 +1,5 @@
+packageDir = '../../../../spiral/lib'
+packages = ['|core-', 'spiral-', '../../client-']
+modules = '''
+posted
+'''

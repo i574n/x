@@ -1,0 +1,21 @@
+packageDir = '../../../spiral/lib'
+packages = ['|core-', 'spiral-']
+modules = '''
+prelude
+paging
+glyphs
+defuse
+protocol
+splitter
+posts
+typed_codec
+feed_merge
+run_signals
+timeline_page
+reading
+cli
+fields
+oauth1
+wire
+transport
+'''
