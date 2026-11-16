@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# thread static =
     :< testing
 
@@ -76,7 +76,11 @@
 := asked (f : list string -> string) (x : ask) : pages_reply =
     x |> \ (base, bearer, id) => thread_bodies base bearer id |> replied f
 
+:~ thread_pages_of (x : ask) : pages_reply = asked bundle_of x
+
+:~ thread_ids_of (x : ask) : pages_reply = asked ids_text x
+
 := main () : i32 =
-    export "xc_thread_pages" ((\ x => asked bundle_of x) : ask -> pages_reply)
-    export "xc_thread_ids" ((\ x => asked ids_text x) : ask -> pages_reply)
+    export "xc_thread_pages" thread_pages_of
+    export "xc_thread_ids" thread_ids_of
     0i32

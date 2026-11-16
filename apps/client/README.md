@@ -209,8 +209,8 @@ xc timeline --following loner --max-following all
 ```text
 xc: 3 API requests, 3 posts read, 3 shown
 xc: home timeline of @loner from 0 followed accounts
-2026-10-17 05:00  @loner  c1 1/1 ///- --package .. :# checks static =     :< testing  [0 replies, 0 reposts, 0 likes]
-2026-10-16 05:00  @loner  c1 1/1 ///- --package .. :# checks static =     :< testing  [0 replies, 0 reposts, 0 likes]
+2026-10-17 05:00  @loner  c1 1/1 ///- --package . :# checks static =     :< testing  [0 replies, 0 reposts, 0 likes]
+2026-10-16 05:00  @loner  c1 1/1 ///- --package . :# checks static =     :< testing  [0 replies, 0 reposts, 0 likes]
 2026-10-15 06:00  @loner  nobody to follow yet  [0 replies, 0 reposts, 0 likes]
 ```
 
@@ -337,7 +337,8 @@ xc: 2 API requests
 := digit_at (i : i32) (text : string) : i32 =
     "0123456789" |> sm'::index_of (sm'::slice i i text)
 :~ ^ digits (text : string) (i : i32) (n : i32) : option i32 =
-    ? i >= sm'::length text ?> Some n
+    ? i >= sm'::length text
+    ?> Some n
     |:
         := d = digit_at i text
         ? d < 0 || n > 100000000 ?> None |: digits text (i + 1) (n * 10 + d)
@@ -491,9 +492,9 @@ xc post-thread --dry-run checks/checks.spi
 ```
 
 ```text
---- post 1 of 9, weight 58
+--- post 1 of 9, weight 57
 c1 1/1
-///- --package ..
+///- --package .
 :# checks static =
     :< testing
 --- post 2 of 9, weight 41
@@ -581,7 +582,7 @@ xc thread 9003
 
 ```text
 xc: 2 API requests
-///- --package ..
+///- --package .
 :# checks static =
     :< testing
 :< sm'_operators
@@ -912,7 +913,7 @@ top-level definition fits one 280-weight cell. Crates exchange strings, numbers 
 | `xc_token` | `token/token.spi` | OAuth 2.0 token renewal and the in-place env file rewrite (`xc refresh`) |
 | `xc` | `xc/xc.spi` | entry: environment, credentials, the order of calls, exit codes, output |
 
-Every crate entry is a Cells notebook too: `///- --package ..` puts them in this package, Cells skips the export cell by
+Every crate entry is a Cells notebook too, and its own Spiral package: `///- --package .` with a `package.spiproj` and `spiral.toml` that list the crate's module and this package (`../../client-`) for the shared modules. Cells skips the export cell by
 its shape (an entry that only registers exports), and their tests cover the pure functions; `build.ps1` runs them with
 the shared modules. Tests: the test blocks of `paging`, `glyphs`, `protocol`, `splitter` and `reading` run on both Rust
 (with the `unicode-segmentation` and `unicode-normalization` crates) and Gleam, and must print the same, which is how

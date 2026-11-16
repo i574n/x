@@ -300,13 +300,13 @@
 
 := replies_to (w : world) (id : post_id) : i32 = w::frames |> keep (replies_here id) |> listm::length
 
-:= tally_count (r : replay) (cell : cell_id) : i32 =
-    r::tallies
-    |> keep \ (t : tally) => t::post_id = cell_text cell
-    |> spread \ (t : tally) => t::users
+:= liker_count (r : replay) (cell : cell_id) : i32 =
+    r::likes
+    |> keep \ (t : post_likes) => t::post_id = cell_text cell
+    |> spread \ (t : post_likes) => t::users
     |> listm::length
 
-:= likes_for_cell (r : replay) (f : posted_frame) : i32 = ? f::k <> 1 ?> 0 |: tally_count r f::cell
+:= likes_for_cell (r : replay) (f : posted_frame) : i32 = ? f::k <> 1 ?> 0 |: liker_count r f::cell
 
 := metrics_json (w : world) (r : replay) (f : posted_frame) : string =
     laid_out

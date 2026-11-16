@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# args static =
     :< testing
 
@@ -45,7 +45,18 @@
     := f = fields_for [ "post-thread"; "--dry-run"; path ]
     sm'::obj_to_string f::kind ++# " " ++# f::payload |> _assert_eq "8 a.spi"
 
+:== parsed_shape = i32 * string * bool * string * i32 * i32 * i32 * i32 * string * string * bool * bool * i32 * bool * bool
+
+:~ shaped (f : command_fields) : parsed_shape =
+    := s = f::selection
+    := w = f::window
+    f::kind, f::payload, s::following, s::usernames, s::max_results, s::limit, s::per_author, s::cap, w::since, w::until, w::no_replies, w::no_reposts, w::depth, w::hints, w::json
+
+:~ parsed_tuple () : parsed_shape = shaped (parsed_fields ())
+
+:~ usage_text () : string = usage ()
+
 := main () : i32 =
-    export "xc_parse_os_args" ((\ () => parsed_fields ()) : () -> command_fields)
-    export "xc_usage" ((\ () => usage ()) : () -> string)
+    export "xc_parse_os_args" parsed_tuple
+    export "xc_usage" usage_text
     0i32

@@ -1,435 +1,20 @@
 import gleam/dict
-import gleam/int
-import xsim_frames/types.{type Uh3, type Us2, type Us17, type Us18, type Us16, type Uh15, type Us30, type Us45, type Uh28, type Us47, type Us61, Uh15Cons, Uh15Nil, Uh28Cons, Uh3Cons, Uh3Nil, Us16Content, Us16Reaction, Us16Revision, Us17Framed, Us17Posted, Us18Deleted, Us18Edited, Us18FrameEdited, Us19Liked, Us19Unliked, Us2None, Us2Some, Us30EvictAfter, Us30EvictNow, Us30NoEviction, Us3None, Us3Some, Us46CancelTask, Us47Applied, Us47Waiting, Us48Error, Us48Ok, Us49None, Us49Some, Us52Error, Us52Ok, Us53None, Us53Some, Us54Error, Us54Ok, Us55None, Us55Some, Us56Error, Us56Ok, Us57Error, Us57Ok, Us58None, Us58Some, Us59Error, Us59Ok, Us60None, Us60Some, Us61Error, Us61Ok}
-import xsim_frames/part1.{method18, spiral_wrap_signed}
-import xsim_frames/part2.{delimited_21}
-import xsim_frames/part8.{restored_text_226}
-import xsim_frames/part9.{closure43, closure44, method245, method246, method249, method253, method254, method256, method257, method258, method259, method263, method264, method265, method266, rekeyed_255}
+import gleam/erlang/atom
+import gleam/erlang/process
+import gleam/list
+import gleam/result
+import xsim_frames/types.{type Uh3, type Us2, type Uh15, type Us30, type Us45, type Uh28, type Us62, Uh13Cons, Uh13Nil, Uh15Cons, Uh15Nil, Uh28Cons, Uh28Nil, Uh3Cons, Uh3Nil, Us2None, Us2Some, Us30EvictAfter, Us30EvictNow, Us30NoEviction, Us3None, Us3Some, Us46CancelTask, Us46StartTask, Us52Error, Us52Ok, Us53None, Us53Some, Us54Error, Us54Ok, Us55None, Us55Some, Us56Error, Us56Ok, Us59Error, Us59Ok, Us60None, Us60Some, Us61Error, Us61Ok, Us62Error, Us62Ok, Us63None, Us63Some, Us64None, Us64Some, Us65Got, Us65TimedOut}
+import xsim_frames/part1.{dictm_term_sorted, erlang_term_apply, erlang_term_coerce, spiral_wrap_signed}
+import xsim_frames/part2.{method18}
+import xsim_frames/part9.{delivered_240, method252, method253, method255, method256, method257, method258, method259, method260, method264, method265, method272, method273}
 
-pub fn closure59(capt: #(String, Int, Int, Int, String)) -> fn(String) -> Us16 {
-    fn (v5) {
-        let #(v0, _v1, _v2, _v3, _v4) = capt
-        let v6 = Us18Edited(v0, v5)
-        Us16Revision(v6)
-    }
-}
-
-pub fn closure60(capt: Nil) -> fn(#(Int, Int, Int, Int)) -> #(Int, Int, Int, Int) {
-    fn (dom) {
-        let #(v0, v1, v2, v3) = dom
-        let v4 = spiral_wrap_signed(v1 + 1, 32)
-        #(v0, v4, v2, v3)
-    }
-}
-
-pub fn frame_edit_gathered_268(v0: Int, v1: String, v2: Int, v3: Int, v4: Int, v5: String, v6: dict.Dict(Int, Nil), v7: Uh15, v8: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v9: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v10: dict.Dict(String, String), v11: dict.Dict(String, Uh3), v12: dict.Dict(String, dict.Dict(String, Nil)), v13: dict.Dict(String, #(Int, Bool)), v14: dict.Dict(String, Nil), v15: Int, v16: Int, v17: Int, v18: Int) -> Us47 {
-    let v19 = { "edit\n" } <> { v1 }
-    let v20 = { v19 } <> { "\n" }
-    let v21 = int.to_string(v2)
-    let v22 = { v20 } <> { v21 }
-    let v23 = closure59(#(v1, v2, v3, v4, v5))
-    let v24 = closure60(Nil)
-    frame_gathered_244(v22, v0, v3, v4, v5, v23, v24, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18)
-}
-
-pub fn revision_applied_267(v0: Int, v1: Us18, v2: dict.Dict(Int, Nil), v3: Uh15, v4: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v5: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v6: dict.Dict(String, String), v7: dict.Dict(String, Uh3), v8: dict.Dict(String, dict.Dict(String, Nil)), v9: dict.Dict(String, #(Int, Bool)), v10: dict.Dict(String, Nil), v11: Int, v12: Int, v13: Int, v14: Int) -> Us47 {
-    case v1  {
-        Us18Deleted(v56) -> {
-            let v57 = dict.get(v5, v56)
-            let v58 = method256()
-            let v59 = method257()
-            let v60 = case v57 { Ok(x) -> v58(x) Error(x) -> v59(x) }
-            let v67 =
-                case v60  {
-                    Us54Error -> Us55None
-                    Us54Ok(v61, v62, v63) -> Us55Some(v61, v62, v63)
-                }
-            case v67  {
-                Us55None -> Us47Waiting
-                Us55Some(v68, v69, v70) -> {
-                    let v71 = dict.insert(v5, v56, #(v68, v69, True))
-                    let v72 = dict.insert(v10, v56, Nil)
-                    Us47Applied(v2, v3, v4, v71, v6, v7, v8, v9, v72, v11, v12, v13, v14)
-                }
-            }
-        }
-        Us18Edited(v15, v16) -> {
-            let v17 = dict.get(v5, v15)
-            let v18 = method256()
-            let v19 = method257()
-            let v20 = case v17 { Ok(x) -> v18(x) Error(x) -> v19(x) }
-            let v27 =
-                case v20  {
-                    Us54Error -> Us55None
-                    Us54Ok(v21, v22, v23) -> Us55Some(v21, v22, v23)
-                }
-            case v27  {
-                Us55None -> Us47Waiting
-                Us55Some(v28, v29, v30) -> {
-                    let v31 = dict.insert(v29, v0, v16)
-                    let v32 = dict.insert(v5, v15, #(v28, v31, v30))
-                    let #(v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45) = rekeyed_255(v15, v2, v3, v4, v32, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-                    Us47Applied(v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45)
-                }
-            }
-        }
-        Us18FrameEdited(v50, v51, v52, v53, v54) -> frame_edit_gathered_268(v0, v50, v51, v52, v53, v54, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-    }
-}
-
-pub fn frame_done_248(v0: String, v1: dict.Dict(Int, #(Int, Int, String)), v2: Int, v3: fn(String) -> Us16, v4: fn(#(Int, Int, Int, Int)) -> #(Int, Int, Int, Int), v5: dict.Dict(Int, Nil), v6: Uh15, v7: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v8: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v9: dict.Dict(String, String), v10: dict.Dict(String, Uh3), v11: dict.Dict(String, dict.Dict(String, Nil)), v12: dict.Dict(String, #(Int, Bool)), v13: dict.Dict(String, Nil), v14: Int, v15: Int, v16: Int, v17: Int) -> Us47 {
-    let v18 = dict.size(v1)
-    let v20 = method249(v18, v1, 0)
-    let v22 = delimited_21("", v20)
-    let v23 = restored_text_226(v22)
-    let v24 = v3(v23)
-    let v25 = dict.delete(v7, v0)
-    let #(v26, v27, v28, v29) = v4(#(v14, v15, v16, v17))
-    completed_252(v2, v24, v5, v6, v25, v8, v9, v10, v11, v12, v13, v26, v27, v28, v29)
-}
-
-pub fn frame_step_247(v0: String, v1: dict.Dict(Int, #(Int, Int, String)), v2: Int, _v3: Int, v4: Int, _v5: String, v6: fn(String) -> Us16, v7: fn(#(Int, Int, Int, Int)) -> #(Int, Int, Int, Int), v8: dict.Dict(Int, Nil), v9: Uh15, v10: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v11: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v12: dict.Dict(String, String), v13: dict.Dict(String, Uh3), v14: dict.Dict(String, dict.Dict(String, Nil)), v15: dict.Dict(String, #(Int, Bool)), v16: dict.Dict(String, Nil), v17: Int, v18: Int, v19: Int, v20: Int) -> Us47 {
-    let v21 = dict.size(v1)
-    let v22 = v21 == v4
-    case v22 {
-        True -> frame_done_248(v0, v1, v2, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20)
-        False -> {
-            let v24 = dict.insert(v10, v0, #(v1, v2))
-            Us47Applied(v8, v9, v24, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20)
-        }
-    }
-}
-
-pub fn frame_gathered_244(v0: String, v1: Int, v2: Int, v3: Int, v4: String, v5: fn(String) -> Us16, v6: fn(#(Int, Int, Int, Int)) -> #(Int, Int, Int, Int), v7: dict.Dict(Int, Nil), v8: Uh15, v9: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v10: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v11: dict.Dict(String, String), v12: dict.Dict(String, Uh3), v13: dict.Dict(String, dict.Dict(String, Nil)), v14: dict.Dict(String, #(Int, Bool)), v15: dict.Dict(String, Nil), v16: Int, v17: Int, v18: Int, v19: Int) -> Us47 {
-    let v20 = dict.get(v9, v0)
-    let v21 = method245()
-    let v22 = method246()
-    let v23 = case v20 { Ok(x) -> v21(x) Error(x) -> v22(x) }
-    let v29 =
-        case v23  {
-            Us48Error -> Us49None
-            Us48Ok(v24, v25) -> Us49Some(v24, v25)
-        }
-    let #(v35, v36) =
-        case v29  {
-            Us49Some(v30, v31) -> #(v30, v31)
-            _ -> {
-                let #(v33, v34) =
-                    case v29  {
-                        Us49None -> {
-                            let v32 = dict.new()
-                            #(v32, v1)
-                        }
-                        _ -> panic as "spiral: union case ruled out by partial evaluation"
-                    }
-                #(v33, v34)
-            }
-        }
-    let v37 = dict.insert(v35, v2, #(v2, v3, v4))
-    let v38 = v1 < v36
-    let v39 =
-        case v38 {
-            True -> v1
-            False -> v36
-        }
-    frame_step_247(v0, v37, v39, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19)
-}
-
-pub fn content_applied_243(v0: Int, v1: Us17, v2: dict.Dict(Int, Nil), v3: Uh15, v4: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v5: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v6: dict.Dict(String, String), v7: dict.Dict(String, Uh3), v8: dict.Dict(String, dict.Dict(String, Nil)), v9: dict.Dict(String, #(Int, Bool)), v10: dict.Dict(String, Nil), v11: Int, v12: Int, v13: Int, v14: Int) -> Us47 {
-    case v1  {
-        Us17Framed(v76, v77, v78, v79, v80) -> {
-            let v81 = { "post\n" } <> { v76 }
-            let v82 = closure43(#(v76, v77, v78, v79, v80))
-            let v83 = closure44(Nil)
-            frame_gathered_244(v81, v0, v78, v79, v80, v82, v83, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-        }
-        Us17Posted(v15, v16, v17) -> {
-            case v16  {
-                Us2Some(v18) -> {
-                    let v19 = dict.has_key(v5, v18)
-                    let v20 = v19 == False
-                    case v20 {
-                        True -> Us47Waiting
-                        False -> {
-                            let v22 = dict.new()
-                            let v23 = dict.insert(v22, v0, v17)
-                            let v24 = dict.insert(v5, v15, #(v16, v23, False))
-                            let v25 = dict.get(v7, v18)
-                            let v26 = method253()
-                            let v27 = method254()
-                            let v28 = case v25 { Ok(x) -> v26(x) Error(x) -> v27(x) }
-                            let v33 =
-                                case v28  {
-                                    Us52Error -> Us53None
-                                    Us52Ok(v29) -> Us53Some(v29)
-                                }
-                            let v37 =
-                                case v33  {
-                                    Us53None -> Uh3Nil
-                                    Us53Some(v34) -> v34
-                                }
-                            let v38 = Uh3Cons(v15, v37)
-                            let v39 = dict.insert(v7, v18, v38)
-                            let #(v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52) = rekeyed_255(v15, v2, v3, v4, v24, v6, v39, v8, v9, v10, v11, v12, v13, v14)
-                            Us47Applied(v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52)
-                        }
-                    }
-                }
-                _ -> {
-                    let v55 = dict.new()
-                    let v56 = dict.insert(v55, v0, v17)
-                    let v57 = dict.insert(v5, v15, #(v16, v56, False))
-                    let #(v58, v59, v60) =
-                        case v16  {
-                            Us2None -> #(v57, v6, v7)
-                            _ -> panic as "spiral: union case ruled out by partial evaluation"
-                        }
-                    let #(v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73) = rekeyed_255(v15, v2, v3, v4, v58, v59, v60, v8, v9, v10, v11, v12, v13, v14)
-                    Us47Applied(v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73)
-                }
-            }
-        }
-    }
-}
-
-pub fn applied_event_242(v0: Int, v1: Us16, v2: dict.Dict(Int, Nil), v3: Uh15, v4: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v5: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v6: dict.Dict(String, String), v7: dict.Dict(String, Uh3), v8: dict.Dict(String, dict.Dict(String, Nil)), v9: dict.Dict(String, #(Int, Bool)), v10: dict.Dict(String, Nil), v11: Int, v12: Int, v13: Int, v14: Int) -> Us47 {
-    case v1  {
-        Us16Content(v15) -> content_applied_243(v0, v15, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-        Us16Reaction(v19) -> {
-            case v19  {
-                Us19Liked(v20, v21) -> {
-                    let v22 = dict.has_key(v5, v20)
-                    let v23 = v22 == False
-                    case v23 {
-                        True -> Us47Waiting
-                        False -> {
-                            let v25 = { v20 } <> { "\n" }
-                            let v26 = { v25 } <> { v21 }
-                            let v27 = dict.get(v9, v26)
-                            let v28 = method263()
-                            let v29 = method264()
-                            let v30 = case v27 { Ok(x) -> v28(x) Error(x) -> v29(x) }
-                            let v36 =
-                                case v30  {
-                                    Us57Error -> Us58None
-                                    Us57Ok(v31, v32) -> Us58Some(v31, v32)
-                                }
-                            let v41 =
-                                case v36  {
-                                    Us58None -> False
-                                    Us58Some(v37, v38) -> {
-                                        v37 > v0
-                                    }
-                                }
-                            case v41 {
-                                True -> Us47Applied(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-                                False -> {
-                                    let v43 = dict.new()
-                                    let v44 = dict.get(v8, v20)
-                                    let v45 = method265()
-                                    let v46 = method266()
-                                    let v47 = case v44 { Ok(x) -> v45(x) Error(x) -> v46(x) }
-                                    let v52 =
-                                        case v47  {
-                                            Us59Error -> Us60None
-                                            Us59Ok(v48) -> Us60Some(v48)
-                                        }
-                                    let v55 =
-                                        case v52  {
-                                            Us60None -> v43
-                                            Us60Some(v53) -> v53
-                                        }
-                                    let v56 = dict.insert(v55, v21, Nil)
-                                    let v57 = dict.insert(v8, v20, v56)
-                                    let v58 = dict.insert(v9, v26, #(v0, True))
-                                    let v59 = dict.insert(v10, v20, Nil)
-                                    Us47Applied(v2, v3, v4, v5, v6, v7, v57, v58, v59, v11, v12, v13, v14)
-                                }
-                            }
-                        }
-                    }
-                }
-                Us19Unliked(v63, v64) -> {
-                    let v65 = dict.has_key(v5, v63)
-                    let v66 = v65 == False
-                    case v66 {
-                        True -> Us47Waiting
-                        False -> {
-                            let v68 = { v63 } <> { "\n" }
-                            let v69 = { v68 } <> { v64 }
-                            let v70 = dict.get(v9, v69)
-                            let v71 = method263()
-                            let v72 = method264()
-                            let v73 = case v70 { Ok(x) -> v71(x) Error(x) -> v72(x) }
-                            let v79 =
-                                case v73  {
-                                    Us57Error -> Us58None
-                                    Us57Ok(v74, v75) -> Us58Some(v74, v75)
-                                }
-                            let v84 =
-                                case v79  {
-                                    Us58None -> False
-                                    Us58Some(v80, v81) -> {
-                                        v80 > v0
-                                    }
-                                }
-                            case v84 {
-                                True -> Us47Applied(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-                                False -> {
-                                    let v86 = dict.new()
-                                    let v87 = dict.get(v8, v63)
-                                    let v88 = method265()
-                                    let v89 = method266()
-                                    let v90 = case v87 { Ok(x) -> v88(x) Error(x) -> v89(x) }
-                                    let v95 =
-                                        case v90  {
-                                            Us59Error -> Us60None
-                                            Us59Ok(v91) -> Us60Some(v91)
-                                        }
-                                    let v98 =
-                                        case v95  {
-                                            Us60None -> v86
-                                            Us60Some(v96) -> v96
-                                        }
-                                    let v99 = dict.delete(v98, v64)
-                                    let v100 = dict.insert(v8, v63, v99)
-                                    let v101 = dict.insert(v9, v69, #(v0, False))
-                                    let v102 = dict.insert(v10, v63, Nil)
-                                    Us47Applied(v2, v3, v4, v5, v6, v7, v100, v101, v102, v11, v12, v13, v14)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        Us16Revision(v17) -> revision_applied_267(v0, v17, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-    }
-}
-
-pub fn completed_252(v0: Int, v1: Us16, v2: dict.Dict(Int, Nil), v3: Uh15, v4: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v5: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v6: dict.Dict(String, String), v7: dict.Dict(String, Uh3), v8: dict.Dict(String, dict.Dict(String, Nil)), v9: dict.Dict(String, #(Int, Bool)), v10: dict.Dict(String, Nil), v11: Int, v12: Int, v13: Int, v14: Int) -> Us47 {
-    let v15 = applied_event_242(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
-    case v15  {
-        Us47Applied(v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28) -> Us47Applied(v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28)
-        Us47Waiting -> {
-            let v30 = spiral_wrap_signed(v14 + 1, 32)
-            let v31 = Uh15Cons(v0, v1, v3)
-            Us47Applied(v2, v31, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30)
-        }
-    }
-}
-
-pub fn method271(v0: Int, v1: Uh15, v2: Uh15) -> Uh15 {
-    case v1  {
-        Uh15Cons(v3, v4, v5) -> {
-            let v6 = method271(v0, v5, v2)
-            let v7 = v3 != v0
-            case v7 {
-                True -> Uh15Cons(v3, v4, v6)
-                False -> v6
-            }
-        }
-        Uh15Nil -> v2
-    }
-}
-
-pub fn drained_269(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v3: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v4: dict.Dict(String, String), v5: dict.Dict(String, Uh3), v6: dict.Dict(String, dict.Dict(String, Nil)), v7: dict.Dict(String, #(Int, Bool)), v8: dict.Dict(String, Nil), v9: Int, v10: Int, v11: Int, v12: Int) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int) {
-    let #(v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25) = drained_from_270(v1, v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12)
-    #(v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25)
-}
-
-pub fn drained_from_270(v0: Uh15, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v4: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v5: dict.Dict(String, String), v6: dict.Dict(String, Uh3), v7: dict.Dict(String, dict.Dict(String, Nil)), v8: dict.Dict(String, #(Int, Bool)), v9: dict.Dict(String, Nil), v10: Int, v11: Int, v12: Int, v13: Int) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int) {
-    let #(v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110) =
-        case v0  {
-            Uh15Nil -> #(v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13)
-            _ -> {
-                let #(v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97) =
-                    case v0  {
-                        Uh15Cons(v14, v15, v16) -> {
-                            let v17 = applied_event_242(v14, v15, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13)
-                            case v17  {
-                                Us47Applied(v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30) -> {
-                                    let v32 = method271(v14, v19, Uh15Nil)
-                                    drained_269(v18, v32, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30)
-                                }
-                                _ -> {
-                                    let #(v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71) =
-                                        case v17  {
-                                            Us47Waiting -> drained_from_270(v16, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13)
-                                            _ -> panic as "spiral: union case ruled out by partial evaluation"
-                                        }
-                                    #(v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71)
-                                }
-                            }
-                        }
-                        _ -> panic as "spiral: union case ruled out by partial evaluation"
-                    }
-                #(v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97)
-            }
-        }
-    #(v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110)
-}
-
-pub fn delivered_241(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v3: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v4: dict.Dict(String, String), v5: dict.Dict(String, Uh3), v6: dict.Dict(String, dict.Dict(String, Nil)), v7: dict.Dict(String, #(Int, Bool)), v8: dict.Dict(String, Nil), v9: Int, v10: Int, v11: Int, v12: Int, v13: Int, v14: Us16) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int) {
-    let v15 = dict.has_key(v0, v13)
-    let #(v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85) =
-        case v15 {
-            True -> {
-                let v16 = spiral_wrap_signed(v11 + 1, 32)
-                #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v16, v12)
-            }
-            False -> {
-                let v17 = dict.insert(v0, v13, Nil)
-                let v18 = applied_event_242(v13, v14, v17, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12)
-                let #(v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72) =
-                    case v18  {
-                        Us47Applied(v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31) -> drained_269(v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31)
-                        _ -> {
-                            let #(v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59) =
-                                case v18  {
-                                    Us47Waiting -> {
-                                        let v45 = spiral_wrap_signed(v12 + 1, 32)
-                                        let v46 = Uh15Cons(v13, v14, v1)
-                                        #(v17, v46, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v45)
-                                    }
-                                    _ -> panic as "spiral: union case ruled out by partial evaluation"
-                                }
-                            #(v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59)
-                        }
-                    }
-                #(v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72)
-            }
-        }
-    #(v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85)
-}
-
-pub fn ok_c61(capt: Nil) -> fn(Int) -> Us61 {
-    fn (v0) {
-        Us61Ok(v0)
-    }
-}
-
-pub fn method273() -> fn(Int) -> Us61 {
-    ok_c61(Nil)
-}
-
-pub fn error_c62(capt: Nil) -> fn(Nil) -> Us61 {
-    fn (dom) {
-        Us61Error
-    }
-}
-
-pub fn method274() -> fn(Nil) -> Us61 {
-    error_c62(Nil)
-}
-
-pub fn method272(v0: dict.Dict(String, Int), v1: Int, v2: Uh3, v3: Uh3) -> Uh3 {
+pub fn method271(v0: dict.Dict(String, Int), v1: Int, v2: Uh3, v3: Uh3) -> Uh3 {
     case v2  {
         Uh3Cons(v4, v5) -> {
-            let v6 = method272(v0, v1, v5, v3)
+            let v6 = method271(v0, v1, v5, v3)
             let v7 = dict.get(v0, v4)
-            let v8 = method273()
-            let v9 = method274()
+            let v8 = method272()
+            let v9 = method273()
             let v10 = case v7 { Ok(x) -> v8(x) Error(x) -> v9(x) }
             let v15 =
                 case v10  {
@@ -451,17 +36,17 @@ pub fn method272(v0: dict.Dict(String, Int), v1: Int, v2: Uh3, v3: Uh3) -> Uh3 {
     }
 }
 
-pub fn method275(v0: Uh3, v1: dict.Dict(String, Int)) -> dict.Dict(String, Int) {
+pub fn method274(v0: Uh3, v1: dict.Dict(String, Int)) -> dict.Dict(String, Int) {
     case v0  {
         Uh3Cons(v2, v3) -> {
             let v4 = dict.delete(v1, v2)
-            method275(v3, v4)
+            method274(v3, v4)
         }
         Uh3Nil -> v1
     }
 }
 
-pub fn method276(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v4: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v5: dict.Dict(String, String), v6: dict.Dict(String, Uh3), v7: dict.Dict(String, dict.Dict(String, Nil)), v8: dict.Dict(String, #(Int, Bool)), v9: dict.Dict(String, Nil), v10: Int, v11: Int, v12: Int, v13: Int, v14: dict.Dict(String, Uh3), v15: Uh3, v16: dict.Dict(String, #(Us45, String)), v17: dict.Dict(String, Int), v18: dict.Dict(String, String), v19: dict.Dict(String, String), v20: dict.Dict(String, Int), v21: Int, v22: dict.Dict(String, Int), v23: dict.Dict(String, Int), v24: dict.Dict(String, Int), v25: Int, v26: Int, v27: Int, v28: Int, v29: Int, v30: dict.Dict(String, #(String, Us45, String)), v31: Bool, v32: Bool, v33: Us30, v34: Bool, v35: Int, v36: Uh28) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28) {
+pub fn method275(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v4: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v5: dict.Dict(String, String), v6: dict.Dict(String, Uh3), v7: dict.Dict(String, dict.Dict(String, Nil)), v8: dict.Dict(String, #(Int, Bool)), v9: dict.Dict(String, Nil), v10: Int, v11: Int, v12: Int, v13: Int, v14: dict.Dict(String, Uh3), v15: Uh3, v16: dict.Dict(String, #(Us45, String)), v17: dict.Dict(String, Int), v18: dict.Dict(String, String), v19: dict.Dict(String, String), v20: dict.Dict(String, Int), v21: Int, v22: dict.Dict(String, Int), v23: dict.Dict(String, Int), v24: dict.Dict(String, Int), v25: Int, v26: Int, v27: Int, v28: Int, v29: Int, v30: dict.Dict(String, #(String, Us45, String)), v31: Bool, v32: Bool, v33: Us30, v34: Bool, v35: Int, v36: Uh28) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28) {
     let #(v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211, v212, v213, v214, v215, v216, v217, v218, v219, v220, v221, v222, v223, v224, v225, v226, v227, v228, v229, v230, v231, v232, v233, v234, v235, v236) =
         case v0  {
             Uh3Cons(v37, v38) -> {
@@ -478,8 +63,8 @@ pub fn method276(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                     False -> {
                                         let v42 = dict.delete(v16, v37)
                                         let v43 = dict.get(v24, v37)
-                                        let v44 = method273()
-                                        let v45 = method274()
+                                        let v44 = method272()
+                                        let v45 = method273()
                                         let v46 = case v43 { Ok(x) -> v44(x) Error(x) -> v45(x) }
                                         let v51 =
                                             case v46  {
@@ -499,7 +84,7 @@ pub fn method276(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                             #(v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92)
                         }
                     }
-                method276(v38, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127, v128)
+                method275(v38, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127, v128)
             }
             _ -> {
                 let #(v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178, v179, v180, v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194, v195, v196, v197, v198, v199, v200) =
@@ -513,10 +98,10 @@ pub fn method276(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
     #(v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211, v212, v213, v214, v215, v216, v217, v218, v219, v220, v221, v222, v223, v224, v225, v226, v227, v228, v229, v230, v231, v232, v233, v234, v235, v236)
 }
 
-pub fn method278(v0: String, v1: Uh3, v2: Uh3) -> Uh3 {
+pub fn method277(v0: String, v1: Uh3, v2: Uh3) -> Uh3 {
     case v1  {
         Uh3Cons(v3, v4) -> {
-            let v5 = method278(v0, v4, v2)
+            let v5 = method277(v0, v4, v2)
             let v6 = v3 != v0
             case v6 {
                 True -> Uh3Cons(v3, v5)
@@ -534,19 +119,19 @@ pub fn closure63(capt: #(String)) -> fn(String) -> Bool {
     }
 }
 
-pub fn method279(v0: String) -> fn(String) -> Bool {
+pub fn method278(v0: String) -> fn(String) -> Bool {
     closure63(#(v0))
 }
 
-pub fn method280(v0: String, v1: fn(String) -> Bool, v2: Uh3) -> Bool {
+pub fn method279(v0: String, v1: fn(String) -> Bool, v2: Uh3) -> Bool {
     case v2  {
         Uh3Cons(v3, v4) -> {
             let v5 = v1(v3)
             case v5 {
                 True -> True
                 False -> {
-                    let v6 = method279(v0)
-                    method280(v0, v6, v4)
+                    let v6 = method278(v0)
+                    method279(v0, v6, v4)
                 }
             }
         }
@@ -554,13 +139,13 @@ pub fn method280(v0: String, v1: fn(String) -> Bool, v2: Uh3) -> Bool {
     }
 }
 
-pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v4: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v5: dict.Dict(String, String), v6: dict.Dict(String, Uh3), v7: dict.Dict(String, dict.Dict(String, Nil)), v8: dict.Dict(String, #(Int, Bool)), v9: dict.Dict(String, Nil), v10: Int, v11: Int, v12: Int, v13: Int, v14: dict.Dict(String, Uh3), v15: Uh3, v16: dict.Dict(String, #(Us45, String)), v17: dict.Dict(String, Int), v18: dict.Dict(String, String), v19: dict.Dict(String, String), v20: dict.Dict(String, Int), v21: Int, v22: dict.Dict(String, Int), v23: dict.Dict(String, Int), v24: dict.Dict(String, Int), v25: Int, v26: Int, v27: Int, v28: Int, v29: Int, v30: dict.Dict(String, #(String, Us45, String)), v31: Bool, v32: Bool, v33: Us30, v34: Bool, v35: Int, v36: Uh28) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28) {
+pub fn method276(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v4: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v5: dict.Dict(String, String), v6: dict.Dict(String, Uh3), v7: dict.Dict(String, dict.Dict(String, Nil)), v8: dict.Dict(String, #(Int, Bool)), v9: dict.Dict(String, Nil), v10: Int, v11: Int, v12: Int, v13: Int, v14: dict.Dict(String, Uh3), v15: Uh3, v16: dict.Dict(String, #(Us45, String)), v17: dict.Dict(String, Int), v18: dict.Dict(String, String), v19: dict.Dict(String, String), v20: dict.Dict(String, Int), v21: Int, v22: dict.Dict(String, Int), v23: dict.Dict(String, Int), v24: dict.Dict(String, Int), v25: Int, v26: Int, v27: Int, v28: Int, v29: Int, v30: dict.Dict(String, #(String, Us45, String)), v31: Bool, v32: Bool, v33: Us30, v34: Bool, v35: Int, v36: Uh28) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28) {
     let #(v814, v815, v816, v817, v818, v819, v820, v821, v822, v823, v824, v825, v826, v827, v828, v829, v830, v831, v832, v833, v834, v835, v836, v837, v838, v839, v840, v841, v842, v843, v844, v845, v846, v847, v848, v849) =
         case v0  {
             Uh3Cons(v37, v38) -> {
                 let v39 = dict.get(v18, v37)
-                let v40 = method258()
-                let v41 = method259()
+                let v40 = method257()
+                let v41 = method258()
                 let v42 = case v39 { Ok(x) -> v40(x) Error(x) -> v41(x) }
                 let v47 =
                     case v42  {
@@ -568,8 +153,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                         Us56Ok(v43) -> Us2Some(v43)
                     }
                 let v48 = dict.get(v7, v37)
-                let v49 = method265()
-                let v50 = method266()
+                let v49 = method264()
+                let v50 = method265()
                 let v51 = case v48 { Ok(x) -> v49(x) Error(x) -> v50(x) }
                 let v56 =
                     case v51  {
@@ -577,8 +162,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                         Us59Ok(v52) -> Us60Some(v52)
                     }
                 let v57 = dict.get(v4, v37)
-                let v58 = method256()
-                let v59 = method257()
+                let v58 = method255()
+                let v59 = method256()
                 let v60 = case v57 { Ok(x) -> v58(x) Error(x) -> v59(x) }
                 let v67 =
                     case v60  {
@@ -602,8 +187,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                     case v75 {
                                         True -> {
                                             let v76 = dict.get(v5, v37)
-                                            let v77 = method258()
-                                            let v78 = method259()
+                                            let v77 = method257()
+                                            let v78 = method258()
                                             let v79 = case v76 { Ok(x) -> v77(x) Error(x) -> v78(x) }
                                             case v79  {
                                                 Us56Error -> Us2None
@@ -661,8 +246,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                 case v47  {
                                     Us2Some(v107) -> {
                                         let v108 = dict.get(v104, v107)
-                                        let v109 = method273()
-                                        let v110 = method274()
+                                        let v109 = method272()
+                                        let v110 = method273()
                                         let v111 = case v108 { Ok(x) -> v109(x) Error(x) -> v110(x) }
                                         let v116 =
                                             case v111  {
@@ -683,7 +268,7 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                             }
                                             False -> {
                                                 let v124 = dict.delete(v104, v107)
-                                                let v126 = method278(v107, v15, Uh3Nil)
+                                                let v126 = method277(v107, v15, Uh3Nil)
                                                 let #(v255, v256, v257, v258, v259, v260, v261, v262, v263, v264, v265, v266, v267, v268, v269, v270, v271, v272, v273, v274, v275, v276, v277, v278, v279, v280, v281, v282, v283, v284, v285, v286, v287, v288, v289, v290) =
                                                     case v33  {
                                                         Us30NoEviction -> #(v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v126, v16, v124, v105, v106, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36)
@@ -698,8 +283,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                                                             False -> {
                                                                                 let v129 = dict.delete(v16, v107)
                                                                                 let v130 = dict.get(v24, v107)
-                                                                                let v131 = method273()
-                                                                                let v132 = method274()
+                                                                                let v131 = method272()
+                                                                                let v132 = method273()
                                                                                 let v133 = case v130 { Ok(x) -> v131(x) Error(x) -> v132(x) }
                                                                                 let v138 =
                                                                                     case v133  {
@@ -746,8 +331,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                                             let v293 = dict.delete(v268, v107)
                                                             let v294 = spiral_wrap_signed(v279 + 1, 32)
                                                             let v295 = dict.get(v277, v107)
-                                                            let v296 = method273()
-                                                            let v297 = method274()
+                                                            let v296 = method272()
+                                                            let v297 = method273()
                                                             let v298 = case v295 { Ok(x) -> v296(x) Error(x) -> v297(x) }
                                                             let v303 =
                                                                 case v298  {
@@ -784,8 +369,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                 case v90  {
                                     Us2Some(v455) -> {
                                         let v456 = dict.get(v435, v455)
-                                        let v457 = method273()
-                                        let v458 = method274()
+                                        let v457 = method272()
+                                        let v458 = method273()
                                         let v459 = case v456 { Ok(x) -> v457(x) Error(x) -> v458(x) }
                                         let v464 =
                                             case v459  {
@@ -835,8 +420,8 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                                                         case v551 {
                                                             True -> True
                                                             False -> {
-                                                                let v552 = method279(v455)
-                                                                method280(v455, v552, v524)
+                                                                let v552 = method278(v455)
+                                                                method279(v455, v552, v524)
                                                             }
                                                         }
                                                     v554 == False
@@ -873,7 +458,7 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
                             #(v670, v671, v672, v673, v674, v675, v676, v677, v678, v679, v680, v681, v682, v683, v684, v685, v686, v687, v688, v689, v690, v691, v692, v693, v694, v695, v696, v697, v698, v699, v700, v701, v702, v703, v704, v705)
                         }
                     }
-                method277(v38, v706, v707, v708, v709, v710, v711, v712, v713, v714, v715, v716, v717, v718, v719, v720, v721, v722, v723, v724, v725, v726, v727, v728, v729, v730, v731, v732, v733, v734, v735, v736, v737, v738, v739, v740, v741)
+                method276(v38, v706, v707, v708, v709, v710, v711, v712, v713, v714, v715, v716, v717, v718, v719, v720, v721, v722, v723, v724, v725, v726, v727, v728, v729, v730, v731, v732, v733, v734, v735, v736, v737, v738, v739, v740, v741)
             }
             _ -> {
                 let #(v778, v779, v780, v781, v782, v783, v784, v785, v786, v787, v788, v789, v790, v791, v792, v793, v794, v795, v796, v797, v798, v799, v800, v801, v802, v803, v804, v805, v806, v807, v808, v809, v810, v811, v812, v813) =
@@ -887,10 +472,10 @@ pub fn method277(v0: Uh3, v1: dict.Dict(Int, Nil), v2: Uh15, v3: dict.Dict(Strin
     #(v814, v815, v816, v817, v818, v819, v820, v821, v822, v823, v824, v825, v826, v827, v828, v829, v830, v831, v832, v833, v834, v835, v836, v837, v838, v839, v840, v841, v842, v843, v844, v845, v846, v847, v848, v849)
 }
 
-pub fn method281(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v3: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v4: dict.Dict(String, String), v5: dict.Dict(String, Uh3), v6: dict.Dict(String, dict.Dict(String, Nil)), v7: dict.Dict(String, #(Int, Bool)), v8: dict.Dict(String, Nil), v9: Int, v10: Int, v11: Int, v12: Int, v13: dict.Dict(String, Uh3), v14: Uh3, v15: dict.Dict(String, #(Us45, String)), v16: dict.Dict(String, Int), v17: dict.Dict(String, String), v18: dict.Dict(String, String), v19: dict.Dict(String, Int), v20: Int, v21: dict.Dict(String, Int), v22: dict.Dict(String, Int), v23: dict.Dict(String, Int), v24: Int, v25: Int, v26: Int, v27: Int, v28: Int, v29: dict.Dict(String, #(String, Us45, String)), v30: Bool, v31: Bool, v32: Us30, v33: Bool, v34: Int, v35: Uh28, v36: Uh3, v37: Uh3) -> Uh3 {
+pub fn method280(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v3: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v4: dict.Dict(String, String), v5: dict.Dict(String, Uh3), v6: dict.Dict(String, dict.Dict(String, Nil)), v7: dict.Dict(String, #(Int, Bool)), v8: dict.Dict(String, Nil), v9: Int, v10: Int, v11: Int, v12: Int, v13: dict.Dict(String, Uh3), v14: Uh3, v15: dict.Dict(String, #(Us45, String)), v16: dict.Dict(String, Int), v17: dict.Dict(String, String), v18: dict.Dict(String, String), v19: dict.Dict(String, Int), v20: Int, v21: dict.Dict(String, Int), v22: dict.Dict(String, Int), v23: dict.Dict(String, Int), v24: Int, v25: Int, v26: Int, v27: Int, v28: Int, v29: dict.Dict(String, #(String, Us45, String)), v30: Bool, v31: Bool, v32: Us30, v33: Bool, v34: Int, v35: Uh28, v36: Uh3, v37: Uh3) -> Uh3 {
     case v36  {
         Uh3Cons(v38, v39) -> {
-            let v40 = method281(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v39, v37)
+            let v40 = method280(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v39, v37)
             let v41 = dict.has_key(v15, v38)
             let v47 =
                 case v41 {
@@ -900,8 +485,8 @@ pub fn method281(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict
                             case v42 {
                                 True -> True
                                 False -> {
-                                    let v43 = method279(v38)
-                                    method280(v38, v43, v14)
+                                    let v43 = method278(v38)
+                                    method279(v38, v43, v14)
                                 }
                             }
                         v45 == False
@@ -915,4 +500,446 @@ pub fn method281(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict
         }
         Uh3Nil -> v37
     }
+}
+
+pub fn chain_sources_282(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v3: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v4: dict.Dict(String, String), v5: dict.Dict(String, Uh3), v6: dict.Dict(String, dict.Dict(String, Nil)), v7: dict.Dict(String, #(Int, Bool)), v8: dict.Dict(String, Nil), v9: Int, v10: Int, v11: Int, v12: Int, v13: Us2, v14: Uh3) -> Uh3 {
+    case v13  {
+        Us2None -> v14
+        Us2Some(v15) -> {
+            let v16 = dict.get(v3, v15)
+            let v17 = method255()
+            let v18 = method256()
+            let v19 = case v16 { Ok(x) -> v17(x) Error(x) -> v18(x) }
+            let v26 =
+                case v19  {
+                    Us54Error -> Us55None
+                    Us54Ok(v20, v21, v22) -> Us55Some(v20, v21, v22)
+                }
+            let #(v36, v37, _v38) =
+                case v26  {
+                    Us55Some(v27, v28, v29) -> #(v27, v28, v29)
+                    _ -> {
+                        let #(v33, v34, v35) =
+                            case v26  {
+                                Us55None -> panic as "dict.present: the key is not in the dict"
+                                _ -> panic as "spiral: union case ruled out by partial evaluation"
+                            }
+                        #(v33, v34, v35)
+                    }
+                }
+            let v39 = dict.keys(v37)
+            let v40 = dictm_term_sorted(v39)
+            let listm_fold = v40 |> list.fold (Uh13Nil, fn (acc, x) {
+            let v42 = x
+            let v43 = acc
+            Uh13Cons(v42, v43)
+            })
+            let v45 = listm_fold
+            let v47 = method259(v45, Uh13Nil)
+            let v49 = method260(v37, v47, -1)
+            let v50 = dict.get(v37, v49)
+            let v51 = method257()
+            let v52 = method258()
+            let v53 = case v50 { Ok(x) -> v51(x) Error(x) -> v52(x) }
+            let v58 =
+                case v53  {
+                    Us56Error -> Us2None
+                    Us56Ok(v54) -> Us2Some(v54)
+                }
+            let v62 =
+                case v58  {
+                    Us2None -> panic as "dict.present: the key is not in the dict"
+                    Us2Some(v59) -> v59
+                }
+            let v63 = Uh3Cons(v62, v14)
+            chain_sources_282(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v36, v63)
+        }
+    }
+}
+
+pub fn started_queued_281(v0: dict.Dict(Int, Nil), v1: Uh15, v2: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v3: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v4: dict.Dict(String, String), v5: dict.Dict(String, Uh3), v6: dict.Dict(String, dict.Dict(String, Nil)), v7: dict.Dict(String, #(Int, Bool)), v8: dict.Dict(String, Nil), v9: Int, v10: Int, v11: Int, v12: Int, v13: dict.Dict(String, Uh3), v14: Uh3, v15: dict.Dict(String, #(Us45, String)), v16: dict.Dict(String, Int), v17: dict.Dict(String, String), v18: dict.Dict(String, String), v19: dict.Dict(String, Int), v20: Int, v21: dict.Dict(String, Int), v22: dict.Dict(String, Int), v23: dict.Dict(String, Int), v24: Int, v25: Int, v26: Int, v27: Int, v28: Int, v29: dict.Dict(String, #(String, Us45, String)), v30: Bool, v31: Bool, v32: Us30, v33: Bool, v34: Int, v35: Uh28) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28) {
+    let #(v147, v148, v149, v150, v151, v152, v153, v154, v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178, v179, v180, v181, v182) =
+        case v14  {
+            Uh3Cons(v36, v37) -> {
+                let v38 = dict.size(v13)
+                let v39 = v38 < v34
+                case v39 {
+                    True -> {
+                        let v40 = dict.get(v18, v36)
+                        let v41 = method257()
+                        let v42 = method258()
+                        let v43 = case v40 { Ok(x) -> v41(x) Error(x) -> v42(x) }
+                        let v48 =
+                            case v43  {
+                                Us56Error -> Us2None
+                                Us56Ok(v44) -> Us2Some(v44)
+                            }
+                        let v52 =
+                            case v48  {
+                                Us2None -> panic as "dict.present: the key is not in the dict"
+                                Us2Some(v49) -> v49
+                            }
+                        let v54 = Uh3Cons(v52, Uh3Nil)
+                        let v55 = dict.insert(v13, v36, v54)
+                        let v56 = dict.get(v21, v36)
+                        let v57 = method272()
+                        let v58 = method273()
+                        let v59 = case v56 { Ok(x) -> v57(x) Error(x) -> v58(x) }
+                        let v64 =
+                            case v59  {
+                                Us61Error -> Us3None
+                                Us61Ok(v60) -> Us3Some(v60)
+                            }
+                        let v67 =
+                            case v64  {
+                                Us3None -> 0
+                                Us3Some(v65) -> v65
+                            }
+                        let v68 = spiral_wrap_signed(v67 + 1, 32)
+                        let v69 = dict.insert(v21, v36, v68)
+                        let v70 = Us2Some(v52)
+                        let v72 = chain_sources_282(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v70, Uh3Nil)
+                        let v73 = Us46StartTask(v36, v72)
+                        let v74 = Uh28Cons(v73, v35)
+                        let #(v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110) = started_queued_281(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v55, v37, v15, v16, v17, v18, v19, v20, v69, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v74)
+                        #(v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110)
+                    }
+                    False -> #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35)
+                }
+            }
+            _ -> #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35)
+        }
+    #(v147, v148, v149, v150, v151, v152, v153, v154, v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178, v179, v180, v181, v182)
+}
+
+pub fn method283(v0: Uh28, v1: Uh28) -> Uh28 {
+    case v0  {
+        Uh28Cons(v2, v3) -> {
+            let v4 = Uh28Cons(v2, v1)
+            method283(v3, v4)
+        }
+        Uh28Nil -> v1
+    }
+}
+
+pub fn closure64(capt: #(fn(Uh3) -> #(Us45, String), process.Subject(#(String, process.Pid, Us45, String)), String, Uh3)) -> fn(Nil) -> Nil {
+    fn (dom) {
+        let #(v0, v1, v2, v3) = capt
+        let v4 = process.self()
+        let #(v5, v6) = v0(v3)
+        process.send(v1, #(v2, v4, v5, v6))
+        Nil
+    }
+}
+
+pub fn ok_c65(capt: Nil) -> fn(process.Pid) -> Us62 {
+    fn (v0) {
+        Us62Ok(v0)
+    }
+}
+
+pub fn method285() -> fn(process.Pid) -> Us62 {
+    ok_c65(Nil)
+}
+
+pub fn error_c66(capt: Nil) -> fn(Nil) -> Us62 {
+    fn (dom) {
+        Us62Error
+    }
+}
+
+pub fn method286() -> fn(Nil) -> Us62 {
+    error_c66(Nil)
+}
+
+pub fn method284(v0: fn(Uh3) -> #(Us45, String), v1: process.Subject(#(String, process.Pid, Us45, String)), v2: Uh28, v3: dict.Dict(Int, Nil), v4: Uh15, v5: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v6: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v7: dict.Dict(String, String), v8: dict.Dict(String, Uh3), v9: dict.Dict(String, dict.Dict(String, Nil)), v10: dict.Dict(String, #(Int, Bool)), v11: dict.Dict(String, Nil), v12: Int, v13: Int, v14: Int, v15: Int, v16: dict.Dict(String, Uh3), v17: Uh3, v18: dict.Dict(String, #(Us45, String)), v19: dict.Dict(String, Int), v20: dict.Dict(String, String), v21: dict.Dict(String, String), v22: dict.Dict(String, Int), v23: Int, v24: dict.Dict(String, Int), v25: dict.Dict(String, Int), v26: dict.Dict(String, Int), v27: Int, v28: Int, v29: Int, v30: Int, v31: Int, v32: dict.Dict(String, #(String, Us45, String)), v33: Bool, v34: Bool, v35: Us30, v36: Bool, v37: Int, v38: Uh28, v39: dict.Dict(String, process.Pid), v40: Int) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28, dict.Dict(String, process.Pid), Int) {
+    let #(v288, v289, v290, v291, v292, v293, v294, v295, v296, v297, v298, v299, v300, v301, v302, v303, v304, v305, v306, v307, v308, v309, v310, v311, v312, v313, v314, v315, v316, v317, v318, v319, v320, v321, v322, v323, v324, v325) =
+        case v2  {
+            Uh28Cons(v41, v42) -> {
+                let #(v174, v175, v176, v177, v178, v179, v180, v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194, v195, v196, v197, v198, v199, v200, v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211) =
+                    case v41  {
+                        Us46StartTask(v43, v44) -> {
+                            let v45 = closure64(#(v0, v1, v43, v44))
+                            let v46 = process.spawn_unlinked(fn() { v45(Nil) })
+                            let v47 = dict.insert(v39, v43, v46)
+                            #(v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v47, v40)
+                        }
+                        _ -> {
+                            let #(v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148, v149, v150, v151, v152, v153, v154, v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173) =
+                                case v41  {
+                                    Us46CancelTask(v48) -> {
+                                        let v49 = dict.get(v39, v48)
+                                        let v50 = method285()
+                                        let v51 = method286()
+                                        let v52 = case v49 { Ok(x) -> v50(x) Error(x) -> v51(x) }
+                                        let v57 =
+                                            case v52  {
+                                                Us62Error -> Us63None
+                                                Us62Ok(v53) -> Us63Some(v53)
+                                            }
+                                        case v57  {
+                                            Us63Some(v58) -> {
+                                                process.kill(v58)
+                                                let v59 = dict.delete(v39, v48)
+                                                #(v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v59, v40)
+                                            }
+                                            _ -> {
+                                                let #(v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97) =
+                                                    case v57  {
+                                                        Us63None -> #(v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40)
+                                                        _ -> panic as "spiral: union case ruled out by partial evaluation"
+                                                    }
+                                                #(v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97)
+                                            }
+                                        }
+                                    }
+                                    _ -> panic as "spiral: union case ruled out by partial evaluation"
+                                }
+                            #(v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148, v149, v150, v151, v152, v153, v154, v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173)
+                        }
+                    }
+                method284(v0, v1, v42, v174, v175, v176, v177, v178, v179, v180, v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194, v195, v196, v197, v198, v199, v200, v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211)
+            }
+            _ -> {
+                let #(v250, v251, v252, v253, v254, v255, v256, v257, v258, v259, v260, v261, v262, v263, v264, v265, v266, v267, v268, v269, v270, v271, v272, v273, v274, v275, v276, v277, v278, v279, v280, v281, v282, v283, v284, v285, v286, v287) =
+                    case v2  {
+                        Uh28Nil -> #(v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40)
+                        _ -> panic as "spiral: union case ruled out by partial evaluation"
+                    }
+                #(v250, v251, v252, v253, v254, v255, v256, v257, v258, v259, v260, v261, v262, v263, v264, v265, v266, v267, v268, v269, v270, v271, v272, v273, v274, v275, v276, v277, v278, v279, v280, v281, v282, v283, v284, v285, v286, v287)
+            }
+        }
+    #(v288, v289, v290, v291, v292, v293, v294, v295, v296, v297, v298, v299, v300, v301, v302, v303, v304, v305, v306, v307, v308, v309, v310, v311, v312, v313, v314, v315, v316, v317, v318, v319, v320, v321, v322, v323, v324, v325)
+}
+
+pub fn method288(v0: String, v1: Us45, v2: String, v3: Uh3, v4: dict.Dict(String, #(String, Us45, String))) -> dict.Dict(String, #(String, Us45, String)) {
+    case v3  {
+        Uh3Cons(v5, v6) -> {
+            let v7 = dict.insert(v4, v5, #(v0, v1, v2))
+            method288(v0, v1, v2, v6, v7)
+        }
+        Uh3Nil -> v4
+    }
+}
+
+pub fn harvested_287(v0: process.Subject(#(String, process.Pid, Us45, String)), v1: Int, v2: dict.Dict(Int, Nil), v3: Uh15, v4: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v5: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v6: dict.Dict(String, String), v7: dict.Dict(String, Uh3), v8: dict.Dict(String, dict.Dict(String, Nil)), v9: dict.Dict(String, #(Int, Bool)), v10: dict.Dict(String, Nil), v11: Int, v12: Int, v13: Int, v14: Int, v15: dict.Dict(String, Uh3), v16: Uh3, v17: dict.Dict(String, #(Us45, String)), v18: dict.Dict(String, Int), v19: dict.Dict(String, String), v20: dict.Dict(String, String), v21: dict.Dict(String, Int), v22: Int, v23: dict.Dict(String, Int), v24: dict.Dict(String, Int), v25: dict.Dict(String, Int), v26: Int, v27: Int, v28: Int, v29: Int, v30: Int, v31: dict.Dict(String, #(String, Us45, String)), v32: Bool, v33: Bool, v34: Us30, v35: Bool, v36: Int, v37: Uh28, v38: dict.Dict(String, process.Pid), v39: Int) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28, dict.Dict(String, process.Pid), Int) {
+    let v40 = dict.size(v38)
+    let v41 = v40 == 0
+    let v75 =
+        case v41 {
+            True -> Us64None
+            False -> {
+                let v44 = atom.create("millisecond")
+                let v45 = erlang_term_coerce(v44)
+                let v47 = atom.create("erlang")
+                let v49 = atom.create("monotonic_time")
+                let v50 = []
+                let v51 = [v45, ..v50]
+                let v52 = erlang_term_apply(v47, v49, v51)
+                let v53 = erlang_term_coerce(v52)
+                let v54 = spiral_wrap_signed(v1 - v53, 64)
+                let v55 = v54 > 0
+                let v56 =
+                    case v55 {
+                        True -> v54
+                        False -> 0
+                    }
+                let v57 = spiral_wrap_signed(v56, 32)
+                let v58 = process.receive(v0, v57)
+                let v59 = result.is_ok(v58)
+                let v66 =
+                    case v59 {
+                        True -> {
+                            let #(v60, v61, v62, v63) = result.lazy_unwrap(v58, fn() { panic })
+                            Us65Got(v60, v61, v62, v63)
+                        }
+                        False -> Us65TimedOut
+                    }
+                case v66  {
+                    Us65Got(v67, v68, v69, v70) -> Us64Some(v67, v68, v69, v70)
+                    Us65TimedOut -> Us64None
+                }
+            }
+        }
+    let #(v332, v333, v334, v335, v336, v337, v338, v339, v340, v341, v342, v343, v344, v345, v346, v347, v348, v349, v350, v351, v352, v353, v354, v355, v356, v357, v358, v359, v360, v361, v362, v363, v364, v365, v366, v367, v368, v369) =
+        case v75  {
+            Us64Some(v76, v77, v78, v79) -> {
+                let v80 = dict.get(v38, v76)
+                let v81 = method285()
+                let v82 = method286()
+                let v83 = case v80 { Ok(x) -> v81(x) Error(x) -> v82(x) }
+                let v88 =
+                    case v83  {
+                        Us62Error -> Us63None
+                        Us62Ok(v84) -> Us63Some(v84)
+                    }
+                let v94 =
+                    case v88  {
+                        Us63None -> False
+                        Us63Some(v89) -> {
+                            let v90 = erlang_term_coerce(v89)
+                            let v91 = erlang_term_coerce(v77)
+                            v90 == v91
+                        }
+                    }
+                let v95 = v94 == False
+                let #(v218, v219, v220, v221, v222, v223, v224, v225, v226, v227, v228, v229, v230, v231, v232, v233, v234, v235, v236, v237, v238, v239, v240, v241, v242, v243, v244, v245, v246, v247, v248, v249, v250, v251, v252, v253, v254, v255) =
+                    case v95 {
+                        True -> #(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39)
+                        False -> {
+                            let v96 = dict.get(v15, v76)
+                            let v97 = method252()
+                            let v98 = method253()
+                            let v99 = case v96 { Ok(x) -> v97(x) Error(x) -> v98(x) }
+                            let v104 =
+                                case v99  {
+                                    Us52Error -> Us53None
+                                    Us52Ok(v100) -> Us53Some(v100)
+                                }
+                            let #(v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194, v195, v196, v197, v198, v199, v200, v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211, v212, v213, v214, v215, v216) =
+                                case v104  {
+                                    Us53Some(v105) -> {
+                                        let v106 = dict.delete(v15, v76)
+                                        let v107 = dict.insert(v17, v76, #(v78, v79))
+                                        case v35 {
+                                            True -> {
+                                                let v108 = method288(v76, v78, v79, v105, v31)
+                                                #(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v106, v16, v107, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v108, v32, v33, v34, v35, v36, v37)
+                                            }
+                                            False -> #(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v106, v16, v107, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37)
+                                        }
+                                    }
+                                    _ -> {
+                                        let #(v145, v146, v147, v148, v149, v150, v151, v152, v153, v154, v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178, v179, v180) =
+                                            case v104  {
+                                                Us53None -> #(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37)
+                                                _ -> panic as "spiral: union case ruled out by partial evaluation"
+                                            }
+                                        #(v145, v146, v147, v148, v149, v150, v151, v152, v153, v154, v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178, v179, v180)
+                                    }
+                                }
+                            let v217 = dict.delete(v38, v76)
+                            #(v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194, v195, v196, v197, v198, v199, v200, v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211, v212, v213, v214, v215, v216, v217, v39)
+                        }
+                    }
+                harvested_287(v0, v1, v218, v219, v220, v221, v222, v223, v224, v225, v226, v227, v228, v229, v230, v231, v232, v233, v234, v235, v236, v237, v238, v239, v240, v241, v242, v243, v244, v245, v246, v247, v248, v249, v250, v251, v252, v253, v254, v255)
+            }
+            _ -> {
+                let #(v294, v295, v296, v297, v298, v299, v300, v301, v302, v303, v304, v305, v306, v307, v308, v309, v310, v311, v312, v313, v314, v315, v316, v317, v318, v319, v320, v321, v322, v323, v324, v325, v326, v327, v328, v329, v330, v331) =
+                    case v75  {
+                        Us64None -> #(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39)
+                        _ -> panic as "spiral: union case ruled out by partial evaluation"
+                    }
+                #(v294, v295, v296, v297, v298, v299, v300, v301, v302, v303, v304, v305, v306, v307, v308, v309, v310, v311, v312, v313, v314, v315, v316, v317, v318, v319, v320, v321, v322, v323, v324, v325, v326, v327, v328, v329, v330, v331)
+            }
+        }
+    #(v332, v333, v334, v335, v336, v337, v338, v339, v340, v341, v342, v343, v344, v345, v346, v347, v348, v349, v350, v351, v352, v353, v354, v355, v356, v357, v358, v359, v360, v361, v362, v363, v364, v365, v366, v367, v368, v369)
+}
+
+pub fn method239(v0: fn(Uh3) -> #(Us45, String), v1: process.Subject(#(String, process.Pid, Us45, String)), v2: Int, v3: Uh15, v4: dict.Dict(Int, Nil), v5: Uh15, v6: dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), v7: dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), v8: dict.Dict(String, String), v9: dict.Dict(String, Uh3), v10: dict.Dict(String, dict.Dict(String, Nil)), v11: dict.Dict(String, #(Int, Bool)), v12: dict.Dict(String, Nil), v13: Int, v14: Int, v15: Int, v16: Int, v17: dict.Dict(String, Uh3), v18: Uh3, v19: dict.Dict(String, #(Us45, String)), v20: dict.Dict(String, Int), v21: dict.Dict(String, String), v22: dict.Dict(String, String), v23: dict.Dict(String, Int), v24: Int, v25: dict.Dict(String, Int), v26: dict.Dict(String, Int), v27: dict.Dict(String, Int), v28: Int, v29: Int, v30: Int, v31: Int, v32: Int, v33: dict.Dict(String, #(String, Us45, String)), v34: Bool, v35: Bool, v36: Us30, v37: Bool, v38: Int, v39: Uh28, v40: dict.Dict(String, process.Pid), v41: Int) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28, dict.Dict(String, process.Pid), Int) {
+    let #(v425, v426, v427, v428, v429, v430, v431, v432, v433, v434, v435, v436, v437, v438, v439, v440, v441, v442, v443, v444, v445, v446, v447, v448, v449, v450, v451, v452, v453, v454, v455, v456, v457, v458, v459, v460, v461, v462) =
+        case v3  {
+            Uh15Cons(v42, v43, v44) -> {
+                let #(v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57) = delivered_240(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v42, v43)
+                let v58 = spiral_wrap_signed(v24 + 1, 32)
+                let v59 = dict.keys(v23)
+                let v60 = dictm_term_sorted(v59)
+                let listm_fold = v60 |> list.fold (Uh3Nil, fn (acc, x) {
+                let v62 = x
+                let v63 = acc
+                Uh3Cons(v62, v63)
+                })
+                let v65 = listm_fold
+                let v67 = method271(v23, v58, v65, Uh3Nil)
+                let v68 = method274(v67, v23)
+                let #(v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104) = method275(v67, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v17, v18, v19, v20, v21, v22, v68, v58, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39)
+                let v105 = dict.keys(v77)
+                let v106 = dictm_term_sorted(v105)
+                let listm_fold = v106 |> list.fold (Uh3Nil, fn (acc, x) {
+                let v108 = x
+                let v109 = acc
+                Uh3Cons(v108, v109)
+                })
+                let v111 = listm_fold
+                let v112 = dict.new()
+                let #(v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133, v134, v135, v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148) = method276(v111, v69, v70, v71, v72, v73, v74, v75, v76, v112, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104)
+                let #(v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178, v179, v180, v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194) =
+                    case v100 {
+                        True -> {
+                            let v149 = dict.keys(v129)
+                            let v150 = dictm_term_sorted(v149)
+                            let listm_fold = v150 |> list.fold (Uh3Nil, fn (acc, x) {
+                            let v152 = x
+                            let v153 = acc
+                            Uh3Cons(v152, v153)
+                            })
+                            let v155 = listm_fold
+                            let v157 = method280(v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133, v134, v135, v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148, v155, Uh3Nil)
+                            let v158 = method18(v127, v157)
+                            #(v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v158, v128, v129, v130, v131, v132, v133, v134, v135, v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148)
+                        }
+                        False -> #(v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133, v134, v135, v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148)
+                    }
+                let #(v195, v196, v197, v198, v199, v200, v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211, v212, v213, v214, v215, v216, v217, v218, v219, v220, v221, v222, v223, v224, v225, v226, v227, v228, v229, v230) = started_queued_281(v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178, v179, v180, v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194)
+                let v231 = dict.size(v208)
+                let v232 = dict.size(v210)
+                let v233 = v231 > v222
+                let v234 =
+                    case v233 {
+                        True -> v231
+                        False -> v222
+                    }
+                let v235 = v232 > v223
+                let v236 =
+                    case v235 {
+                        True -> v232
+                        False -> v223
+                    }
+                let v238 = method283(v230, Uh28Nil)
+                let #(v240, v241, v242, v243, v244, v245, v246, v247, v248, v249, v250, v251, v252, v253, v254, v255, v256, v257, v258, v259, v260, v261, v262, v263, v264, v265, v266, v267, v268, v269, v270, v271, v272, v273, v274, v275, v276, v277) = method284(v0, v1, v238, v195, v196, v197, v198, v199, v200, v201, v202, v203, v204, v205, v206, v207, v208, v209, v210, v211, v212, v213, v214, v215, v216, v217, v218, v219, v220, v221, v234, v236, v224, v225, v226, v227, v228, v229, Uh28Nil, v40, v41)
+                let v279 = atom.create("total")
+                let v280 = erlang_term_coerce(v279)
+                let v281 = "erlang"
+                let v282 = atom.create(v281)
+                let v284 = atom.create("memory")
+                let v285 = []
+                let v286 = [v280, ..v285]
+                let v287 = erlang_term_apply(v282, v284, v286)
+                let v288 = erlang_term_coerce(1048576)
+                let v289 = atom.create(v281)
+                let v291 = atom.create("div")
+                let v292 = []
+                let v293 = [v288, ..v292]
+                let v294 = [v287, ..v293]
+                let v295 = erlang_term_apply(v289, v291, v294)
+                let v296 = erlang_term_coerce(v295)
+                let v297 = v296 > v277
+                let v298 =
+                    case v297 {
+                        True -> v296
+                        False -> v277
+                    }
+                let v300 = atom.create("millisecond")
+                let v301 = erlang_term_coerce(v300)
+                let v302 = atom.create(v281)
+                let v304 = atom.create("monotonic_time")
+                let v305 = []
+                let v306 = [v301, ..v305]
+                let v307 = erlang_term_apply(v302, v304, v306)
+                let v308 = erlang_term_coerce(v307)
+                let v309 = spiral_wrap_signed(v2, 64)
+                let v310 = spiral_wrap_signed(v308 + v309, 64)
+                let #(v311, v312, v313, v314, v315, v316, v317, v318, v319, v320, v321, v322, v323, v324, v325, v326, v327, v328, v329, v330, v331, v332, v333, v334, v335, v336, v337, v338, v339, v340, v341, v342, v343, v344, v345, v346, v347, v348) = harvested_287(v1, v310, v240, v241, v242, v243, v244, v245, v246, v247, v248, v249, v250, v251, v252, v253, v254, v255, v256, v257, v258, v259, v260, v261, v262, v263, v264, v265, v266, v267, v268, v269, v270, v271, v272, v273, v274, v275, v276, v298)
+                method239(v0, v1, v2, v44, v311, v312, v313, v314, v315, v316, v317, v318, v319, v320, v321, v322, v323, v324, v325, v326, v327, v328, v329, v330, v331, v332, v333, v334, v335, v336, v337, v338, v339, v340, v341, v342, v343, v344, v345, v346, v347, v348)
+            }
+            _ -> {
+                let #(v387, v388, v389, v390, v391, v392, v393, v394, v395, v396, v397, v398, v399, v400, v401, v402, v403, v404, v405, v406, v407, v408, v409, v410, v411, v412, v413, v414, v415, v416, v417, v418, v419, v420, v421, v422, v423, v424) =
+                    case v3  {
+                        Uh15Nil -> #(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41)
+                        _ -> panic as "spiral: union case ruled out by partial evaluation"
+                    }
+                #(v387, v388, v389, v390, v391, v392, v393, v394, v395, v396, v397, v398, v399, v400, v401, v402, v403, v404, v405, v406, v407, v408, v409, v410, v411, v412, v413, v414, v415, v416, v417, v418, v419, v420, v421, v422, v423, v424)
+            }
+        }
+    #(v425, v426, v427, v428, v429, v430, v431, v432, v433, v434, v435, v436, v437, v438, v439, v440, v441, v442, v443, v444, v445, v446, v447, v448, v449, v450, v451, v452, v453, v454, v455, v456, v457, v458, v459, v460, v461, v462)
 }

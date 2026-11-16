@@ -7,7 +7,7 @@ import gleam/option
 import gleam/pair
 import gleam/result
 import gleam/string
-import xsim_frames/types.{type SpiralHashKind, type SpiralArrayStore, type SpiralArray, type SpiralRefCell, type SpiralRef, type Uh0, type Uh2, type Uh3, type Mut0, type Us0, type Uh5, type Us1, type Us2, type Us3, type Us4, Mut0, SpiralArray, SpiralRef, Uh0Cons, Uh0Nil, Uh2Cons, Uh2Nil, Uh3Cons, Uh3Nil, Uh5Cons, Uh5Nil, Us0Null, Us0Text, Us0Whole, Us1None, Us1Some, Us2None, Us2Some, Us3None, Us3Some, Us4None, Us4Some}
+import xsim_frames/types.{type SpiralHashKind, type SpiralArrayStore, type SpiralArray, type SpiralRefCell, type SpiralRef, type Uh0, type Uh3, type Mut0, type Us0, type Uh5, type Us1, type Us2, type Us3, type Us4, Mut0, SpiralArray, SpiralRef, Uh0Cons, Uh0Nil, Uh3Cons, Uh3Nil, Uh5Cons, Uh5Nil, Us0Null, Us0Text, Us0Whole, Us1None, Us1Some, Us2None, Us2Some, Us3None, Us3Some, Us4None, Us4Some}
 
 @external(erlang, "string", "find")
 pub fn spiral_sm_find_trailing(text: String, search: String, direction: atom.Atom) -> Dynamic
@@ -18,6 +18,42 @@ pub fn spiral_sm_coerce(value: a) -> b
 
 @ external(erlang, "unicode", "characters_to_binary")
 pub fn unicode_erlang_characters_to_binary(chars: List(Int)) -> String
+
+pub fn spiral_json_cp(n: Int) -> String {
+  let assert Ok(c) = string.utf_codepoint(n)
+  string.from_utf_codepoints([c])
+}
+
+
+pub fn spiral_json_hex2(n: Int) -> String {
+  let h = string.lowercase(int.to_base16(n))
+  case n < 16 {
+    True -> "0" <> h
+    False -> h
+  }
+}
+
+
+pub fn spiral_json_escape(c: UtfCodepoint) -> String {
+  case string.utf_codepoint_to_int(c) {
+    34 -> spiral_json_cp(92) <> spiral_json_cp(34)
+    92 -> spiral_json_cp(92) <> spiral_json_cp(92)
+    8 -> spiral_json_cp(92) <> "b"
+    9 -> spiral_json_cp(92) <> "t"
+    10 -> spiral_json_cp(92) <> "n"
+    12 -> spiral_json_cp(92) <> "f"
+    13 -> spiral_json_cp(92) <> "r"
+    n if n < 32 -> spiral_json_cp(92) <> "u00" <> spiral_json_hex2(n)
+    _ -> string.from_utf_codepoints([c])
+  }
+}
+
+
+pub fn spiral_json_quote(s: String) -> String {
+  let q = spiral_json_cp(34)
+  q <> string.concat(list.map(string.to_utf_codepoints(s), spiral_json_escape)) <> q
+}
+
 
 @external(erlang, "gleam_stdlib", "identity") pub fn erlang_term_coerce(value: a) -> b
 
@@ -912,25 +948,5 @@ pub fn method17(v0: Uh0, v1: Uh0) -> Uh0 {
             Uh0Cons(v2, v3, v4, v5, v7)
         }
         Uh0Nil -> v1
-    }
-}
-
-pub fn method18(v0: Uh3, v1: Uh3) -> Uh3 {
-    case v0  {
-        Uh3Cons(v2, v3) -> {
-            let v4 = method18(v3, v1)
-            Uh3Cons(v2, v4)
-        }
-        Uh3Nil -> v1
-    }
-}
-
-pub fn method19(v0: Uh2, v1: Uh2) -> Uh2 {
-    case v0  {
-        Uh2Cons(v2, v3, v4) -> {
-            let v5 = method19(v4, v1)
-            Uh2Cons(v2, v3, v5)
-        }
-        Uh2Nil -> v1
     }
 }

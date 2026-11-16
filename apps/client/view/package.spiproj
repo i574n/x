@@ -1,0 +1,7 @@
+packageDir: ../../../../spiral/lib
+packages:
+    |core-
+    spiral-
+    ../../client-
+modules:
+    view

@@ -174,16 +174,53 @@
 
 := dir_of (query : string) : string = ?= dotted_in "d" query ?| v :: _ => v | [] => "down"
 
-:= merged_from (dir : string) (fs : list (list feed_item)) (offsets : list i32) (budget : i32) =
-    feed_merge::merged_page (cmp_of dir) budget (feed_merge::resumed fs offsets)
+:~ ^ feed_at (fs : list (list feed_item)) (i : i32) : list feed_item =
+    ?= fs ?|
+    | f :: rest => ? i = 0i32 ?> f |: feed_at rest (i - 1i32)
+    | [] => []
 
-:= page_dir (dir : string) (feeds : list (list feed_item)) (c : page_cursor) (budget : i32) : page =
+:~ has_posts (f : list feed_item) : bool = ?= f ?| _ :: _ => !+ | [] => !-
+
+:~ ^ all_empty (fs : list (list feed_item)) : bool =
+    ?= fs ?|
+    | f :: rest => ? has_posts f ?> !- |: all_empty rest
+    | [] => !+
+
+:== fstack = list (list feed_item)
+
+:== fitems = list feed_item
+
+:~ take_at (fs : fstack) (i : i32) : option (feed_item * fstack) * i32 =
+    := j = i % listm::length fs
+    ?= feed_at fs j ?| x :: _ => Some (x, feed_merge::popped fs j), j + 1i32 | [] => None, j + 1i32
+
+:~ round_step (fs : fstack) (i : i32) (acc : fitems) : fstack * i32 * fitems * i32 =
+    ?= take_at fs i ?| (Some (x, rest), k) => rest, k, x :: acc, 1i32 | (None, k) => fs, k, acc, 0i32
+
+:~ ^ round_from (n : i32) (fs : fstack) (i : i32) (acc : fitems) : fitems * fstack =
+    ? n <= 0i32 || all_empty fs
+    ?> listm::rev acc, fs
+    |:
+        := f, k, a, d = round_step fs i acc
+        round_from (n - d) f k a
+
+:~ round_page (budget : i32) (start : feed_merge::feed_cursor feed_item) =
+    := items, rest = round_from budget (feed_merge::feeds_of start) 0i32 []
+    items, feed_merge::cursor_of rest
+
+:~ mix_of (query : string) : string = ?= dotted_in "mix" query ?| v :: _ => v | [] => ""
+
+:~ merged_from (mix : string) (dir : string) (fs : list (list feed_item)) (offsets : list i32) (budget : i32) =
+    := start = feed_merge::resumed fs offsets
+    ? mix = "round" ?> round_page budget start |: feed_merge::merged_page (cmp_of dir) budget start
+
+:~ page_dir (mix : string) (dir : string) (feeds : list (list feed_item)) (c : page_cursor) (budget : i32) : page =
     := fs = oriented dir feeds
-    := items, next = merged_from dir fs c::offsets budget
+    := items, next = merged_from mix dir fs c::offsets budget
     visible items, feed_merge::offsets_of fs next
 
 := page_of (feeds : list (list feed_item)) (c : page_cursor) (budget : i32) : page =
-    page_dir "down" feeds c budget
+    page_dir "" "down" feeds c budget
 
 := post_json (id : string) (lost : string) : erlang_term::term =
     := head = "{\"id\":\"" ++# id ++# "\",\"created_at\":\"2026-10-18T10:00:0" ++# id ++# "Z\""
@@ -203,6 +240,33 @@
     := users = [ account "1" "fc1943s"; account "2" "FC1943s"; account "3" "b" ]
     users |> each (label_of users) |> _assert_eq [ "fc1943s · 1"; "FC1943s · 2"; "b" ]
 
+:= three_feeds () : list (list feed_item) =
+    [
+        [ ("f", post_json "9" "false"); ("f", post_json "8" "false"); ("f", post_json "7" "false") ]
+        [ ("g", post_json "3" "false"); ("g", post_json "2" "false") ]
+        [ ("s", post_json "1" "false") ]
+    ]
+
+:= fgs () : page_cursor = { feeds = [ "f"; "g"; "s" ]; offsets = [] }
+
+:= texts ((shown, offsets) : page) : list string * list i32 = shown |> each (\ e => e::entry::text), offsets
+
+:= round_at (offsets : list i32) : page =
+    := c = fgs ()
+    page_dir "round" "down" (three_feeds ()) { c ?| offsets = offsets } 4i32
+
+///> gleam
+:# the_default_page_stays_newest_first_across_feeds =
+    page_of (three_feeds ()) (fgs ()) 4i32 |> texts |> _assert_eq ([ "t9"; "t8"; "t7"; "t3" ], [ 3i32; 1i32; 0i32 ])
+
+///> gleam
+:# a_round_mix_interleaves_accounts_and_each_cursor_counts_what_it_showed =
+    round_at [] |> texts |> _assert_eq ([ "t9"; "t3"; "t1"; "t8" ], [ 2i32; 1i32; 1i32 ])
+
+///> gleam
+:# a_second_round_page_resumes_every_account_where_it_stopped =
+    round_at [ 2i32; 1i32; 1i32 ] |> texts |> _assert_eq ([ "t7"; "t2" ], [ 3i32; 2i32; 1i32 ])
+
 ///> gleam
 :# a_page_hides_lost_posts_but_counts_them =
     := shown, offsets = page_of (two_feeds ()) { feeds = [ "a"; "b" ]; offsets = [] } 3i32
@@ -220,10 +284,19 @@
 := more_anchor (c : string) (d : string) : string =
     "\n<a class=\"more\" href=\"/timeline?" ++# c ++# d ++# "\">next</a>"
 
-:= next_link (ids : list string) (next : list i32) (dir : string) (entries : list labeled) : string =
+:~ link_tail (dir : string) (mix : string) : string =
+    (? dir = "down" ?> "" |: "&d=" ++# dir) ++# (? mix = "" ?> "" |: "&mix=" ++# mix)
+
+:~ next_link (mix : string) (ids : list string) (next : list i32) (dir : string) (entries : list labeled) : string =
     := c = cursor_query { feeds = ids; offsets = next }
-    := d = ? dir = "down" ?> "" |: "&d=" ++# dir
-    ?= entries ?| [] => "" | _ => more_anchor c d
+    ?= entries ?| [] => "" | _ => more_anchor c (link_tail dir mix)
+
+:= fgs_link (mix : string) ((shown, offsets) : page) : string = next_link mix [ "f"; "g"; "s" ] offsets "down" shown
+
+///> gleam
+:# a_round_mix_next_link_keeps_the_mix =
+    := p = page_of (three_feeds ()) (fgs ()) 1i32
+    (sm'::contains "&mix=round\">" (fgs_link "round" p), sm'::contains "mix=" (fgs_link "" p)) |> _assert_eq (!+, !-)
 
 := with_feeds (w : sim_serve::api_world) : sim_serve::api_world =
     ?= w::feeds ?|
@@ -275,8 +348,8 @@
     ++# scroll_track_apply ()
     ++# scroll_watch ()
 
-:= page_html (ids : list string) (dir : string) ((entries, next) : page) : string =
-    timeline_page::labeled_html "Following" entries ++# next_link ids next dir entries ++# scroll_script ()
+:~ page_html (mix : string) (ids : list string) (dir : string) ((entries, next) : page) : string =
+    timeline_page::labeled_html "Following" entries ++# next_link mix ids next dir entries ++# scroll_script ()
 
 := post_stamp ((_, p) : feed_item) : string = field_text "created_at" p
 
@@ -298,7 +371,8 @@
 := feed_page (w : sim_serve::api_world) (query : string) : string =
     := ids = cursor_ids (following w)
     := dir = dir_of query
-    page_dir dir w::feeds (seeded dir ids query w::feeds) 50 |> page_html ids dir
+    := mix = mix_of query
+    page_dir mix dir w::feeds (seeded dir ids query w::feeds) 50 |> page_html mix ids dir
 
 := feed_reply (w : sim_serve::api_world) (r : sim_serve::request) : string =
     erlang_http_server::response_text 200 "text/html; charset=utf-8" (feed_page w r::query)
@@ -335,6 +409,43 @@
     ok_text (erlang_term::apply "file" "read_file" [ erlang_term::charlist full ])
 
 := media_404 () : string = erlang_http_server::response_text 404 "text/plain; charset=utf-8" "not found"
+
+:== tm = erlang_term::term
+
+:~ call (m : string) (f : string) (args : list tm) : tm = erlang_term::apply m f args
+
+:~ tx (s : string) : tm = erlang_term::of s
+
+:~ cas_pair (line : tm) : list tm =
+    := p = call "binary" "split" [ line; tx "\t" ]
+    ? erlang_term::count_of p = 2i32 ?> [ erlang_term::tuple [ erlang_term::item_at 0i32 p; erlang_term::item_at 1i32 p ] ] |: []
+
+:~ split_all (s : string) (sep : string) : tm =
+    call "binary" "split" [ tx s; tx sep; erlang_term::list_term [ erlang_term::atom "global" ] ]
+
+:~ cas_table_of (text : string) : tm =
+    := pairs = erlang_term::items_of (split_all text "\n") |> listm'::collect cas_pair
+    call "maps" "from_list" [ erlang_term::list_term pairs ]
+
+:~ text_or_empty (o : option string) : string = ?= o ?| Some s => s | None => ""
+
+:~ cas_key (path : string) : tm = erlang_term::tuple [ erlang_term::atom "xsim_media_cas"; tx path ]
+
+:~ cas_load (path : string) : tm =
+    := t = cas_table_of (text_or_empty (media_read path))
+    call "persistent_term" "put" [ cas_key path; t ] |> ignore
+    t
+
+:~ cas_table (path : string) : tm =
+    := none = erlang_term::atom "none"
+    := held = call "persistent_term" "get" [ cas_key path; none ]
+    ? erlang_term::equal held none ?> cas_load path |: held
+
+:~ cas_url (table : tm) (rel : string) : string = call "maps" "get" [ tx rel; table; tx "" ] |> erlang_term::cast
+
+:~ cas_redirect (url : string) : string =
+    := extra = "\r\nLocation: " ++# url ++# "\r\nCache-Control: public, max-age=86400"
+    erlang_http_server::response_ranged 302 "text/plain; charset=utf-8" extra ""
 
 := clamp0 (n : i32) : i32 = ? n < 0 ?> 0 |: n
 
@@ -411,9 +522,13 @@
     := total = file_size full
     ? total <= 0 ?> media_404 () |: ranged_hit ctype full range total
 
+:~ cas_or_local (w : sim_serve::api_world) (rel : string) (range : string) : string =
+    := url = cas_url (cas_table (w::media_root ++# "-cas.tsv")) rel
+    ? url <> "" ?> cas_redirect url |: media_hit (media_type rel) (w::media_root ++# "/" ++# rel) range
+
 := media_reply (w : sim_serve::api_world) (path : string) (range : string) : string =
     := rel = sm'::substring 7 (sm'::length path - 7) path
-    ? safe_rel rel ?> media_hit (media_type rel) (w::media_root ++# "/" ++# rel) range |: media_404 ()
+    ? safe_rel rel ?> cas_or_local w rel range |: media_404 ()
 
 := media_route (w : sim_serve::api_world) (r : sim_serve::request) : string =
     media_reply w r::path (erlang_http_server::header_value "range" r::head)
@@ -586,6 +701,22 @@
 ///> gleam
 :# traversal_and_absolute_relpaths_are_refused =
     [ safe_rel "../etc/passwd"; safe_rel "a/../b"; safe_rel "/etc/passwd" ] |> _assert_eq [ !-; !-; !- ]
+
+///> gleam
+:# a_cas_table_maps_each_tab_row_and_skips_the_rest =
+    := t = cas_table_of "a/1.jpg\to/ab.jpg\nbad\n\na/2.mp4\to/cd.mp4\n"
+    (cas_url t "a/1.jpg", cas_url t "a/2.mp4", cas_url t "bad", cas_url t "f/s")
+    |> _assert_eq ("o/ab.jpg", "o/cd.mp4", "", "")
+
+///> gleam
+:# a_cas_hit_redirects_with_its_location_and_no_body =
+    := r = cas_redirect "o/ab.jpg"
+    (sm'::starts_with "HTTP/1.1 302" r, sm'::contains "\r\nLocation: o/ab.jpg\r\n" r, sm'::ends_with "\r\n\r\n" r)
+    |> _assert_eq (!+, !+, !+)
+
+///> gleam
+:# a_missing_cas_file_is_an_empty_table_and_media_stays_local =
+    cas_url (cas_table "no/such/dir/media-cas.tsv") "accounts/u/media/1_0.jpg" |> _assert_eq ""
 
 ///> gleam
 :# windows_drive_and_empty_relpaths_are_refused =

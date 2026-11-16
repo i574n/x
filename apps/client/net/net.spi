@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# net static =
     :< testing
 
@@ -167,13 +167,17 @@
     export "xc_local_minute" ((\ s => local_minute s) : string -> string)
     export "xc_local_midnight" ((\ d => local_midnight d) : string -> string)
 
-:= count_exports () : () = export "xc_requests" ((\ () => requests_made ()) : () -> i32)
+:= count_exports () : () = export "xc_requests" requests_made
 
 := form_exports () : () = export "xc_post_form" ((\ x => form_exchange x) : form_post -> i32 * string)
 
+:~ nonce_now () : string = fresh_nonce ()
+
+:~ seconds_now () : string = unix_seconds ()
+
 := clock_exports () : () =
-    export "xc_fresh_nonce" ((\ () => fresh_nonce ()) : () -> string)
-    export "xc_unix_seconds" ((\ () => unix_seconds ()) : () -> string)
+    export "xc_fresh_nonce" nonce_now
+    export "xc_unix_seconds" seconds_now
 
 ///> rust -d base64=0.23
 :# basic_auth_encodes_the_pair =

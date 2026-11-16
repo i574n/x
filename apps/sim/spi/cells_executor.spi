@@ -62,34 +62,34 @@
 
 := cells_executor (root : string) : executor = \ sources => cells_ran sources root
 
-:= memo_tally () : term =
+:= memo_counters () : term =
     := atomics = erlang_term::list_term [ erlang_term::atom "atomics" ]
     erlang_term::apply "counters" "new" [ erlang_term::of 2i32; atomics ]
 
 := flag_count (flags : list term) (flag : string) : i32 =
     listm::fold (\ n f => ? erlang_term::equal f (erlang_term::atom flag) ?> n + 1i32 |: n) 0 flags
 
-:= counter_added (tally : term) (slot : i32) (n : i32) : () =
-    erlang_term::apply "counters" "add" [ tally; erlang_term::of slot; erlang_term::of n ] |> ignore
+:= counter_added (counters : term) (slot : i32) (n : i32) : () =
+    erlang_term::apply "counters" "add" [ counters; erlang_term::of slot; erlang_term::of n ] |> ignore
 
 := memo_flags (result : term) : list term =
     := memo : erlang_map::erl_map term term = erlang_map::map_view (at "memo" result (no_map ()))
     erlang_map::map_values memo
 
-:= memo_counted (tally : term) (result : term) : () =
+:= memo_counted (counters : term) (result : term) : () =
     := flags = memo_flags result
-    counter_added tally 1 (flag_count flags "hit")
-    counter_added tally 2 (flag_count flags "miss")
+    counter_added counters 1 (flag_count flags "hit")
+    counter_added counters 2 (flag_count flags "miss")
 
-:= counter_at (tally : term) (slot : i32) : i32 =
-    erlang_term::apply "counters" "get" [ tally; erlang_term::of slot ] |> erlang_term::cast
+:= counter_at (counters : term) (slot : i32) : i32 =
+    erlang_term::apply "counters" "get" [ counters; erlang_term::of slot ] |> erlang_term::cast
 
 := clock_ms () : i32 = conv (date_time::monotonic_milliseconds ())
 
-:= memo_counts (tally : term) : i32 * i32 = counter_at tally 1, counter_at tally 2
+:= memo_counts (counters : term) : i32 * i32 = counter_at counters 1, counter_at counters 2
 
-:= cells_counted (root : string) (memo : bool) (tally : term) : executor =
-    \ sources => cells_ran_with memo (memo_counted tally) sources root
+:= cells_counted (root : string) (memo : bool) (counters : term) : executor =
+    \ sources => cells_ran_with memo (memo_counted counters) sources root
 
 := leak_swap (key : string) (digest : string) : string =
     := previous = erlang_process::dictionary_put (erlang_term::atom key) (erlang_term::of digest)

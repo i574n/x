@@ -1,949 +1,719 @@
+import envoy
 import gleam/bit_array
-import gleam/dict
 import gleam/erlang/atom
-import gleam/int
-import gleam/list
+import gleam/otp/actor
+import gleam/result
 import gleam/string
-import xsim_frames/types.{type Uh3, type Us2, type Us12, type Us13, type Uh6, type Uh8, type Uh9, type Uh10, type Uh15, type Us29, type Us30, type Us45, type Uh28, type Uh32, type Uh34, type Uh35, Uh0Nil, Uh1Nil, Uh2Nil, Uh32Cons, Uh32Nil, Uh33Nil, Uh34Cons, Uh34Nil, Uh35Cons, Uh35Nil, Uh3Cons, Uh3Nil, Uh6Cons, Uh6Nil, Uh7Nil, Us12Broken, Us12Held, Us13BreakingEditsFail, Us13NoStaleResults, Us13OneCompilePerPrefix, Us13SequentialEquivalence, Us13UnwantedResultsFreed, Us13WithdrawnDemandHidden, Us21Error, Us21Ok, Us2Some, Us30NoEviction, Us45Crashed, Us45Done, Us45Erred, Us56Error, Us56Ok, Us80Error, Us80Ok, Us81Error, Us81Ok, Us82None, Us82Some}
-import xsim_frames/part1.{dictm_term_sorted, method18, method4, spiral_fs_coerce, spiral_fs_read_file, spiral_fs_write_file, spiral_wrap_signed, split_list_2}
-import xsim_frames/part11.{chain_sources_283, method295}
-import xsim_frames/part16.{closure91, method369, method370, method371, method372, method373, method374, method375, method377, method378, method379, method380, method381, method383, method384, method385, method386, method387}
-import xsim_frames/part2.{delimited_21, method20, method30, method32, method33, method36, method37, method40, method43, taken_31}
-import xsim_frames/part3.{method45, method48, method54, method55, method79}
-import xsim_frames/part4.{from_corpus_61, method96}
-import xsim_frames/part5.{decoded_stream_122, deliveries_129, stream_115}
-import xsim_frames/part6.{exploded_138}
-import xsim_frames/part9.{method258, method259}
+import xsim_frames/types.{type Uh3, type Uh8, type Uh29, type Us84, Uh29Cons, Uh29Nil, Uh3Cons, Uh3Nil, Uh8Cons, Uh8Nil, Us29CellsExecutor, Us29FakeExecutor, Us29LeakingExecutor, Us30NoEviction, Us33Error, Us33Ok, Us36RunParsed, Us36RunRejected, Us56Error, Us56Ok, Us69None, Us69Some, Us70Tick, Us78None, Us78Some, Us80Error, Us80Ok, Us84None, Us84Some, Us85Replied, Us85Unreachable}
+import xsim_frames/part1.{erlang_term_apply, erlang_term_coerce, erlang_term_tuple, spiral_fs_coerce, spiral_fs_is_regular, spiral_fs_read_file, spiral_fs_write_file, spiral_json_quote, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2, unicode_erlang_characters_to_binary}
+import xsim_frames/part11.{closure39, closure69, items_from_300}
+import xsim_frames/part12.{closure70, closure71, closure73, closure74, closure76, closure77, closure78, closure79}
+import xsim_frames/part13.{closure82, closure84, closure85, closure87, closure88, closure89, closure90}
+import xsim_frames/part15.{method369, method370}
+import xsim_frames/part16.{simulated_by_307}
+import xsim_frames/part2.{concat_balanced_22, delimited_21, method20, taken_31}
+import xsim_frames/part3.{method56, method57, method60}
+import xsim_frames/part8.{closure30}
+import xsim_frames/part9.{closure32, closure35, closure36, closure37, flags_parsed_234, method257, method258, quiet_c38}
 
-pub fn outcomes_from_368(v0: fn(Uh3) -> #(Us45, String), v1: fn(Uh3) -> #(Us45, String), v2: Bool, v3: fn(Int) -> Uh3, v4: fn(Nil) -> Int, v5: fn(Nil) -> Int, v6: fn(Int) -> fn(fn(Uh3) -> #(Us45, String)) -> fn(#(Bool, Bool, Us30, Bool, Int)) -> fn(Uh15) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28, Int), v7: Uh3, v8: String, v9: Int, v10: Int, v11: Int, v12: String, v13: Bool, v14: Int, v15: Int, v16: Int, v17: Int, v18: Int, v19: String, v20: String, v21: Us29, v22: Int, v23: Us30, v24: Int, v25: Bool, v26: Bool, v27: Uh9, v28: Uh10, v29: Uh3, v30: Uh10, v31: Int, v32: Uh32) -> Uh32 {
-    let v33 = v31 > v17
-    case v33 {
-        True -> {
-            method369(v32, Uh32Nil)
-        }
-        False -> {
-            let v36 = spiral_wrap_signed(v31 + 1, 32)
-            let v37 = v19 != ""
-            let v66 =
-                case v37 {
-                    True -> {
-                        let v38 = spiral_fs_read_file(v19)
-                        let v39 = method370()
-                        let v40 = method371()
-                        let v41 = case v38 { Ok(x) -> v39(x) Error(x) -> v40(x) }
-                        let v54 =
-                            case v41  {
-                                Us80Error(v51) -> panic as "file_system.read_all_text: file:read_file failed"
-                                Us80Ok(v42) -> {
-                                    let v43 = bit_array.to_string(v42)
-                                    let v44 = method258()
-                                    let v45 = method259()
-                                    let v46 = case v43 { Ok(x) -> v44(x) Error(x) -> v45(x) }
-                                    case v46  {
-                                        Us56Error -> panic as "file_system.read_all_text: the file is not UTF-8"
-                                        Us56Ok(v47) -> v47
-                                    }
-                                }
-                            }
-                        let v55 = decoded_stream_122(v54)
-                        case v55  {
-                            Us21Error(v57) -> {
-                                let v58 = { "xsim: --replay " } <> { v19 }
-                                let v59 = { v58 } <> { ": " }
-                                let v60 = { v59 } <> { v57 }
-                                panic as v60
-                            }
-                            Us21Ok(v56) -> v56
-                        }
-                    }
-                    False -> {
-                        deliveries_129(v30, v31, v18, 6)
-                    }
-                }
-            let v67 = v20 != ""
-            case v67 {
-                True -> {
-                    let v68 = int.to_string(v31)
-                    let v70 = v20 |> string.replace("{schedule}", v68)
-                    let v71 = stream_115(v66)
-                    let v72 = spiral_fs_write_file(v70, v71)
-                    let v73 = spiral_fs_coerce(v72)
-                    let v75 = atom.create("ok")
-                    let v76 = v73 == v75
-                    let v77 = v76 == False
-                    case v77 {
-                        True -> panic as "file_system.write_all_text: the write failed"
-                        False -> Nil
-                    }
-                }
-                False -> Nil
-            }
-            let v78 = v4(Nil)
-            let v79 = v5(Nil)
-            let v80 = v6(v24)
-            let v81 = v80(v0)
-            let v82 = v81(#(True, False, v23, False, v22))
-            let #(v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v119) = v82(v66)
-            let v120 = v5(Nil)
-            let v121 = spiral_wrap_signed(v120 - v79, 32)
-            let v122 = v119 > v78
-            let v123 =
-                case v122 {
-                    True -> v119
-                    False -> v78
-                }
-            let v124 = v4(Nil)
-            let v125 = v124 > v123
-            let v126 =
-                case v125 {
-                    True -> v124
-                    False -> v123
-                }
-            let v128 = method79(v27, 0)
-            let v130 = method96(v30, 0)
-            let v132 = method372(v66, 0)
-            let v133 = dict.keys(v112)
-            let v134 = dictm_term_sorted(v133)
-            let listm_fold = v134 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v136 = x
-            let v137 = acc
-            Uh3Cons(v136, v137)
-            })
-            let v139 = listm_fold
-            let v141 = method4(v139, Uh3Nil)
-            let v143 = method373(v112, v141, Uh0Nil)
-            let v144 = dict.new()
-            let v145 = dict.keys(v89)
-            let v146 = dictm_term_sorted(v145)
-            let listm_fold = v146 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v148 = x
-            let v149 = acc
-            Uh3Cons(v148, v149)
-            })
-            let v151 = listm_fold
-            let v153 = method4(v151, Uh3Nil)
-            let v154 = method295(v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v89, v153, v144)
-            let v155 = dict.keys(v154)
-            let v156 = dictm_term_sorted(v155)
-            let listm_fold = v156 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v158 = x
-            let v159 = acc
-            Uh3Cons(v158, v159)
-            })
-            let v161 = listm_fold
-            let v163 = method4(v161, Uh3Nil)
-            let v165 = method377(v154, v163, Uh1Nil)
-            let v166 = dict.keys(v104)
-            let v167 = dictm_term_sorted(v166)
-            let listm_fold = v167 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v169 = x
-            let v170 = acc
-            Uh3Cons(v169, v170)
-            })
-            let v172 = listm_fold
-            let v174 = method4(v172, Uh3Nil)
-            let v176 = method378(v104, v174, Uh2Nil)
-            let v177 = dict.keys(v105)
-            let v178 = dictm_term_sorted(v177)
-            let listm_fold = v178 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v180 = x
-            let v181 = acc
-            Uh3Cons(v180, v181)
-            })
-            let v183 = listm_fold
-            let v185 = method4(v183, Uh3Nil)
-            let v187 = method378(v105, v185, Uh2Nil)
-            let v188 = dict.keys(v106)
-            let v189 = dictm_term_sorted(v188)
-            let listm_fold = v189 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v191 = x
-            let v192 = acc
-            Uh3Cons(v191, v192)
-            })
-            let v194 = listm_fold
-            let v196 = method4(v194, Uh3Nil)
-            let v198 = method378(v106, v196, Uh2Nil)
-            let v199 = dict.keys(v98)
-            let v200 = dictm_term_sorted(v199)
-            let listm_fold = v200 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v202 = x
-            let v203 = acc
-            Uh3Cons(v202, v203)
-            })
-            let v205 = listm_fold
-            let v206 =
-                case v115  {
-                    Us30NoEviction -> False
-                    _ -> True
-                }
-            let v208 = method379(v143, v165, v176, v187, v198, v205, v206, v143, Uh0Nil)
-            let v210 = method380(v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v1, v208, Uh33Nil)
-            let v211 = dict.keys(v112)
-            let v212 = dictm_term_sorted(v211)
-            let listm_fold = v212 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v214 = x
-            let v215 = acc
-            Uh3Cons(v214, v215)
-            })
-            let v217 = listm_fold
-            let v219 = method4(v217, Uh3Nil)
-            let v221 = method373(v112, v219, Uh0Nil)
-            let v222 = dict.new()
-            let v223 = dict.keys(v89)
-            let v224 = dictm_term_sorted(v223)
-            let listm_fold = v224 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v226 = x
-            let v227 = acc
-            Uh3Cons(v226, v227)
-            })
-            let v229 = listm_fold
-            let v231 = method4(v229, Uh3Nil)
-            let v232 = method295(v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v89, v231, v222)
-            let v233 = dict.keys(v232)
-            let v234 = dictm_term_sorted(v233)
-            let listm_fold = v234 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v236 = x
-            let v237 = acc
-            Uh3Cons(v236, v237)
-            })
-            let v239 = listm_fold
-            let v241 = method4(v239, Uh3Nil)
-            let v243 = method377(v232, v241, Uh1Nil)
-            let v244 = dict.keys(v104)
-            let v245 = dictm_term_sorted(v244)
-            let listm_fold = v245 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v247 = x
-            let v248 = acc
-            Uh3Cons(v247, v248)
-            })
-            let v250 = listm_fold
-            let v252 = method4(v250, Uh3Nil)
-            let v254 = method378(v104, v252, Uh2Nil)
-            let v255 = dict.keys(v105)
-            let v256 = dictm_term_sorted(v255)
-            let listm_fold = v256 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v258 = x
-            let v259 = acc
-            Uh3Cons(v258, v259)
-            })
-            let v261 = listm_fold
-            let v263 = method4(v261, Uh3Nil)
-            let v265 = method378(v105, v263, Uh2Nil)
-            let v266 = dict.keys(v106)
-            let v267 = dictm_term_sorted(v266)
-            let listm_fold = v267 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v269 = x
-            let v270 = acc
-            Uh3Cons(v269, v270)
-            })
-            let v272 = listm_fold
-            let v274 = method4(v272, Uh3Nil)
-            let v276 = method378(v106, v274, Uh2Nil)
-            let v277 = dict.keys(v98)
-            let v278 = dictm_term_sorted(v277)
-            let listm_fold = v278 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v280 = x
-            let v281 = acc
-            Uh3Cons(v280, v281)
-            })
-            let v283 = listm_fold
-            let v284 =
-                case v115  {
-                    Us30NoEviction -> False
-                    _ -> True
-                }
-            let v286 = method381(v221, v243, v254, v265, v276, v283, v284, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v210, v1, v221, Uh0Nil)
-            let v288 = method30(v286, Uh3Nil)
-            let v293 =
-                case v288  {
-                    Uh3Nil -> Us12Held
-                    _ -> {
-                        let v291 = taken_31(5, v288)
-                        Us12Broken(v291)
-                    }
-                }
-            let v295 = method32(v221, v243, v254, v265, v276, v283, v284, v221, Uh0Nil)
-            let v297 = method30(v295, Uh3Nil)
-            let v302 =
-                case v297  {
-                    Uh3Nil -> Us12Held
-                    _ -> {
-                        let v300 = taken_31(5, v297)
-                        Us12Broken(v300)
-                    }
-                }
-            let v304 = method33(v221, v243, v254, v265, v276, v283, v284, v254, Uh2Nil)
-            let v306 = method36(v304, Uh3Nil)
-            let v311 =
-                case v306  {
-                    Uh3Nil -> Us12Held
-                    _ -> {
-                        let v309 = taken_31(5, v306)
-                        Us12Broken(v309)
-                    }
-                }
-            let v313 = method37(v221, v243, v254, v265, v276, v283, v284, v221, Uh0Nil)
-            let v315 = method30(v313, Uh3Nil)
-            let v320 =
-                case v315  {
-                    Uh3Nil -> Us12Held
-                    _ -> {
-                        let v318 = taken_31(5, v315)
-                        Us12Broken(v318)
-                    }
-                }
-            let v348 =
-                case v284 {
-                    True -> {
-                        let v322 = method40(v221, v243, v254, v265, v276, v283, v284, v283, Uh3Nil)
-                        let v327 =
-                            case v322  {
-                                Uh3Nil -> Us12Held
-                                _ -> {
-                                    let v325 = taken_31(5, v322)
-                                    Us12Broken(v325)
-                                }
-                            }
-                        let v334 = Uh6Cons(Us13UnwantedResultsFreed, v327, Uh6Nil)
-                        let v335 = Uh6Cons(Us13WithdrawnDemandHidden, v320, v334)
-                        let v336 = Uh6Cons(Us13OneCompilePerPrefix, v311, v335)
-                        let v337 = Uh6Cons(Us13NoStaleResults, v302, v336)
-                        Uh6Cons(Us13SequentialEquivalence, v293, v337)
-                    }
-                    False -> {
-                        let v344 = Uh6Cons(Us13WithdrawnDemandHidden, v320, Uh6Nil)
-                        let v345 = Uh6Cons(Us13OneCompilePerPrefix, v311, v344)
-                        let v346 = Uh6Cons(Us13NoStaleResults, v302, v345)
-                        Uh6Cons(Us13SequentialEquivalence, v293, v346)
-                    }
-                }
-            let v438 =
-                case v2 {
-                    True -> {
-                        let v349 = dict.new()
-                        let v350 = method383(v29, v349)
-                        let v351 = dict.keys(v112)
-                        let v352 = dictm_term_sorted(v351)
-                        let listm_fold = v352 |> list.fold (Uh3Nil, fn (acc, x) {
-                        let v354 = x
-                        let v355 = acc
-                        Uh3Cons(v354, v355)
-                        })
-                        let v357 = listm_fold
-                        let v359 = method4(v357, Uh3Nil)
-                        let v361 = method373(v112, v359, Uh0Nil)
-                        let v362 = dict.new()
-                        let v363 = dict.keys(v89)
-                        let v364 = dictm_term_sorted(v363)
-                        let listm_fold = v364 |> list.fold (Uh3Nil, fn (acc, x) {
-                        let v366 = x
-                        let v367 = acc
-                        Uh3Cons(v366, v367)
-                        })
-                        let v369 = listm_fold
-                        let v371 = method4(v369, Uh3Nil)
-                        let v372 = method295(v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v89, v371, v362)
-                        let v373 = dict.keys(v372)
-                        let v374 = dictm_term_sorted(v373)
-                        let listm_fold = v374 |> list.fold (Uh3Nil, fn (acc, x) {
-                        let v376 = x
-                        let v377 = acc
-                        Uh3Cons(v376, v377)
-                        })
-                        let v379 = listm_fold
-                        let v381 = method4(v379, Uh3Nil)
-                        let _v383 = method377(v372, v381, Uh1Nil)
-                        let v384 = dict.keys(v104)
-                        let v385 = dictm_term_sorted(v384)
-                        let listm_fold = v385 |> list.fold (Uh3Nil, fn (acc, x) {
-                        let v387 = x
-                        let v388 = acc
-                        Uh3Cons(v387, v388)
-                        })
-                        let v390 = listm_fold
-                        let v392 = method4(v390, Uh3Nil)
-                        let _v394 = method378(v104, v392, Uh2Nil)
-                        let v395 = dict.keys(v105)
-                        let v396 = dictm_term_sorted(v395)
-                        let listm_fold = v396 |> list.fold (Uh3Nil, fn (acc, x) {
-                        let v398 = x
-                        let v399 = acc
-                        Uh3Cons(v398, v399)
-                        })
-                        let v401 = listm_fold
-                        let v403 = method4(v401, Uh3Nil)
-                        let _v405 = method378(v105, v403, Uh2Nil)
-                        let v406 = dict.keys(v106)
-                        let v407 = dictm_term_sorted(v406)
-                        let listm_fold = v407 |> list.fold (Uh3Nil, fn (acc, x) {
-                        let v409 = x
-                        let v410 = acc
-                        Uh3Cons(v409, v410)
-                        })
-                        let v412 = listm_fold
-                        let v414 = method4(v412, Uh3Nil)
-                        let _v416 = method378(v106, v414, Uh2Nil)
-                        let v417 = dict.keys(v98)
-                        let v418 = dictm_term_sorted(v417)
-                        let listm_fold = v418 |> list.fold (Uh3Nil, fn (acc, x) {
-                        let v420 = x
-                        let v421 = acc
-                        Uh3Cons(v420, v421)
-                        })
-                        let _v423 = listm_fold
-                        let v426 = method384(v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v350, v361, Uh0Nil)
-                        let v428 = method30(v426, Uh3Nil)
-                        let v433 =
-                            case v428  {
-                                Uh3Nil -> Us12Held
-                                _ -> {
-                                    let v431 = taken_31(5, v428)
-                                    Us12Broken(v431)
-                                }
-                            }
-                        let v436 = Uh6Cons(Us13BreakingEditsFail, v433, Uh6Nil)
-                        method385(v348, v436)
-                    }
-                    False -> v348
-                }
-            let v439 = " "
-            let v440 = dict.keys(v104)
-            let v441 = dictm_term_sorted(v440)
-            let listm_fold = v441 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v443 = x
-            let v444 = acc
-            Uh3Cons(v443, v444)
-            })
-            let v446 = listm_fold
-            let v448 = method4(v446, Uh3Nil)
-            let v450 = method386(v104, v448, 0)
-            let v451 = int.to_string(v450)
-            let v452 = { "starts=" } <> { v451 }
-            let v453 = dict.size(v98)
-            let v454 = int.to_string(v453)
-            let v455 = { "prefixes=" } <> { v454 }
-            let v456 = int.to_string(v111)
-            let v457 = { "peak_results=" } <> { v456 }
-            let v458 = dict.keys(v106)
-            let v459 = dictm_term_sorted(v458)
-            let listm_fold = v459 |> list.fold (Uh3Nil, fn (acc, x) {
-            let v461 = x
-            let v462 = acc
-            Uh3Cons(v461, v462)
-            })
-            let v464 = listm_fold
-            let v466 = method4(v464, Uh3Nil)
-            let v468 = method386(v106, v466, 0)
-            let v469 = int.to_string(v468)
-            let v470 = { "evictions=" } <> { v469 }
-            let v471 = int.to_string(v108)
-            let v472 = { "rescues=" } <> { v471 }
-            let v473 = int.to_string(v109)
-            let v474 = { "recomputes=" } <> { v473 }
-            let v475 = int.to_string(v107)
-            let v476 = { "cancels=" } <> { v475 }
-            let v477 = dict.size(v112)
-            let v478 = int.to_string(v477)
-            let v479 = { "visible=" } <> { v478 }
-            let v480 = int.to_string(v110)
-            let v481 = { "peak_inflight=" } <> { v480 }
-            let v482 = int.to_string(v126)
-            let v483 = { "peak_beam_mb=" } <> { v482 }
-            let v484 = int.to_string(v121)
-            let v485 = { "ms=" } <> { v484 }
-            let v486 = int.to_string(v14)
-            let v487 = { "seed=" } <> { v486 }
-            let v488 = int.to_string(v31)
-            let v489 = { "schedule=" } <> { v488 }
-            let v490 = int.to_string(v128)
-            let v491 = { "posts=" } <> { v490 }
-            let v492 = int.to_string(v130)
-            let v493 = { "events=" } <> { v492 }
-            let v494 = int.to_string(v132)
-            let v495 = { "deliveries=" } <> { v494 }
-            let v496 = int.to_string(v94)
-            let v497 = { "duplicates=" } <> { v496 }
-            let v498 = int.to_string(v95)
-            let v499 = { "buffered=" } <> { v498 }
-            let v500 = int.to_string(v92)
-            let v501 = { "framed=" } <> { v500 }
-            let v502 = int.to_string(v93)
-            let v503 = { "framed_edits=" } <> { v502 }
-            let v505 = Uh3Cons(v485, Uh3Nil)
-            let v506 = Uh3Cons(v483, v505)
-            let v507 = Uh3Cons(v481, v506)
-            let v508 = Uh3Cons(v479, v507)
-            let v509 = Uh3Cons(v476, v508)
-            let v510 = Uh3Cons(v474, v509)
-            let v511 = Uh3Cons(v472, v510)
-            let v512 = Uh3Cons(v470, v511)
-            let v513 = Uh3Cons(v457, v512)
-            let v514 = Uh3Cons(v455, v513)
-            let v515 = Uh3Cons(v452, v514)
-            let v516 = Uh3Cons(v503, v515)
-            let v517 = Uh3Cons(v501, v516)
-            let v518 = Uh3Cons(v499, v517)
-            let v519 = Uh3Cons(v497, v518)
-            let v520 = Uh3Cons(v495, v519)
-            let v521 = Uh3Cons(v493, v520)
-            let v522 = Uh3Cons(v491, v521)
-            let v523 = Uh3Cons(v489, v522)
-            let v524 = Uh3Cons(v487, v523)
-            let v525 = delimited_21(v439, v524)
-            let v526 = { "XSIM " } <> { v525 }
-            let v527 = { v526 } <> { " " }
-            let v529 = method43(v438, Uh3Nil)
-            let v530 = delimited_21(v439, v529)
-            let v531 = { v527 } <> { v530 }
-            let v532 = { v531 } <> { "\n" }
-            let v533 = { "schedule=\"" } <> { v488 }
-            let v534 = { v533 } <> { "\"" }
-            let v535 = { "seed=\"" } <> { v486 }
-            let v536 = { v535 } <> { "\"" }
-            let v537 = ","
-            let v539 = Uh3Cons(v534, Uh3Nil)
-            let v540 = Uh3Cons(v536, v539)
-            let v541 = delimited_21(v537, v540)
-            let v542 = { "x_sim_run_ms{" } <> { v541 }
-            let v543 = { v542 } <> { "} " }
-            let v544 = { v543 } <> { v484 }
-            let v545 = { v544 } <> { "\n" }
-            let v547 = Uh3Cons(v534, Uh3Nil)
-            let v548 = Uh3Cons(v536, v547)
-            let v549 = delimited_21(v537, v548)
-            let v550 = { "x_sim_deliveries_total{" } <> { v549 }
-            let v551 = { v550 } <> { "} " }
-            let v552 = { v551 } <> { v494 }
-            let v553 = { v545 } <> { v552 }
-            let v554 = { v532 } <> { v553 }
-            let v556 = v3(v31)
-            let v557 = Uh3Cons(v554, v556)
-            let v558 = delimited_21("\n", v557)
-            let v560 = method387(v438, Uh3Nil)
-            let #(v655, v656, v657, v658, v659, v660, v661, v662, v663, v664, v665, v666, v667, v668, v669, v670, v671, v672, v673, v674, v675, v676, v677, v678, v679, v680, v681, v682, v683, v684, v685, v686, v687, v688, v689, v690, v691, v692) =
-                case v560  {
-                    Uh3Cons(v561, v562) -> {
-                        let v563 = { v558 } <> { "\n" }
-                        let v564 = Us2Some(v561)
-                        let v566 = chain_sources_283(v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v564, Uh3Nil)
-                        let v567 = { "XSIM explain " } <> { v561 }
-                        let v568 = { v567 } <> { " cells=" }
-                        let v570 = method20(v566, 0)
-                        let v571 = int.to_string(v570)
-                        let v572 = { v568 } <> { v571 }
-                        let v573 = { v572 } <> { "\n  concurrent=" }
-                        let v574 = dict.get(v112, v561)
-                        let v575 = method374()
-                        let v576 = method375()
-                        let v577 = case v574 { Ok(x) -> v575(x) Error(x) -> v576(x) }
-                        let v584 =
-                            case v577  {
-                                Us81Error -> Us82None
-                                Us81Ok(v578, v579, v580) -> Us82Some(v578, v579, v580)
-                            }
-                        let v600 =
-                            case v584  {
-                                Us82None -> {
-                                    "nil"
-                                }
-                                Us82Some(v585, v586, v587) -> {
-                                    let v588 = { "%{out: \"" } <> { v587 }
-                                    let v589 = { v588 } <> { "\", status: :" }
-                                    let v595 =
-                                        case v586  {
-                                            Us45Crashed -> {
-                                                "crash"
-                                            }
-                                            Us45Done -> {
-                                                "ok"
-                                            }
-                                            Us45Erred -> {
-                                                "error"
-                                            }
-                                        }
-                                    let v596 = { v589 } <> { v595 }
-                                    let v597 = { v596 } <> { "}" }
-                                    v597
-                                }
-                            }
-                        let v601 = { v573 } <> { v600 }
-                        let v602 = { v601 } <> { "\n  sequential=" }
-                        let #(v603, v604) = v1(v566)
-                        let v605 = { "%{out: \"" } <> { v604 }
-                        let v606 = { v605 } <> { "\", status: :" }
-                        let v612 =
-                            case v603  {
-                                Us45Crashed -> {
-                                    "crash"
-                                }
-                                Us45Done -> {
-                                    "ok"
-                                }
-                                Us45Erred -> {
-                                    "error"
-                                }
-                            }
-                        let v613 = { v606 } <> { v612 }
-                        let v614 = { v613 } <> { "}" }
-                        let v615 = { v602 } <> { v614 }
-                        let v616 = { v563 } <> { v615 }
-                        #(v616, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v438)
-                    }
-                    _ -> {
-                        let #(v617, v618, v619, v620, v621, v622, v623, v624, v625, v626, v627, v628, v629, v630, v631, v632, v633, v634, v635, v636, v637, v638, v639, v640, v641, v642, v643, v644, v645, v646, v647, v648, v649, v650, v651, v652, v653, v654) =
-                            case v560  {
-                                Uh3Nil -> #(v558, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v438)
-                                _ -> panic as "spiral: union case ruled out by partial evaluation"
-                            }
-                        #(v617, v618, v619, v620, v621, v622, v623, v624, v625, v626, v627, v628, v629, v630, v631, v632, v633, v634, v635, v636, v637, v638, v639, v640, v641, v642, v643, v644, v645, v646, v647, v648, v649, v650, v651, v652, v653, v654)
-                    }
-                }
-            let v693 = Uh32Cons(v655, v656, v657, v658, v659, v660, v661, v662, v663, v664, v665, v666, v667, v668, v669, v670, v671, v672, v673, v674, v675, v676, v677, v678, v679, v680, v681, v682, v683, v684, v685, v686, v687, v688, v689, v690, v691, v692, v32)
-            outcomes_from_368(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v36, v693)
-        }
-    }
-}
-
-pub fn method388(v0: Uh32, v1: Uh3) -> Uh3 {
-    case v0  {
-        Uh32Cons(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40) -> {
-            let v41 = method388(v40, v1)
-            Uh3Cons(v2, v41)
-        }
-        Uh32Nil -> v1
-    }
-}
-
-pub fn method389(v0: Uh32, v1: Uh34) -> Uh34 {
-    case v0  {
-        Uh32Cons(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40) -> {
-            let v41 = method389(v40, v1)
-            Uh34Cons(v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v41)
-        }
-        Uh32Nil -> v1
-    }
-}
-
-pub fn method390(v0: Uh32, v1: Uh35) -> Uh35 {
-    case v0  {
-        Uh32Cons(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40) -> {
-            let v41 = method390(v40, v1)
-            Uh35Cons(v39, v41)
-        }
-        Uh32Nil -> v1
-    }
-}
-
-pub fn commuted_runs_391(v0: Uh34) -> Us12 {
-    case v0  {
-        Uh34Cons(v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37) -> {
-            case v37  {
-                Uh34Cons(v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74) -> {
-                    let v75 = dict.keys(v30)
-                    let v76 = dictm_term_sorted(v75)
-                    let listm_fold = v76 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v78 = x
-                    let v79 = acc
-                    Uh3Cons(v78, v79)
-                    })
-                    let v81 = listm_fold
-                    let v83 = method4(v81, Uh3Nil)
-                    let v85 = method373(v30, v83, Uh0Nil)
-                    let v86 = dict.new()
-                    let v87 = dict.keys(v7)
-                    let v88 = dictm_term_sorted(v87)
-                    let listm_fold = v88 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v90 = x
-                    let v91 = acc
-                    Uh3Cons(v90, v91)
-                    })
-                    let v93 = listm_fold
-                    let v95 = method4(v93, Uh3Nil)
-                    let v96 = method295(v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v7, v95, v86)
-                    let v97 = dict.keys(v96)
-                    let v98 = dictm_term_sorted(v97)
-                    let listm_fold = v98 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v100 = x
-                    let v101 = acc
-                    Uh3Cons(v100, v101)
-                    })
-                    let v103 = listm_fold
-                    let v105 = method4(v103, Uh3Nil)
-                    let _v107 = method377(v96, v105, Uh1Nil)
-                    let v108 = dict.keys(v22)
-                    let v109 = dictm_term_sorted(v108)
-                    let listm_fold = v109 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v111 = x
-                    let v112 = acc
-                    Uh3Cons(v111, v112)
-                    })
-                    let v114 = listm_fold
-                    let v116 = method4(v114, Uh3Nil)
-                    let _v118 = method378(v22, v116, Uh2Nil)
-                    let v119 = dict.keys(v23)
-                    let v120 = dictm_term_sorted(v119)
-                    let listm_fold = v120 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v122 = x
-                    let v123 = acc
-                    Uh3Cons(v122, v123)
-                    })
-                    let v125 = listm_fold
-                    let v127 = method4(v125, Uh3Nil)
-                    let _v129 = method378(v23, v127, Uh2Nil)
-                    let v130 = dict.keys(v24)
-                    let v131 = dictm_term_sorted(v130)
-                    let listm_fold = v131 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v133 = x
-                    let v134 = acc
-                    Uh3Cons(v133, v134)
-                    })
-                    let v136 = listm_fold
-                    let v138 = method4(v136, Uh3Nil)
-                    let _v140 = method378(v24, v138, Uh2Nil)
-                    let v141 = dict.keys(v16)
-                    let v142 = dictm_term_sorted(v141)
-                    let listm_fold = v142 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v144 = x
-                    let v145 = acc
-                    Uh3Cons(v144, v145)
-                    })
-                    let _v147 = listm_fold
-                    let v149 = dict.keys(v67)
-                    let v150 = dictm_term_sorted(v149)
-                    let listm_fold = v150 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v152 = x
-                    let v153 = acc
-                    Uh3Cons(v152, v153)
-                    })
-                    let v155 = listm_fold
-                    let v157 = method4(v155, Uh3Nil)
-                    let v159 = method373(v67, v157, Uh0Nil)
-                    let v160 = dict.new()
-                    let v161 = dict.keys(v44)
-                    let v162 = dictm_term_sorted(v161)
-                    let listm_fold = v162 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v164 = x
-                    let v165 = acc
-                    Uh3Cons(v164, v165)
-                    })
-                    let v167 = listm_fold
-                    let v169 = method4(v167, Uh3Nil)
-                    let v170 = method295(v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v44, v169, v160)
-                    let v171 = dict.keys(v170)
-                    let v172 = dictm_term_sorted(v171)
-                    let listm_fold = v172 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v174 = x
-                    let v175 = acc
-                    Uh3Cons(v174, v175)
-                    })
-                    let v177 = listm_fold
-                    let v179 = method4(v177, Uh3Nil)
-                    let v181 = method377(v170, v179, Uh1Nil)
-                    let v182 = dict.keys(v59)
-                    let v183 = dictm_term_sorted(v182)
-                    let listm_fold = v183 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v185 = x
-                    let v186 = acc
-                    Uh3Cons(v185, v186)
-                    })
-                    let v188 = listm_fold
-                    let v190 = method4(v188, Uh3Nil)
-                    let v192 = method378(v59, v190, Uh2Nil)
-                    let v193 = dict.keys(v60)
-                    let v194 = dictm_term_sorted(v193)
-                    let listm_fold = v194 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v196 = x
-                    let v197 = acc
-                    Uh3Cons(v196, v197)
-                    })
-                    let v199 = listm_fold
-                    let v201 = method4(v199, Uh3Nil)
-                    let v203 = method378(v60, v201, Uh2Nil)
-                    let v204 = dict.keys(v61)
-                    let v205 = dictm_term_sorted(v204)
-                    let listm_fold = v205 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v207 = x
-                    let v208 = acc
-                    Uh3Cons(v207, v208)
-                    })
-                    let v210 = listm_fold
-                    let v212 = method4(v210, Uh3Nil)
-                    let v214 = method378(v61, v212, Uh2Nil)
-                    let v215 = dict.keys(v53)
-                    let v216 = dictm_term_sorted(v215)
-                    let listm_fold = v216 |> list.fold (Uh3Nil, fn (acc, x) {
-                    let v218 = x
-                    let v219 = acc
-                    Uh3Cons(v218, v219)
-                    })
-                    let v221 = listm_fold
-                    let v222 =
-                        case v70  {
-                            Us30NoEviction -> False
-                            _ -> True
-                        }
-                    let v224 = method45(v159, v181, v192, v203, v214, v221, v222, v85, Uh0Nil)
-                    let v226 = method30(v224, Uh3Nil)
-                    let v231 =
-                        case v226  {
-                            Uh3Nil -> Us12Held
-                            _ -> {
-                                let v229 = taken_31(5, v226)
-                                Us12Broken(v229)
-                            }
-                        }
-                    let v241 =
-                        case v231  {
-                            Us12Held -> {
-                                let v233 = method48(v85, 0)
-                                let v235 = method48(v159, 0)
-                                let v236 = v233 == v235
-                                case v236 {
-                                    True -> Us12Held
-                                    False -> {
-                                        Us12Broken(Uh3Nil)
-                                    }
-                                }
-                            }
-                            _ -> v231
-                        }
-                    case v241  {
-                        Us12Held -> {
-                            let v242 = Uh34Cons(v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74)
-                            commuted_runs_391(v242)
-                        }
-                        _ -> v241
-                    }
-                }
-                _ -> Us12Held
-            }
-        }
-        _ -> Us12Held
-    }
-}
-
-pub fn closure107(capt: Nil) -> fn(#(Us13, Us12)) -> Bool {
+pub fn closure29(capt: Nil) -> fn(#(String, String, String)) -> String {
     fn (dom) {
-        let #(_v0, v1) = dom
-        case v1  {
-            Us12Held -> False
-            _ -> True
+        let #(v0, v1, v2) = dom
+        let v4 = atom.create("atomics")
+        let v5 = erlang_term_coerce(v4)
+        let v6 = []
+        let v7 = [v5, ..v6]
+        let v8 = erlang_term_coerce(v7)
+        let v9 = erlang_term_coerce(2)
+        let v11 = atom.create("counters")
+        let v13 = atom.create("new")
+        let v14 = []
+        let v15 = [v8, ..v14]
+        let v16 = [v9, ..v15]
+        let v17 = erlang_term_apply(v11, v13, v16)
+        let v18 = unicode_erlang_characters_to_binary([0])
+        let v19 = v0 == ""
+        let v22 =
+            case v19 {
+                True -> Uh3Nil
+                False -> split_list_2(v18, v0)
+            }
+        let v23 = unicode_erlang_characters_to_binary([1])
+        let v24 = split_list_2(v23, v1)
+        let v25 = unicode_erlang_characters_to_binary([0])
+        let v27 = method60(v25, v24, Uh8Nil)
+        let v28 = closure30(Nil)
+        let v29 = closure32(Nil)
+        let v31 = ""
+        let v47 = flags_parsed_234(v28, v29, Uh3Nil, v31, -1, 0, 0, v31, False, 1, 8, 3, 2, 100, v31, v31, Us29FakeExecutor, 4, Us30NoEviction, 0, False, False, v22)
+        let v80 =
+            case v47  {
+                Us33Error(v77) -> Us36RunRejected(v77)
+                Us33Ok(v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67) -> {
+                    let v69 = method20(v48, 0)
+                    let v70 = v69 == 0
+                    let v72 =
+                        case v70 {
+                            True -> {
+                                v49 == ""
+                            }
+                            False -> False
+                        }
+                    case v72 {
+                        True -> {
+                            Us36RunRejected("missing --spi or --spi-file")
+                        }
+                        False -> Us36RunParsed(v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67)
+                    }
+                }
+            }
+        case v80  {
+            Us36RunParsed(v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100) -> {
+                let #(v155, v156, v157, _v158, _v159, _v160, v161) =
+                    case v95  {
+                        Us29FakeExecutor -> {
+                            let v101 = closure35(Nil)
+                            let v102 = closure36(Nil)
+                            let v103 = closure37(Nil)
+                            let v104 = quiet_c38(Nil)
+                            let v105 = closure39(Nil)
+                            #(v101, v102, False, v103, v104, v104, v105)
+                        }
+                        _ -> {
+                            let #(v148, v149, v150, v151, v152, v153, v154) =
+                                case v95  {
+                                    Us29CellsExecutor -> {
+                                        let v106 = closure69(#(v2, v99, v17))
+                                        let v107 = closure70(#(v2))
+                                        let v108 = closure37(Nil)
+                                        let v109 = quiet_c38(Nil)
+                                        let v110 = closure39(Nil)
+                                        #(v106, v107, True, v108, v109, v109, v110)
+                                    }
+                                    _ -> {
+                                        let #(v141, v142, v143, v144, v145, v146, v147) =
+                                            case v95  {
+                                                Us29LeakingExecutor -> {
+                                                    let v111 = actor.new(v31)
+                                                    let v112 = closure71(Nil)
+                                                    let v113 = actor.on_message(v111, fn(state, message) { v112(state)(message) })
+                                                    let v114 = actor.start(v113)
+                                                    let v115 = result.is_ok(v114)
+                                                    let v119 =
+                                                        case v115 {
+                                                            True -> {
+                                                                let v116 = result.lazy_unwrap(v114, fn() { panic }).data
+                                                                Us69Some(v116)
+                                                            }
+                                                            False -> Us69None
+                                                        }
+                                                    let v124 =
+                                                        case v119  {
+                                                            Us69None -> closure73(Nil)
+                                                            Us69Some(v120) -> closure74(#(v120))
+                                                        }
+                                                    let v125 = actor.new(v31)
+                                                    let v126 = actor.on_message(v125, fn(state, message) { v112(state)(message) })
+                                                    let v127 = actor.start(v126)
+                                                    let v128 = result.is_ok(v127)
+                                                    let v132 =
+                                                        case v128 {
+                                                            True -> {
+                                                                let v129 = result.lazy_unwrap(v127, fn() { panic }).data
+                                                                Us69Some(v129)
+                                                            }
+                                                            False -> Us69None
+                                                        }
+                                                    let v137 =
+                                                        case v132  {
+                                                            Us69None -> closure76(Nil)
+                                                            Us69Some(v133) -> closure74(#(v133))
+                                                        }
+                                                    let v138 = closure37(Nil)
+                                                    let v139 = quiet_c38(Nil)
+                                                    let v140 = closure39(Nil)
+                                                    #(v124, v137, False, v138, v139, v139, v140)
+                                                }
+                                                _ -> panic as "spiral: union case ruled out by partial evaluation"
+                                            }
+                                        #(v141, v142, v143, v144, v145, v146, v147)
+                                    }
+                                }
+                            #(v148, v149, v150, v151, v152, v153, v154)
+                        }
+                    }
+                let v164 =
+                    case v99 {
+                        True -> closure77(#(v2, v17, v2, v17))
+                        False -> closure78(Nil)
+                    }
+                let v245 =
+                    case v100 {
+                        True -> {
+                            let v165 = "Elixir.System"
+                            let v166 = atom.create(v165)
+                            let v168 = atom.create("tmp_dir!")
+                            let v169 = []
+                            let v170 = erlang_term_apply(v166, v168, v169)
+                            let v171 = erlang_term_coerce(v170)
+                            let v172 = { v171 } <> { "/xsim-tree-sample-" }
+                            let v173 = atom.create(v165)
+                            let v175 = atom.create("pid")
+                            let v176 = []
+                            let v177 = erlang_term_apply(v173, v175, v176)
+                            let v178 = erlang_term_coerce(v177)
+                            let v179 = { v172 } <> { v178 }
+                            let v180 = { v179 } <> { ".ps1" }
+                            let v198 = Uh3Cons("\"%(%tree.Count) %([int64](%bytes / 1MB))\"", Uh3Nil)
+                            let v199 = Uh3Cons("%bytes = (%mine | Measure-Object WorkingSetSize -Sum).Sum", v198)
+                            let v200 = Uh3Cons("%mine = %all | ? { %tree.Contains([int]%_.ProcessId) }", v199)
+                            let v201 = Uh3Cons("}", v200)
+                            let v202 = Uh3Cons("  }", v201)
+                            let v203 = Uh3Cons("    if (%up -and %kid -ne %tree[%i]) { %tree.Add(%kid) }", v202)
+                            let v204 = Uh3Cons("    %up = %p.ParentProcessId -eq %tree[%i]", v203)
+                            let v205 = Uh3Cons("    %kid = [int]%p.ProcessId", v204)
+                            let v206 = Uh3Cons("  foreach (%p in %all) {", v205)
+                            let v207 = Uh3Cons("for (%i = 0; %i -lt %tree.Count; %i++) {", v206)
+                            let v208 = Uh3Cons("%tree.Add(%Root)", v207)
+                            let v209 = Uh3Cons("%tree = [Collections.Generic.List[int]]::new()", v208)
+                            let v210 = Uh3Cons("if (-not (%all | ? ProcessId -eq %Root)) { exit 0 }", v209)
+                            let v211 = Uh3Cons("%all = @(Get-CimInstance Win32_Process)", v210)
+                            let v212 = Uh3Cons("param([int]%Root)", v211)
+                            let v213 = concat_balanced_22("\n", v212)
+                            let v216 = v213 |> string.replace("%", "$")
+                            let v217 = spiral_fs_write_file(v180, v216)
+                            let v218 = spiral_fs_coerce(v217)
+                            let v220 = atom.create("ok")
+                            let v221 = v218 == v220
+                            let v222 = v221 == False
+                            case v222 {
+                                True -> panic as "file_system.write_all_text: the write failed"
+                                False -> Nil
+                            }
+                            let v223 = closure79(#(v180))
+                            let v224 = actor.new_with_initialiser(10000, fn(me) { Ok(actor.initialised(v223(me)) |> actor.returning(me)) })
+                            let v225 = closure82(Nil)
+                            let v226 = actor.on_message(v224, fn(state, message) { v225(state)(message) })
+                            let v227 = actor.start(v226)
+                            let v228 = result.is_ok(v227)
+                            let v232 =
+                                case v228 {
+                                    True -> {
+                                        let v229 = result.lazy_unwrap(v227, fn() { panic }).data
+                                        Us78Some(v229)
+                                    }
+                                    False -> Us78None
+                                }
+                            let v238 =
+                                case v232  {
+                                    Us78None -> Us78None
+                                    Us78Some(v233) -> {
+                                        actor.send(v233, Us70Tick)
+                                        Us78Some(v233)
+                                    }
+                                }
+                            case v238  {
+                                Us78None -> closure84(Nil)
+                                Us78Some(v239) -> closure85(#(v239))
+                            }
+                        }
+                        False -> closure87(Nil)
+                    }
+                let v246 = closure88(#(v164, v245))
+                let v247 = closure89(Nil)
+                let v248 = closure90(Nil)
+                let v249 = simulated_by_307(v155, v156, v157, v246, v247, v248, v161, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v27)
+                delimited_21("\n", v249)
+            }
+            Us36RunRejected(v252) -> {
+                let v253 = { "XSIM rejected " } <> { v252 }
+                v253
+            }
         }
     }
 }
 
-pub fn method393() -> fn(#(Us13, Us12)) -> Bool {
-    closure107(Nil)
+pub fn method395(v0: Uh29, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh29Cons(v2, v3) -> {
+            let v4 = method395(v3, v1)
+            let v6 = atom.create("unicode")
+            let v8 = atom.create("characters_to_binary")
+            let v9 = []
+            let v10 = [v2, ..v9]
+            let v11 = erlang_term_apply(v6, v8, v10)
+            let v12 = erlang_term_coerce(v11)
+            Uh3Cons(v12, v4)
+        }
+        Uh29Nil -> v1
+    }
 }
 
-pub fn method394(v0: fn(#(Us13, Us12)) -> Bool, v1: Uh6) -> Bool {
-    case v1  {
-        Uh6Cons(v2, v3, v4) -> {
-            let v5 = v0(#(v2, v3))
+pub fn method396(v0: Uh3, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh3Cons(v2, v3) -> {
+            let v4 = method396(v3, v1)
+            let v5 = v2 != ""
             case v5 {
-                True -> True
-                False -> {
-                    let v6 = method393()
-                    method394(v6, v4)
-                }
+                True -> Uh3Cons(v2, v4)
+                False -> v4
             }
         }
-        Uh6Nil -> False
+        Uh3Nil -> v1
     }
 }
 
-pub fn closure106(capt: Nil) -> fn(Uh6) -> Bool {
-    fn (v0) {
-        let v1 = method393()
-        let v2 = method394(v1, v0)
-        let v3 = v2 == False
-        v3 == False
+pub fn file_exists_398(v0: String) -> Bool {
+    spiral_fs_is_regular(v0)
+}
+
+pub fn method399(v0: Uh29, v1: Uh29) -> Uh29 {
+    case v0  {
+        Uh29Cons(v2, v3) -> {
+            let v4 = method399(v3, v1)
+            let v6 = atom.create("none")
+            let v7 = erlang_term_coerce(v6)
+            let v9 = atom.create("kind")
+            let v10 = erlang_term_coerce(v9)
+            let v11 = erlang_term_coerce(v10)
+            let v12 = erlang_term_coerce(v7)
+            let v14 = atom.create("maps")
+            let v16 = atom.create("get")
+            let v17 = []
+            let v18 = [v12, ..v17]
+            let v19 = [v2, ..v18]
+            let v20 = [v11, ..v19]
+            let v21 = erlang_term_apply(v14, v16, v20)
+            let v22 = erlang_term_coerce(v21)
+            let v24 = atom.create("spiral")
+            let v25 = erlang_term_coerce(v24)
+            let v26 = v22 == v25
+            case v26 {
+                True -> Uh29Cons(v2, v4)
+                False -> v4
+            }
+        }
+        Uh29Nil -> v1
     }
 }
 
-pub fn method392() -> fn(Uh6) -> Bool {
-    closure106(Nil)
+pub fn method400(v0: Uh29, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh29Cons(v2, v3) -> {
+            let v4 = method400(v3, v1)
+            let v6 = erlang_term_coerce("")
+            let v8 = atom.create("source")
+            let v9 = erlang_term_coerce(v8)
+            let v10 = erlang_term_coerce(v9)
+            let v11 = erlang_term_coerce(v6)
+            let v13 = atom.create("maps")
+            let v15 = atom.create("get")
+            let v16 = []
+            let v17 = [v11, ..v16]
+            let v18 = [v2, ..v17]
+            let v19 = [v10, ..v18]
+            let v20 = erlang_term_apply(v13, v15, v19)
+            let v21 = erlang_term_coerce(v20)
+            let v22 = erlang_term_coerce(v21)
+            Uh3Cons(v22, v4)
+        }
+        Uh29Nil -> v1
+    }
 }
 
-pub fn method395(v0: fn(Uh6) -> Bool, v1: Uh35) -> Bool {
+pub fn method397(v0: Int, v1: Uh3, v2: Uh8) -> Uh8 {
     case v1  {
-        Uh35Cons(v2, v3) -> {
-            let v4 = v0(v2)
-            case v4 {
-                True -> True
-                False -> {
-                    let v5 = method392()
-                    method395(v5, v3)
+        Uh3Cons(v3, v4) -> {
+            let v5 = method397(v0, v4, v2)
+            let v6 = spiral_fs_read_file(v3)
+            let v7 = method369()
+            let v8 = method370()
+            let v9 = case v6 { Ok(x) -> v7(x) Error(x) -> v8(x) }
+            let v22 =
+                case v9  {
+                    Us80Error(v19) -> panic as "file_system.read_all_text: file:read_file failed"
+                    Us80Ok(v10) -> {
+                        let v11 = bit_array.to_string(v10)
+                        let v12 = method257()
+                        let v13 = method258()
+                        let v14 = case v11 { Ok(x) -> v12(x) Error(x) -> v13(x) }
+                        case v14  {
+                            Us56Error -> panic as "file_system.read_all_text: the file is not UTF-8"
+                            Us56Ok(v15) -> v15
+                        }
+                    }
                 }
-            }
+            let v24 = v3 |> string.ends_with(".spi")
+            let v29 =
+                case v24 {
+                    True -> {
+                        let v25 = spiral_string_length(v3)
+                        let v26 = spiral_wrap_signed(v25 - 4, 32)
+                        let v27 = spiral_wrap_signed(v26 - 1, 32)
+                        spiral_string_slice(v3, 0, v27)
+                    }
+                    False -> v3
+                }
+            let v30 = { v29 } <> { "_real.spir" }
+            let v31 = file_exists_398(v30)
+            let v50 =
+                case v31 {
+                    True -> {
+                        let v32 = spiral_fs_read_file(v30)
+                        let v33 = method369()
+                        let v34 = method370()
+                        let v35 = case v32 { Ok(x) -> v33(x) Error(x) -> v34(x) }
+                        case v35  {
+                            Us80Error(v45) -> panic as "file_system.read_all_text: file:read_file failed"
+                            Us80Ok(v36) -> {
+                                let v37 = bit_array.to_string(v36)
+                                let v38 = method257()
+                                let v39 = method258()
+                                let v40 = case v37 { Ok(x) -> v38(x) Error(x) -> v39(x) }
+                                case v40  {
+                                    Us56Error -> panic as "file_system.read_all_text: the file is not UTF-8"
+                                    Us56Ok(v41) -> v41
+                                }
+                            }
+                        }
+                    }
+                    False -> {
+                        ""
+                    }
+                }
+            let v51 = erlang_term_coerce(v22)
+            let v52 = erlang_term_coerce(v50)
+            let v54 = atom.create("Elixir.Spiral.Cells.Document")
+            let v56 = atom.create("parse_spi")
+            let v57 = []
+            let v58 = [v52, ..v57]
+            let v59 = [v51, ..v58]
+            let v60 = erlang_term_apply(v54, v56, v59)
+            let v61 = []
+            let v62 = erlang_term_coerce(v61)
+            let v64 = atom.create("cells")
+            let v65 = erlang_term_coerce(v64)
+            let v66 = erlang_term_coerce(v65)
+            let v67 = erlang_term_coerce(v62)
+            let v69 = atom.create("maps")
+            let v71 = atom.create("get")
+            let v72 = []
+            let v73 = [v67, ..v72]
+            let v74 = [v60, ..v73]
+            let v75 = [v66, ..v74]
+            let v76 = erlang_term_apply(v69, v71, v75)
+            let v77 = erlang_term_coerce(v76)
+            let v79 = atom.create("lists")
+            let v81 = atom.create("reverse")
+            let v82 = []
+            let v83 = [v77, ..v82]
+            let v84 = erlang_term_apply(v79, v81, v83)
+            let v86 = items_from_300(v84, Uh29Nil)
+            let v88 = method399(v86, Uh29Nil)
+            let v90 = method400(v88, Uh3Nil)
+            let v91 = v0 < 0
+            let v93 =
+                case v91 {
+                    True -> v90
+                    False -> taken_31(v0, v90)
+                }
+            Uh8Cons(v93, v5)
         }
-        Uh35Nil -> False
+        Uh3Nil -> v2
     }
 }
 
-pub fn simulated_by_308(v0: fn(Uh3) -> #(Us45, String), v1: fn(Uh3) -> #(Us45, String), v2: Bool, v3: fn(Int) -> Uh3, v4: fn(Nil) -> Int, v5: fn(Nil) -> Int, v6: fn(Int) -> fn(fn(Uh3) -> #(Us45, String)) -> fn(#(Bool, Bool, Us30, Bool, Int)) -> fn(Uh15) -> #(dict.Dict(Int, Nil), Uh15, dict.Dict(String, #(dict.Dict(Int, #(Int, Int, String)), Int)), dict.Dict(String, #(Us2, dict.Dict(Int, String), Bool)), dict.Dict(String, String), dict.Dict(String, Uh3), dict.Dict(String, dict.Dict(String, Nil)), dict.Dict(String, #(Int, Bool)), dict.Dict(String, Nil), Int, Int, Int, Int, dict.Dict(String, Uh3), Uh3, dict.Dict(String, #(Us45, String)), dict.Dict(String, Int), dict.Dict(String, String), dict.Dict(String, String), dict.Dict(String, Int), Int, dict.Dict(String, Int), dict.Dict(String, Int), dict.Dict(String, Int), Int, Int, Int, Int, Int, dict.Dict(String, #(String, Us45, String)), Bool, Bool, Us30, Bool, Int, Uh28, Int), v7: Uh3, v8: String, v9: Int, v10: Int, v11: Int, v12: String, v13: Bool, v14: Int, v15: Int, v16: Int, v17: Int, v18: Int, v19: String, v20: String, v21: Us29, v22: Int, v23: Us30, v24: Int, v25: Bool, v26: Bool, v27: Uh8) -> Uh3 {
-    let v28 = ","
-    let v29 = "+"
-    let v30 = v12 |> string.replace(v28, v29)
-    let v31 = v30 == ""
-    let v34 =
-        case v31 {
-            True -> Uh3Nil
-            False -> split_list_2(v29, v30)
-        }
-    let v36 = method54(v34, Uh3Nil)
-    let v38 = method55(v36, Uh7Nil)
-    let #(v40, v41, v42) = from_corpus_61(v14, v15, v16, v10, v11, v38, False, v27)
-    let v46 =
-        case v13 {
-            True -> {
-                let v43 = closure91(Nil)
-                exploded_138(v43, 280, v41)
-            }
-            False -> v41
-        }
-    let v49 = outcomes_from_368(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v40, v41, v42, v46, 1, Uh32Nil)
-    let v51 = method388(v49, Uh3Nil)
-    let v53 = method389(v49, Uh34Nil)
-    let v55 = method390(v49, Uh35Nil)
-    let v56 = commuted_runs_391(v53)
-    let v57 = method392()
-    let v58 = method395(v57, v55)
-    let v59 = v58 == False
-    let v61 =
-        case v59 {
-            True -> {
-                case v56  {
-                    Us12Held -> True
-                    _ -> False
+pub fn get_environment_variable_403(v0: String) -> String {
+    v0 |> envoy.get |> result.unwrap("")
+}
+
+pub fn session_402() -> Us84 {
+    let v1 = get_environment_variable_403("IGGY_URL")
+    let v2 = spiral_string_length(v1)
+    let v4 = method56(v1, v2, 0)
+    let v5 = spiral_wrap_signed(v2 - 1, 32)
+    let v6 = spiral_string_slice(v1, v4, v5)
+    let v7 = spiral_string_length(v6)
+    let v8 = method57(v6, v7)
+    let v9 = spiral_string_slice(v6, 0, v8)
+    let v11 = get_environment_variable_403("IGGY_CA_FILE")
+    let v12 = spiral_string_length(v11)
+    let v14 = method56(v11, v12, 0)
+    let v15 = spiral_wrap_signed(v12 - 1, 32)
+    let v16 = spiral_string_slice(v11, v14, v15)
+    let v17 = spiral_string_length(v16)
+    let v18 = method57(v16, v17)
+    let v19 = spiral_string_slice(v16, 0, v18)
+    let v20 = v9 == ""
+    case v20 {
+        True -> Us84None
+        False -> {
+            let v22 = { v9 } <> { "/users/login" }
+            let v24 = get_environment_variable_403("IGGY_USERNAME")
+            let v25 = spiral_string_length(v24)
+            let v27 = method56(v24, v25, 0)
+            let v28 = spiral_wrap_signed(v25 - 1, 32)
+            let v29 = spiral_string_slice(v24, v27, v28)
+            let v30 = spiral_string_length(v29)
+            let v31 = method57(v29, v30)
+            let v32 = spiral_string_slice(v29, 0, v31)
+            let v33 = spiral_json_quote(v32)
+            let v34 = { "{\"username\":" } <> { v33 }
+            let v35 = { v34 } <> { ",\"password\":" }
+            let v37 = get_environment_variable_403("IGGY_PASSWORD")
+            let v38 = spiral_string_length(v37)
+            let v40 = method56(v37, v38, 0)
+            let v41 = spiral_wrap_signed(v38 - 1, 32)
+            let v42 = spiral_string_slice(v37, v40, v41)
+            let v43 = spiral_string_length(v42)
+            let v44 = method57(v42, v43)
+            let v45 = spiral_string_slice(v42, 0, v44)
+            let v46 = spiral_json_quote(v45)
+            let v47 = { v35 } <> { v46 }
+            let v48 = { v47 } <> { "}" }
+            let v50 = atom.create("inets")
+            let v51 = erlang_term_coerce(v50)
+            let v52 = "application"
+            let v53 = atom.create(v52)
+            let v54 = "ensure_all_started"
+            let v55 = atom.create(v54)
+            let v56 = []
+            let v57 = [v51, ..v56]
+            let _v58 = erlang_term_apply(v53, v55, v57)
+            let v59 = "ssl"
+            let v60 = atom.create(v59)
+            let v61 = erlang_term_coerce(v60)
+            let v62 = atom.create(v52)
+            let v63 = atom.create(v54)
+            let v64 = []
+            let v65 = [v61, ..v64]
+            let _v66 = erlang_term_apply(v62, v63, v65)
+            let v68 = erlang_term_coerce("application/json")
+            let v69 = "unicode"
+            let v70 = atom.create(v69)
+            let v71 = "characters_to_list"
+            let v72 = atom.create(v71)
+            let v73 = []
+            let v74 = [v68, ..v73]
+            let v75 = erlang_term_apply(v70, v72, v74)
+            let v76 = erlang_term_coerce(v22)
+            let v77 = atom.create(v69)
+            let v78 = atom.create(v71)
+            let v79 = []
+            let v80 = [v76, ..v79]
+            let v81 = erlang_term_apply(v77, v78, v80)
+            let v82 = []
+            let v83 = erlang_term_coerce(v82)
+            let v84 = erlang_term_coerce(v48)
+            let v85 = []
+            let v86 = [v84, ..v85]
+            let v87 = [v75, ..v86]
+            let v88 = [v83, ..v87]
+            let v89 = [v81, ..v88]
+            let v90 = erlang_term_tuple(v89)
+            let v92 = atom.create("post")
+            let v93 = erlang_term_coerce(v92)
+            let v94 = erlang_term_coerce(10000)
+            let v96 = atom.create("timeout")
+            let v97 = erlang_term_coerce(v96)
+            let v98 = []
+            let v99 = [v94, ..v98]
+            let v100 = [v97, ..v99]
+            let v101 = erlang_term_tuple(v100)
+            let v102 = v19 == ""
+            let v143 =
+                case v102 {
+                    True -> {
+                        let v103 = []
+                        let v104 = [v101, ..v103]
+                        erlang_term_coerce(v104)
+                    }
+                    False -> {
+                        let v107 = atom.create("verify")
+                        let v108 = erlang_term_coerce(v107)
+                        let v110 = atom.create("verify_peer")
+                        let v111 = erlang_term_coerce(v110)
+                        let v112 = []
+                        let v113 = [v111, ..v112]
+                        let v114 = [v108, ..v113]
+                        let v115 = erlang_term_tuple(v114)
+                        let v117 = atom.create("cacertfile")
+                        let v118 = erlang_term_coerce(v117)
+                        let v119 = erlang_term_coerce(v19)
+                        let v120 = atom.create(v69)
+                        let v121 = atom.create(v71)
+                        let v122 = []
+                        let v123 = [v119, ..v122]
+                        let v124 = erlang_term_apply(v120, v121, v123)
+                        let v125 = []
+                        let v126 = [v124, ..v125]
+                        let v127 = [v118, ..v126]
+                        let v128 = erlang_term_tuple(v127)
+                        let v129 = []
+                        let v130 = [v128, ..v129]
+                        let v131 = [v115, ..v130]
+                        let v132 = erlang_term_coerce(v131)
+                        let v133 = atom.create(v59)
+                        let v134 = erlang_term_coerce(v133)
+                        let v135 = []
+                        let v136 = [v132, ..v135]
+                        let v137 = [v134, ..v136]
+                        let v138 = erlang_term_tuple(v137)
+                        let v139 = []
+                        let v140 = [v138, ..v139]
+                        let v141 = [v101, ..v140]
+                        erlang_term_coerce(v141)
+                    }
                 }
+            let v145 = atom.create("body_format")
+            let v146 = erlang_term_coerce(v145)
+            let v148 = atom.create("binary")
+            let v149 = erlang_term_coerce(v148)
+            let v150 = []
+            let v151 = [v149, ..v150]
+            let v152 = [v146, ..v151]
+            let v153 = erlang_term_tuple(v152)
+            let v154 = []
+            let v155 = [v153, ..v154]
+            let v156 = erlang_term_coerce(v155)
+            let v158 = atom.create("httpc")
+            let v160 = atom.create("request")
+            let v161 = []
+            let v162 = [v156, ..v161]
+            let v163 = [v143, ..v162]
+            let v164 = [v90, ..v163]
+            let v165 = [v93, ..v164]
+            let v166 = erlang_term_apply(v158, v160, v165)
+            let v167 = "erlang"
+            let v168 = atom.create(v167)
+            let v170 = atom.create("is_tuple")
+            let v171 = []
+            let v172 = [v166, ..v171]
+            let v173 = erlang_term_apply(v168, v170, v172)
+            let v174 = erlang_term_coerce(v173)
+            let v187 =
+                case v174 {
+                    True -> {
+                        let v175 = erlang_term_coerce(1)
+                        let v176 = atom.create(v167)
+                        let v178 = atom.create("element")
+                        let v179 = []
+                        let v180 = [v166, ..v179]
+                        let v181 = [v175, ..v180]
+                        let v182 = erlang_term_apply(v176, v178, v181)
+                        let v184 = atom.create("ok")
+                        let v185 = erlang_term_coerce(v184)
+                        v182 == v185
+                    }
+                    False -> False
+                }
+            let v222 =
+                case v187 {
+                    True -> {
+                        let v188 = erlang_term_coerce(2)
+                        let v189 = atom.create(v167)
+                        let v190 = "element"
+                        let v191 = atom.create(v190)
+                        let v192 = []
+                        let v193 = [v166, ..v192]
+                        let v194 = [v188, ..v193]
+                        let v195 = erlang_term_apply(v189, v191, v194)
+                        let v196 = erlang_term_coerce(1)
+                        let v197 = atom.create(v167)
+                        let v198 = atom.create(v190)
+                        let v199 = []
+                        let v200 = [v195, ..v199]
+                        let v201 = [v196, ..v200]
+                        let v202 = erlang_term_apply(v197, v198, v201)
+                        let v203 = erlang_term_coerce(2)
+                        let v204 = atom.create(v167)
+                        let v205 = atom.create(v190)
+                        let v206 = []
+                        let v207 = [v202, ..v206]
+                        let v208 = [v203, ..v207]
+                        let v209 = erlang_term_apply(v204, v205, v208)
+                        let v210 = erlang_term_coerce(v209)
+                        let v211 = erlang_term_coerce(3)
+                        let v212 = atom.create(v167)
+                        let v213 = atom.create(v190)
+                        let v214 = []
+                        let v215 = [v195, ..v214]
+                        let v216 = [v211, ..v215]
+                        let v217 = erlang_term_apply(v212, v213, v216)
+                        let v218 = erlang_term_coerce(v217)
+                        Us85Replied(v210, v218)
+                    }
+                    False -> {
+                        let v220 = string.inspect(v166)
+                        Us85Unreachable(v220)
+                    }
+                }
+            let v227 =
+                case v222  {
+                    Us85Replied(v223, v224) -> v223
+                    Us85Unreachable(v225) -> 0
+                }
+            let v233 =
+                case v222  {
+                    Us85Replied(v228, v229) -> v229
+                    Us85Unreachable(v230) -> {
+                        ""
+                    }
+                }
+            let v234 = v227 == 200
+            case v234 {
+                True -> {
+                    let v235 = erlang_term_coerce(v233)
+                    let v237 = atom.create("json")
+                    let v239 = atom.create("decode")
+                    let v240 = []
+                    let v241 = [v235, ..v240]
+                    let v242 = erlang_term_apply(v237, v239, v241)
+                    let v243 = ""
+                    let v244 = erlang_term_coerce(v243)
+                    let v246 = erlang_term_coerce("access_token")
+                    let v247 = erlang_term_coerce(v244)
+                    let v248 = "maps"
+                    let v249 = atom.create(v248)
+                    let v250 = "get"
+                    let v251 = atom.create(v250)
+                    let v252 = []
+                    let v253 = [v247, ..v252]
+                    let v254 = [v242, ..v253]
+                    let v255 = [v246, ..v254]
+                    let v256 = erlang_term_apply(v249, v251, v255)
+                    let v257 = erlang_term_coerce(v256)
+                    let v258 = erlang_term_coerce(v243)
+                    let v260 = erlang_term_coerce("token")
+                    let v261 = erlang_term_coerce(v258)
+                    let v262 = atom.create(v248)
+                    let v263 = atom.create(v250)
+                    let v264 = []
+                    let v265 = [v261, ..v264]
+                    let v266 = [v257, ..v265]
+                    let v267 = [v260, ..v266]
+                    let v268 = erlang_term_apply(v262, v263, v267)
+                    let v269 = erlang_term_coerce(v268)
+                    let v270 = erlang_term_coerce(v269)
+                    let v271 = { "Bearer " } <> { v270 }
+                    Us84Some(v9, v271, v19)
+                }
+                False -> Us84None
             }
-            False -> False
         }
-    let v68 =
-        case v56  {
-            Us12Broken(v63) -> {
-                let v64 = delimited_21(v28, v63)
-                let v65 = { "FAIL[" } <> { v64 }
-                let v66 = { v65 } <> { "]" }
-                v66
-            }
-            Us12Held -> {
-                "ok"
-            }
-        }
-    let v69 = { "XSIM commute=" } <> { v68 }
-    let v70 = { v69 } <> { " result=" }
-    let v73 =
-        case v61 {
-            True -> {
-                "pass"
-            }
-            False -> {
-                "fail"
+    }
+}
+
+pub fn method405(v0: Uh3, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh3Cons(v2, v3) -> {
+            let v4 = method405(v3, v1)
+            let v6 = v2 |> string.starts_with("XSIM seed=")
+            case v6 {
+                True -> Uh3Cons(v2, v4)
+                False -> v4
             }
         }
-    let v74 = { v70 } <> { v73 }
-    let v76 = Uh3Cons(v74, Uh3Nil)
-    method18(v51, v76)
+        Uh3Nil -> v1
+    }
 }

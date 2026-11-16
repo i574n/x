@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# events static =
     :< testing
 
@@ -115,5 +115,5 @@
     | words => reply_of_words words
 
 := main () : i32 =
-    export "xc_events" ((\ payload => events_reply payload) : string -> string)
+    export "xc_events" events_reply
     0i32

@@ -1,0 +1,6 @@
+packageDir = '../../../../spiral/lib'
+packages = ['|core-', 'spiral-', '../../client-', '../events-', '../census-', '../preview-', '../frames-', '../api-', '../net-', '../chain-', '../thread-', '../users-', '../token-', '../refs-', '../fetch-', '../write-', '../view-', '../jsonl-', '../assemble-', '../locate-', '../args-', '../digest-']
+link = ['../events-', '../census-', '../preview-', '../frames-', '../api-', '../net-', '../chain-', '../thread-', '../users-', '../token-', '../refs-', '../fetch-', '../write-', '../view-', '../jsonl-', '../assemble-', '../locate-', '../args-', '../digest-']
+modules = '''
+xc
+'''

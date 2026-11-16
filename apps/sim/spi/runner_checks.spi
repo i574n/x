@@ -29,7 +29,7 @@
             shown_inserted { id = id; key = e::key; result = outcome_of e::result } acc
         []
 
-:= tallies_of (d : dict::dict string i32) : list tally =
+:= keyed_counts_of (d : dict::dict string i32) : list keyed_count =
     d |> dict::fold (\ acc key count => { key count } :: acc) []
 
 := demands_of (s : scheduler) : list demand =
@@ -45,7 +45,7 @@
         evicted = []; results = []; evicting = !- }
 
 := counted_snapshot (c : run_counts) (b : snapshot) : snapshot =
-    { b ?| starts = tallies_of c::starts; cancelled = tallies_of c::cancelled; evicted = tallies_of c::evicted }
+    { b ?| starts = keyed_counts_of c::starts; cancelled = keyed_counts_of c::cancelled; evicted = keyed_counts_of c::evicted }
 
 := snapshot_of (s : scheduler) : snapshot =
     := b = base_snapshot s |> counted_snapshot s::run_counts

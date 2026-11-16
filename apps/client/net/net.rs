@@ -19,6 +19,16 @@ fn string_slice(value: &str, from: i64, to: i64) -> Rc<str> {
     let slice = &bytes[from as usize..(to + 1) as usize];
     match std::str::from_utf8(slice) { Ok(text) => Rc::<str>::from(text), Err(error) => Rc::<str>::from(std::str::from_utf8(&slice[..error.valid_up_to()]).unwrap_or("")) }
 }
+fn string_concat(parts: &[&str]) -> Rc<str> {
+    let mut joined = Rc::<[u8]>::new_uninit_slice(parts.iter().map(|part| part.len()).sum());
+    let bytes = Rc::get_mut(&mut joined).unwrap().as_mut_ptr() as *mut u8;
+    let mut at = 0;
+    for part in parts {
+        unsafe { std::ptr::copy_nonoverlapping(part.as_ptr(), bytes.add(at), part.len()) };
+        at += part.len();
+    }
+    unsafe { Rc::from_raw(Rc::into_raw(joined.assume_init()) as *const str) }
+}
 #[derive(Clone)]
 enum UH0 {
     UH0_Nil,
@@ -182,11 +192,10 @@ fn method3(mut v0: Rc<Vec<u8>>, mut v1: i32, mut v2: i32, mut v3: Rc<UH0>) -> Rc
                 let v30: u8 = v6.wrapping_shr((4i32) as u32);
                 let v31: i32 = (v30 as i32);
                 let v32: Rc<str> = string_slice(&{ thread_local!{ static LIT: Rc<str> = Rc::<str>::from("0123456789ABCDEF"); } LIT.with(|lit| lit.clone()) }, v31 as i64, v31 as i64);
-                let v33: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("%"); } LIT.with(|lit| lit.clone()) }, v32));
                 let v34: u8 = v6 & 15u8;
                 let mut v35: i32 = (v34 as i32);
                 let v36: Rc<str> = string_slice(&{ thread_local!{ static LIT: Rc<str> = Rc::<str>::from("0123456789ABCDEF"); } LIT.with(|lit| lit.clone()) }, v35 as i64, v35 as i64);
-                let mut v37: Rc<str> = Rc::<str>::from(format!("{}{}", v33, v36));
+                let mut v37: Rc<str> = string_concat(&["%", &*v32, &*v36]);
                 v37
             };
             let mut v39: Rc<UH0> = Rc::new(UH0::UH0_Cons(v38, v3));
@@ -201,7 +210,7 @@ fn method4(mut v0: Rc<UH0>, mut v1: Rc<str>) -> Rc<str> {
             UH0::UH0_Cons(v2, v3) => {
                 let v2: Rc<str> = v2;
                 let mut v3: Rc<UH0> = v3;
-                let v4: Rc<str> = Rc::<str>::from(format!("{}{}", v2, v1));
+                let v4: Rc<str> = string_concat(&[&*v2, &*v1]);
                 (v0, v1) = (v3, v4);
                 continue;
             }
@@ -266,8 +275,7 @@ fn method6(mut v0: Rc<UH1>, mut v1: Rc<UH0>) -> Rc<UH0> {
             let mut v3: Rc<str> = v3;
             let v4: Rc<UH1> = v4;
             let mut v5: Rc<UH0> = method6(v4, v1);
-            let v6: Rc<str> = Rc::<str>::from(format!("{}{}", v2, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("="); } LIT.with(|lit| lit.clone()) }));
-            let mut v7: Rc<str> = Rc::<str>::from(format!("{}{}", v6, v3));
+            let mut v7: Rc<str> = string_concat(&[&*v2, "=", &*v3]);
             Rc::new(UH0::UH0_Cons(v7, v5))
         }
         UH1::UH1_Nil => {
@@ -293,7 +301,6 @@ fn method7(mut v0: Rc<RefCell<Vec<Rc<str>>>>, mut v1: Rc<UH0>, mut v2: i32) -> i
     }
 }
 fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<str>, mut v4: Rc<str>, mut v5: Rc<str>, mut v6: Rc<str>, mut v7: Rc<str>) -> Rc<str> {
-    let mut v8: Rc<str> = Rc::<str>::from(format!("{}{}", v4, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("&"); } LIT.with(|lit| lit.clone()) }));
     let v9: Rc<Vec<u8>> = Rc::new(v5.bytes().collect());
     let mut v10: usize = (v9).len();
     let v11: i32 = ((v10) as i32);
@@ -302,8 +309,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let mut v14: Rc<UH0> = method3(v9, v11, v12, v13);
     let v15: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(""); } LIT.with(|lit| lit.clone()) };
     let v16: Rc<str> = method4(v14, v15.clone());
-    let v17: Rc<str> = Rc::<str>::from(format!("{}{}", v8, v16));
-    let v18: Rc<str> = Rc::<str>::from(format!("{}{}", v17, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("&"); } LIT.with(|lit| lit.clone()) }));
     let v19: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("oauth_version"); } LIT.with(|lit| lit.clone()) };
     let mut v20: Rc<Vec<u8>> = Rc::new(v19.bytes().collect());
     let v21: usize = (v20).len();
@@ -419,7 +424,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v131: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v132: Rc<UH0> = method3(v127, v129, v130, v131);
     let v133: Rc<str> = method4(v132, v15.clone());
-    let v134: Rc<str> = Rc::<str>::from(format!("{}{}", v18, v133));
+    let v134: Rc<str> = string_concat(&[&*v4, "&", &*v16, "&", &*v133]);
     let v135: Rc<Vec<u8>> = Rc::new(v1.bytes().collect());
     let v136: usize = (v135).len();
     let v137: i32 = ((v136) as i32);
@@ -427,7 +432,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v139: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v140: Rc<UH0> = method3(v135, v137, v138, v139);
     let v141: Rc<str> = method4(v140, v15.clone());
-    let v142: Rc<str> = Rc::<str>::from(format!("{}{}", v141, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("&"); } LIT.with(|lit| lit.clone()) }));
     let v143: Rc<Vec<u8>> = Rc::new(v3.bytes().collect());
     let v144: usize = (v143).len();
     let v145: i32 = ((v144) as i32);
@@ -435,8 +439,8 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v147: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v148: Rc<UH0> = method3(v143, v145, v146, v147);
     let v149: Rc<str> = method4(v148, v15.clone());
-    let v150: Rc<str> = Rc::<str>::from(format!("{}{}", v142, v149));
-    let mut v151: hmac::Hmac<sha1::Sha1> = <hmac::Hmac<sha1::Sha1> as hmac::KeyInit>::new_from_slice(v150.as_bytes()).unwrap();
+    let v150: Rc<str> = string_concat(&[&*v141, "&", &*v149]);
+    let mut v151: hmac::Hmac<sha1::Sha1> = <hmac::Hmac<sha1::Sha1> as hmac::digest::KeyInit>::new_from_slice(v150.as_bytes()).unwrap();
     let v153: bool = true; // 1;
     let mut v151 = v151;
     hmac::Mac::update(&mut v151, v134.as_bytes());
@@ -450,7 +454,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v162: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v163: Rc<UH0> = method3(v158, v160, v161, v162);
     let v164: Rc<str> = method4(v163, v15.clone());
-    let v165: Rc<str> = Rc::<str>::from(format!("{}{}", v164, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("=\""); } LIT.with(|lit| lit.clone()) }));
     let v166: Rc<Vec<u8>> = Rc::new(v156.bytes().collect());
     let v167: usize = (v166).len();
     let v168: i32 = ((v167) as i32);
@@ -458,8 +461,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v170: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v171: Rc<UH0> = method3(v166, v168, v169, v170);
     let v172: Rc<str> = method4(v171, v15.clone());
-    let v173: Rc<str> = Rc::<str>::from(format!("{}{}", v165, v172));
-    let v174: Rc<str> = Rc::<str>::from(format!("{}{}", v173, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\""); } LIT.with(|lit| lit.clone()) }));
+    let v174: Rc<str> = string_concat(&[&*v164, "=\"", &*v172, "\""]);
     let v175: Rc<Vec<u8>> = Rc::new(v19.bytes().collect());
     let v176: usize = (v175).len();
     let v177: i32 = ((v176) as i32);
@@ -467,7 +469,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v179: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v180: Rc<UH0> = method3(v175, v177, v178, v179);
     let v181: Rc<str> = method4(v180, v15.clone());
-    let v182: Rc<str> = Rc::<str>::from(format!("{}{}", v181, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("=\""); } LIT.with(|lit| lit.clone()) }));
     let v183: Rc<Vec<u8>> = Rc::new(v27.bytes().collect());
     let v184: usize = (v183).len();
     let v185: i32 = ((v184) as i32);
@@ -475,8 +476,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v187: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v188: Rc<UH0> = method3(v183, v185, v186, v187);
     let v189: Rc<str> = method4(v188, v15.clone());
-    let v190: Rc<str> = Rc::<str>::from(format!("{}{}", v182, v189));
-    let v191: Rc<str> = Rc::<str>::from(format!("{}{}", v190, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\""); } LIT.with(|lit| lit.clone()) }));
+    let v191: Rc<str> = string_concat(&[&*v181, "=\"", &*v189, "\""]);
     let v192: Rc<Vec<u8>> = Rc::new(v35.bytes().collect());
     let v193: usize = (v192).len();
     let v194: i32 = ((v193) as i32);
@@ -484,7 +484,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v196: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v197: Rc<UH0> = method3(v192, v194, v195, v196);
     let v198: Rc<str> = method4(v197, v15.clone());
-    let v199: Rc<str> = Rc::<str>::from(format!("{}{}", v198, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("=\""); } LIT.with(|lit| lit.clone()) }));
     let v200: Rc<Vec<u8>> = Rc::new(v2.bytes().collect());
     let v201: usize = (v200).len();
     let v202: i32 = ((v201) as i32);
@@ -492,8 +491,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v204: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v205: Rc<UH0> = method3(v200, v202, v203, v204);
     let v206: Rc<str> = method4(v205, v15.clone());
-    let v207: Rc<str> = Rc::<str>::from(format!("{}{}", v199, v206));
-    let v208: Rc<str> = Rc::<str>::from(format!("{}{}", v207, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\""); } LIT.with(|lit| lit.clone()) }));
+    let v208: Rc<str> = string_concat(&[&*v198, "=\"", &*v206, "\""]);
     let v209: Rc<Vec<u8>> = Rc::new(v50.bytes().collect());
     let v210: usize = (v209).len();
     let v211: i32 = ((v210) as i32);
@@ -501,7 +499,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v213: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v214: Rc<UH0> = method3(v209, v211, v212, v213);
     let v215: Rc<str> = method4(v214, v15.clone());
-    let v216: Rc<str> = Rc::<str>::from(format!("{}{}", v215, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("=\""); } LIT.with(|lit| lit.clone()) }));
     let v217: Rc<Vec<u8>> = Rc::new(v7.bytes().collect());
     let v218: usize = (v217).len();
     let v219: i32 = ((v218) as i32);
@@ -509,8 +506,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v221: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v222: Rc<UH0> = method3(v217, v219, v220, v221);
     let v223: Rc<str> = method4(v222, v15.clone());
-    let v224: Rc<str> = Rc::<str>::from(format!("{}{}", v216, v223));
-    let v225: Rc<str> = Rc::<str>::from(format!("{}{}", v224, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\""); } LIT.with(|lit| lit.clone()) }));
+    let v225: Rc<str> = string_concat(&[&*v215, "=\"", &*v223, "\""]);
     let v226: Rc<Vec<u8>> = Rc::new(v65.bytes().collect());
     let v227: usize = (v226).len();
     let v228: i32 = ((v227) as i32);
@@ -518,7 +514,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v230: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v231: Rc<UH0> = method3(v226, v228, v229, v230);
     let v232: Rc<str> = method4(v231, v15.clone());
-    let v233: Rc<str> = Rc::<str>::from(format!("{}{}", v232, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("=\""); } LIT.with(|lit| lit.clone()) }));
     let v234: Rc<Vec<u8>> = Rc::new(v73.bytes().collect());
     let v235: usize = (v234).len();
     let v236: i32 = ((v235) as i32);
@@ -526,8 +521,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v238: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v239: Rc<UH0> = method3(v234, v236, v237, v238);
     let v240: Rc<str> = method4(v239, v15.clone());
-    let v241: Rc<str> = Rc::<str>::from(format!("{}{}", v233, v240));
-    let v242: Rc<str> = Rc::<str>::from(format!("{}{}", v241, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\""); } LIT.with(|lit| lit.clone()) }));
+    let v242: Rc<str> = string_concat(&[&*v232, "=\"", &*v240, "\""]);
     let v243: Rc<Vec<u8>> = Rc::new(v81.bytes().collect());
     let v244: usize = (v243).len();
     let v245: i32 = ((v244) as i32);
@@ -535,7 +529,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v247: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v248: Rc<UH0> = method3(v243, v245, v246, v247);
     let v249: Rc<str> = method4(v248, v15.clone());
-    let v250: Rc<str> = Rc::<str>::from(format!("{}{}", v249, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("=\""); } LIT.with(|lit| lit.clone()) }));
     let v251: Rc<Vec<u8>> = Rc::new(v6.bytes().collect());
     let v252: usize = (v251).len();
     let v253: i32 = ((v252) as i32);
@@ -543,8 +536,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v255: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v256: Rc<UH0> = method3(v251, v253, v254, v255);
     let v257: Rc<str> = method4(v256, v15.clone());
-    let v258: Rc<str> = Rc::<str>::from(format!("{}{}", v250, v257));
-    let v259: Rc<str> = Rc::<str>::from(format!("{}{}", v258, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\""); } LIT.with(|lit| lit.clone()) }));
+    let v259: Rc<str> = string_concat(&[&*v249, "=\"", &*v257, "\""]);
     let v260: Rc<Vec<u8>> = Rc::new(v96.bytes().collect());
     let v261: usize = (v260).len();
     let v262: i32 = ((v261) as i32);
@@ -552,7 +544,6 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v264: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v265: Rc<UH0> = method3(v260, v262, v263, v264);
     let v266: Rc<str> = method4(v265, v15.clone());
-    let v267: Rc<str> = Rc::<str>::from(format!("{}{}", v266, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("=\""); } LIT.with(|lit| lit.clone()) }));
     let v268: Rc<Vec<u8>> = Rc::new(v0.bytes().collect());
     let v269: usize = (v268).len();
     let v270: i32 = ((v269) as i32);
@@ -560,8 +551,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v272: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
     let v273: Rc<UH0> = method3(v268, v270, v271, v272);
     let v274: Rc<str> = method4(v273, v15);
-    let v275: Rc<str> = Rc::<str>::from(format!("{}{}", v267, v274));
-    let v276: Rc<str> = Rc::<str>::from(format!("{}{}", v275, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\""); } LIT.with(|lit| lit.clone()) }));
+    let v276: Rc<str> = string_concat(&[&*v266, "=\"", &*v274, "\""]);
     let mut v277: Rc<RefCell<Vec<Rc<str>>>> = Rc::new(RefCell::new(Vec::new()));
     v277.borrow_mut().push(v276);
     v277.borrow_mut().push(v259);
@@ -574,7 +564,7 @@ fn oauth_header_2(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<
     let v279: Rc<RefCell<Vec<Rc<str>>>> = Rc::new(RefCell::new((v278).as_ref().clone()));
     let v280: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(", "); } LIT.with(|lit| lit.clone()) };
     let v281: Rc<str> = Rc::<str>::from((*v279.borrow()).join(&*v280));
-    let v282: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("OAuth "); } LIT.with(|lit| lit.clone()) }, v281));
+    let v282: Rc<str> = string_concat(&["OAuth ", &*v281]);
     v282
 }
 fn signed_header_1(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<str>, mut v4: Rc<str>, mut v5: Rc<str>, mut v6: Rc<str>, mut v7: Rc<str>) -> Rc<str> {
@@ -596,10 +586,9 @@ fn closure2() -> Rc<dyn Fn() -> i32> {
 fn form_exchange_8(mut v0: Rc<str>, mut v1: Rc<str>, mut v2: Rc<str>, mut v3: Rc<str>) -> (i32, Rc<str>) {
     let v4: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("xc_requests"); } LIT.with(|lit| lit.clone()) };
     let mut v5: u64 = spiral_process_counter_add(&*v4, 1u64);
-    let v6: Rc<str> = Rc::<str>::from(format!("{}{}", v1, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(":"); } LIT.with(|lit| lit.clone()) }));
-    let mut v7: Rc<str> = Rc::<str>::from(format!("{}{}", v6, v2));
+    let mut v7: Rc<str> = string_concat(&[&*v1, ":", &*v2]);
     let mut v8: Rc<str> = Rc::<str>::from(base64::Engine::encode(&base64::prelude::BASE64_STANDARD, (v7).as_bytes()));
-    let v9: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("Basic "); } LIT.with(|lit| lit.clone()) }, v8));
+    let v9: Rc<str> = string_concat(&["Basic ", &*v8]);
     let mut v10: ureq::RequestBuilder<ureq::typestate::WithBody> = ureq::post(&*v0).header("Authorization", &*v9).header("Content-Type", "application/x-www-form-urlencoded");
     let v11: ureq::RequestBuilder<ureq::typestate::WithBody> = v10.config().http_status_as_error(false).timeout_global(Some(std::time::Duration::from_secs(30))).build();
     let mut v12: Result<ureq::http::Response<ureq::Body>, ureq::Error> = ureq::RequestBuilder::send(v11, &*v3);
@@ -622,11 +611,6 @@ fn closure3() -> Rc<dyn Fn(Rc<str>, Rc<str>, Rc<str>, Rc<str>) -> (i32, Rc<str>)
         form_exchange_8(v0, v1, v2, v3)
     }); } CLOSURE.with(|closure| closure.clone())
 }
-fn process_id_9() -> u64 {
-    let mut v0: u32 = std::process::id();
-    let mut v1: u64 = (v0 as u64);
-    v1
-}
 fn go_10(mut v0: Rc<RefCell<Vec<u8>>>, mut v1: i32, mut v2: i32, mut v3: Rc<str>) -> Rc<str> {
     loop {
         let v4: bool = v2 >= v1;
@@ -641,48 +625,57 @@ fn go_10(mut v0: Rc<RefCell<Vec<u8>>>, mut v1: i32, mut v2: i32, mut v3: Rc<str>
             let mut v10: i32 = (v9 as i32);
             let v11: Rc<str> = string_slice(&{ thread_local!{ static LIT: Rc<str> = Rc::<str>::from("0123456789abcdef"); } LIT.with(|lit| lit.clone()) }, v8 as i64, v8 as i64);
             let mut v12: Rc<str> = string_slice(&{ thread_local!{ static LIT: Rc<str> = Rc::<str>::from("0123456789abcdef"); } LIT.with(|lit| lit.clone()) }, v10 as i64, v10 as i64);
-            let v13: Rc<str> = Rc::<str>::from(format!("{}{}", v11, v12));
-            let mut v14: Rc<str> = Rc::<str>::from(format!("{}{}", v3, v13));
+            let mut v14: Rc<str> = string_concat(&[&*v3, &*v11, &*v12]);
             (v2, v3) = (v5, v14);
             continue;
         }
     }
 }
+fn process_id_11() -> u64 {
+    let mut v0: u32 = std::process::id();
+    let mut v1: u64 = (v0 as u64);
+    v1
+}
+fn nonce_now_9() -> Rc<str> {
+    let mut v0: std::time::SystemTime = std::time::SystemTime::now();
+    let mut v1: std::time::Duration = v0.duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+    let v2: u64 = v1.as_secs();
+    let mut v3: u64 = v2.wrapping_mul(1000000000u64);
+    let v4: u32 = v1.subsec_nanos();
+    let mut v5: u64 = (v4 as u64);
+    let v6: u64 = v3.wrapping_add(v5);
+    let mut v7: u64 = v6.wrapping_div(1000u64);
+    let mut v8: Rc<str> = Rc::<str>::from((v7).to_string());
+    let mut v10: u64 = process_id_11();
+    let v11: Rc<str> = Rc::<str>::from((v10).to_string());
+    let mut v12: Rc<str> = string_concat(&[&*v8, "-", &*v11]);
+    let v13: Rc<RefCell<Vec<u8>>> = Rc::new(RefCell::new(<sha1::Sha1 as sha1::Digest>::digest(v12.as_bytes()).to_vec()));
+    let mut v14: i32 = (v13.clone().borrow().len() as i32);
+    let v15: i32 = 0i32;
+    let v16: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(""); } LIT.with(|lit| lit.clone()) };
+    go_10(v13, v14, v15, v16)
+}
 fn closure4() -> Rc<dyn Fn() -> Rc<str>> {
     thread_local!{ static CLOSURE: Rc<dyn Fn() -> Rc<str>> = Rc::new(move || -> Rc<str> {
-        let mut v0: std::time::SystemTime = std::time::SystemTime::now();
-        let mut v1: std::time::Duration = v0.duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
-        let v2: u64 = v1.as_secs();
-        let mut v3: u64 = v2.wrapping_mul(1000000000u64);
-        let v4: u32 = v1.subsec_nanos();
-        let mut v5: u64 = (v4 as u64);
-        let v6: u64 = v3.wrapping_add(v5);
-        let mut v7: u64 = v6.wrapping_div(1000u64);
-        let mut v8: Rc<str> = Rc::<str>::from((v7).to_string());
-        let v9: Rc<str> = Rc::<str>::from(format!("{}{}", v8, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("-"); } LIT.with(|lit| lit.clone()) }));
-        let mut v10: u64 = process_id_9();
-        let v11: Rc<str> = Rc::<str>::from((v10).to_string());
-        let mut v12: Rc<str> = Rc::<str>::from(format!("{}{}", v9, v11));
-        let v13: Rc<RefCell<Vec<u8>>> = Rc::new(RefCell::new(<sha1::Sha1 as sha1::Digest>::digest(v12.as_bytes()).to_vec()));
-        let mut v14: i32 = (v13.clone().borrow().len() as i32);
-        let v15: i32 = 0i32;
-        let v16: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(""); } LIT.with(|lit| lit.clone()) };
-        go_10(v13, v14, v15, v16)
+        nonce_now_9()
     }); } CLOSURE.with(|closure| closure.clone())
+}
+fn seconds_now_12() -> Rc<str> {
+    let mut v0: std::time::SystemTime = std::time::SystemTime::now();
+    let mut v1: std::time::Duration = v0.duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+    let v2: u64 = v1.as_secs();
+    let mut v3: u64 = v2.wrapping_mul(1000u64);
+    let v4: u32 = v1.subsec_nanos();
+    let mut v5: u64 = (v4 as u64);
+    let v6: u64 = v5.wrapping_div(1000000u64);
+    let mut v7: u64 = v3.wrapping_add(v6);
+    let mut v8: u64 = v7.wrapping_div(1000u64);
+    let v9: Rc<str> = Rc::<str>::from((v8).to_string());
+    v9
 }
 fn closure5() -> Rc<dyn Fn() -> Rc<str>> {
     thread_local!{ static CLOSURE: Rc<dyn Fn() -> Rc<str>> = Rc::new(move || -> Rc<str> {
-        let mut v0: std::time::SystemTime = std::time::SystemTime::now();
-        let mut v1: std::time::Duration = v0.duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
-        let v2: u64 = v1.as_secs();
-        let mut v3: u64 = v2.wrapping_mul(1000u64);
-        let v4: u32 = v1.subsec_nanos();
-        let mut v5: u64 = (v4 as u64);
-        let v6: u64 = v5.wrapping_div(1000000u64);
-        let mut v7: u64 = v3.wrapping_add(v6);
-        let mut v8: u64 = v7.wrapping_div(1000u64);
-        let v9: Rc<str> = Rc::<str>::from((v8).to_string());
-        v9
+        seconds_now_12()
     }); } CLOSURE.with(|closure| closure.clone())
 }
 fn closure6() -> Rc<dyn Fn(Rc<str>) -> Rc<str>> {

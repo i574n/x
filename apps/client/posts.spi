@@ -382,7 +382,7 @@
         := left, right = halves l
         merge_newest (newest_first left) (newest_first right)
 
-:== tally = { seen : list (string * i32); kept : list entry }
+:== author_caps = { seen : list (string * i32); kept : list entry }
 
 := count_of_author (author : string) (seen : list (string * i32)) : i32 =
     ?= first_where (\ (a, _) => a = author) seen ?|
@@ -392,7 +392,7 @@
 := counted (author : string) (seen : list (string * i32)) : list (string * i32) =
     (author, count_of_author author seen + 1) :: keep (\ (a, _) => a <> author) seen
 
-:= tally_step (cap : i32) (t : tally) (e : entry) : tally =
+:= count_entry (cap : i32) (t : author_caps) (e : entry) : author_caps =
     ? count_of_author e::username t::seen >= cap
     ?> t
     |: { seen = counted e::username t::seen; kept = e :: t::kept }
@@ -400,7 +400,7 @@
 := per_author (cap : i32) (l : list entry) : list entry =
     ? cap <= 0
     ?> l
-    |: listm::fold (tally_step cap) { seen = []; kept = [] } l |> \ t => listm::rev t::kept
+    |: listm::fold (count_entry cap) { seen = []; kept = [] } l |> \ t => listm::rev t::kept
 
 :== selection = { limit : i32; per_author : i32 }
 

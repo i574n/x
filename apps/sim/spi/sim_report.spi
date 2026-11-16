@@ -25,7 +25,7 @@
         field_text "deliveries" r::deliveries
     ]
 
-:= world_fields (t : tallies) : list string =
+:= world_fields (t : inbox_counts) : list string =
     [
         field_text "duplicates" t::duplicates
         field_text "buffered" t::buffered
@@ -61,7 +61,7 @@
 
 := line_fields (r : run_shape) (s : scheduler) : list string =
     := rest = listm::append (run_fields s) (tail_fields r)
-    listm::append (shape_fields r) (listm::append (world_fields s::in_box::tallies) rest)
+    listm::append (shape_fields r) (listm::append (world_fields s::in_box::counts) rest)
 
 := summary_line (r : run_shape) (s : scheduler) (findings : list finding) : string =
     "XSIM " ++# delimited " " (line_fields r s) ++# " " ++# findings_text findings

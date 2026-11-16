@@ -1,840 +1,695 @@
 import gleam/bit_array
-import gleam/dynamic.{type Dynamic}
 import gleam/erlang/atom
+import gleam/list
 import gleam/option
 import gleam/pair
 import gleam/result
 import gleam/string
-import xsim_frames/types.{type Uh3, type Uh13, type Uh29, type Uh37, type Uh36, type Uh38, Uh13Cons, Uh29Cons, Uh29Nil, Uh36Cons, Uh37Cons, Uh37Nil, Uh38Cons, Uh38Nil, Uh3Cons, Uh3Nil, Us2None, Us2Some, Us3None, Us3Some}
-import xsim_frames/part1.{closure1, count_of_text_10, erlang_term_apply, erlang_term_coerce, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2}
-import xsim_frames/part12.{items_from_301}
+import xsim_frames/types.{type Uh3, type Uh13, type Uh37, type Uh36, type Uh39, Uh13Cons, Uh13Nil, Uh36Cons, Uh36Nil, Uh37Cons, Uh37Nil, Uh39Cons, Uh39Nil, Uh3Cons, Uh3Nil, Us2None, Us2Some, Us3None, Us3Some, Us99Byte, Us99Point}
+import xsim_frames/part1.{closure1, count_of_text_10, erlang_term_apply, erlang_term_coerce, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2, unicode_erlang_characters_to_binary}
+import xsim_frames/part2.{concat_balanced_22}
+import xsim_frames/part24.{method466}
+import xsim_frames/part9.{method259}
 
-pub fn request_of_451(v0: String) -> #(String, String, String, String, String) {
-    let v2 = option.from_result(result.map(string.split_once(v0, "\r\n\r\n"), pair.first))
-    let v3 = closure1(Nil)
-    let v4 = v2 |> option.map(v3)
-    let v6 = v4 |> option.unwrap(Us2None)
-    let v10 =
-        case v6  {
-            Us2None -> -1
-            Us2Some(v7) -> {
-                bit_array.byte_size(bit_array.from_string(v7))
-            }
-        }
-    let v11 = v10 < 0
-    let v14 =
-        case v11 {
-            True -> v0
-            False -> {
-                let v12 = spiral_wrap_signed(v10 - 1, 32)
-                spiral_string_slice(v0, 0, v12)
-            }
-        }
-    let v16 = option.from_result(result.map(string.split_once(v14, "\r\n"), pair.first))
-    let v17 = v16 |> option.map(v3)
-    let v19 = v17 |> option.unwrap(Us2None)
-    let v23 =
-        case v19  {
-            Us2None -> -1
-            Us2Some(v20) -> {
-                bit_array.byte_size(bit_array.from_string(v20))
-            }
-        }
-    let v24 = v23 < 0
-    let v27 =
-        case v24 {
-            True -> v14
-            False -> {
-                let v25 = spiral_wrap_signed(v23 - 1, 32)
-                spiral_string_slice(v14, 0, v25)
-            }
-        }
-    let v28 = v27 == ""
-    let v32 =
-        case v28 {
-            True -> Uh3Nil
-            False -> {
-                split_list_2(" ", v27)
-            }
-        }
-    let v40 =
-        case v32  {
-            Uh3Cons(v33, v34) -> {
-                case v34  {
-                    Uh3Cons(v35, v36) -> v35
-                    _ -> {
-                        "/"
-                    }
-                }
-            }
-            _ -> {
-                "/"
-            }
-        }
-    let v42 = option.from_result(result.map(string.split_once(v40, "#"), pair.first))
-    let v43 = v42 |> option.map(v3)
-    let v45 = v43 |> option.unwrap(Us2None)
-    let v49 =
-        case v45  {
-            Us2None -> -1
-            Us2Some(v46) -> {
-                bit_array.byte_size(bit_array.from_string(v46))
-            }
-        }
-    let v50 = spiral_wrap_signed(v49 + 1, 32)
-    let v51 = v49 < 0
-    let #(v60, _v61) =
-        case v51 {
-            True -> {
-                #(v40, "")
-            }
-            False -> {
-                let v53 = spiral_wrap_signed(v49 - 1, 32)
-                let v54 = spiral_string_slice(v40, 0, v53)
-                let v55 = spiral_string_length(v40)
-                let v56 = spiral_wrap_signed(v55 - v50, 32)
-                let v57 = spiral_wrap_signed(v50 + v56, 32)
-                let v58 = spiral_wrap_signed(v57 - 1, 32)
-                let v59 = spiral_string_slice(v40, v50, v58)
-                #(v54, v59)
-            }
-        }
-    let v63 = option.from_result(result.map(string.split_once(v60, "?"), pair.first))
-    let v64 = v63 |> option.map(v3)
-    let v66 = v64 |> option.unwrap(Us2None)
-    let v70 =
-        case v66  {
-            Us2None -> -1
-            Us2Some(v67) -> {
-                bit_array.byte_size(bit_array.from_string(v67))
-            }
-        }
-    let v71 = spiral_wrap_signed(v70 + 1, 32)
-    let v72 = v70 < 0
-    let #(v81, v82) =
-        case v72 {
-            True -> {
-                #(v60, "")
-            }
-            False -> {
-                let v74 = spiral_wrap_signed(v70 - 1, 32)
-                let v75 = spiral_string_slice(v60, 0, v74)
-                let v76 = spiral_string_length(v60)
-                let v77 = spiral_wrap_signed(v76 - v71, 32)
-                let v78 = spiral_wrap_signed(v71 + v77, 32)
-                let v79 = spiral_wrap_signed(v78 - 1, 32)
-                let v80 = spiral_string_slice(v60, v71, v79)
-                #(v75, v80)
-            }
-        }
-    let v83 = v14 == ""
-    let v87 =
-        case v83 {
-            True -> Uh3Nil
-            False -> {
-                split_list_2(" ", v14)
-            }
-        }
-    let v92 =
-        case v87  {
-            Uh3Cons(v88, v89) -> v88
-            Uh3Nil -> {
-                ""
-            }
-        }
-    #(v92, v81, v82, v14, v0)
-}
-
-pub fn method453(v0: Dynamic, v1: Uh29, v2: Int) -> Int {
-    case v1  {
-        Uh29Cons(v3, v4) -> {
-            let v5 = ""
-            let v6 = erlang_term_coerce(v5)
-            let v7 = "username"
-            let v8 = erlang_term_coerce(v7)
-            let v9 = erlang_term_coerce(v6)
-            let v10 = "maps"
-            let v11 = atom.create(v10)
-            let v12 = "get"
-            let v13 = atom.create(v12)
-            let v14 = []
-            let v15 = [v9, ..v14]
-            let v16 = [v3, ..v15]
-            let v17 = [v8, ..v16]
-            let v18 = erlang_term_apply(v11, v13, v17)
-            let v19 = erlang_term_coerce(v18)
-            let v20 = erlang_term_coerce(v19)
-            let v21 = v20 |> string.lowercase
-            let v22 = erlang_term_coerce(v5)
-            let v23 = erlang_term_coerce(v7)
-            let v24 = erlang_term_coerce(v22)
-            let v25 = atom.create(v10)
-            let v26 = atom.create(v12)
-            let v27 = []
-            let v28 = [v24, ..v27]
-            let v29 = [v0, ..v28]
-            let v30 = [v23, ..v29]
-            let v31 = erlang_term_apply(v25, v26, v30)
-            let v32 = erlang_term_coerce(v31)
-            let v33 = erlang_term_coerce(v32)
-            let v34 = v33 |> string.lowercase
-            let v35 = v21 == v34
-            let v37 =
-                case v35 {
-                    True -> {
-                        spiral_wrap_signed(v2 + 1, 32)
-                    }
-                    False -> v2
-                }
-            method453(v0, v4, v37)
-        }
-        Uh29Nil -> v2
-    }
-}
-
-pub fn method454(v0: Dynamic, v1: Uh29, v2: Uh29) -> Uh29 {
-    case v1  {
-        Uh29Cons(v3, v4) -> {
-            let v5 = method454(v0, v4, v2)
-            let v7 = erlang_term_coerce("")
-            let v9 = erlang_term_coerce("id")
-            let v10 = erlang_term_coerce(v7)
-            let v11 = "maps"
-            let v12 = atom.create(v11)
-            let v14 = atom.create("get")
-            let v15 = []
-            let v16 = [v10, ..v15]
-            let v17 = [v0, ..v16]
-            let v18 = [v9, ..v17]
-            let v19 = erlang_term_apply(v12, v14, v18)
-            let v20 = erlang_term_coerce(v19)
-            let v22 = erlang_term_coerce("author_id")
-            let v23 = erlang_term_coerce(v20)
-            let v24 = atom.create(v11)
-            let v26 = atom.create("put")
-            let v27 = []
-            let v28 = [v3, ..v27]
-            let v29 = [v23, ..v28]
-            let v30 = [v22, ..v29]
-            let v31 = erlang_term_apply(v24, v26, v30)
-            Uh29Cons(v31, v5)
-        }
-        Uh29Nil -> v2
-    }
-}
-
-pub fn method456(v0: Uh29, v1: Uh29) -> Uh29 {
+pub fn url_units_465(v0: Uh13, v1: Uh39) -> Uh39 {
     case v0  {
-        Uh29Cons(v2, v3) -> {
-            let v4 = Uh29Cons(v2, v1)
-            method456(v3, v4)
-        }
-        Uh29Nil -> v1
-    }
-}
-
-pub fn runs_of_457(v0: Uh29, v1: Uh29, v2: Uh38) -> Uh38 {
-    case v0  {
-        Uh29Cons(v7, v8) -> {
-            let v153 =
-                case v1  {
-                    Uh29Cons(v9, v10) -> {
-                        let v11 = ""
-                        let v12 = erlang_term_coerce(v11)
-                        let v13 = "created_at"
-                        let v14 = erlang_term_coerce(v13)
-                        let v15 = erlang_term_coerce(v12)
-                        let v16 = "maps"
-                        let v17 = atom.create(v16)
-                        let v18 = "get"
-                        let v19 = atom.create(v18)
-                        let v20 = []
-                        let v21 = [v15, ..v20]
-                        let v22 = [v9, ..v21]
-                        let v23 = [v14, ..v22]
-                        let v24 = erlang_term_apply(v17, v19, v23)
-                        let v25 = erlang_term_coerce(v24)
-                        let v26 = erlang_term_coerce(v25)
-                        let v27 = spiral_string_slice(v26, 0, 18)
-                        let v28 = erlang_term_coerce(v11)
-                        let v29 = erlang_term_coerce(v13)
-                        let v30 = erlang_term_coerce(v28)
-                        let v31 = atom.create(v16)
-                        let v32 = atom.create(v18)
-                        let v33 = []
-                        let v34 = [v30, ..v33]
-                        let v35 = [v7, ..v34]
-                        let v36 = [v29, ..v35]
-                        let v37 = erlang_term_apply(v31, v32, v36)
-                        let v38 = erlang_term_coerce(v37)
-                        let v39 = erlang_term_coerce(v38)
-                        let v40 = spiral_string_slice(v39, 0, 18)
-                        let v41 = v27 == v40
-                        let v150 =
-                            case v41 {
-                                True -> {
-                                    let v42 = erlang_term_coerce(v11)
-                                    let v43 = "id"
-                                    let v44 = erlang_term_coerce(v43)
-                                    let v45 = erlang_term_coerce(v42)
-                                    let v46 = atom.create(v16)
-                                    let v47 = atom.create(v18)
-                                    let v48 = []
-                                    let v49 = [v45, ..v48]
-                                    let v50 = [v9, ..v49]
-                                    let v51 = [v44, ..v50]
-                                    let v52 = erlang_term_apply(v46, v47, v51)
-                                    let v53 = erlang_term_coerce(v52)
-                                    let v54 = "erlang"
-                                    let v55 = atom.create(v54)
-                                    let v56 = "is_binary"
-                                    let v57 = atom.create(v56)
-                                    let v58 = []
-                                    let v59 = [v53, ..v58]
-                                    let v60 = erlang_term_apply(v55, v57, v59)
-                                    let v61 = erlang_term_coerce(v60)
-                                    let v70 =
-                                        case v61 {
+        Uh13Cons(v2, v3) -> {
+            let v4 = v2 == 43
+            case v4 {
+                True -> {
+                    let v6 = Us99Point(32)
+                    let v7 = Uh39Cons(v6, v1)
+                    url_units_465(v3, v7)
+                }
+                False -> {
+                    case v3  {
+                        Uh13Cons(v9, v10) -> {
+                            case v10  {
+                                Uh13Cons(v11, v12) -> {
+                                    let v13 = v2 == 37
+                                    let v30 =
+                                        case v13 {
                                             True -> {
-                                                erlang_term_coerce(v53)
+                                                let v14 = v9 >= 48
+                                                let v16 =
+                                                    case v14 {
+                                                        True -> {
+                                                            v9 <= 57
+                                                        }
+                                                        False -> False
+                                                    }
+                                                let v28 =
+                                                    case v16 {
+                                                        True -> {
+                                                            spiral_wrap_signed(v9 - 48, 32)
+                                                        }
+                                                        False -> {
+                                                            let v18 = v9 >= 97
+                                                            let v20 =
+                                                                case v18 {
+                                                                    True -> {
+                                                                        v9 <= 102
+                                                                    }
+                                                                    False -> False
+                                                                }
+                                                            case v20 {
+                                                                True -> {
+                                                                    spiral_wrap_signed(v9 - 87, 32)
+                                                                }
+                                                                False -> {
+                                                                    let v22 = v9 >= 65
+                                                                    let v24 =
+                                                                        case v22 {
+                                                                            True -> {
+                                                                                v9 <= 70
+                                                                            }
+                                                                            False -> False
+                                                                        }
+                                                                    case v24 {
+                                                                        True -> {
+                                                                            spiral_wrap_signed(v9 - 55, 32)
+                                                                        }
+                                                                        False -> -1
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                v28 >= 0
                                             }
-                                            False -> {
-                                                let v63 = atom.create(v54)
-                                                let v65 = atom.create("integer_to_binary")
-                                                let v66 = []
-                                                let v67 = [v53, ..v66]
-                                                let v68 = erlang_term_apply(v63, v65, v67)
-                                                erlang_term_coerce(v68)
-                                            }
+                                            False -> False
                                         }
-                                    let v71 = erlang_term_coerce(v11)
-                                    let v72 = erlang_term_coerce(v43)
-                                    let v73 = erlang_term_coerce(v71)
-                                    let v74 = atom.create(v16)
-                                    let v75 = atom.create(v18)
-                                    let v76 = []
-                                    let v77 = [v73, ..v76]
-                                    let v78 = [v7, ..v77]
-                                    let v79 = [v72, ..v78]
-                                    let v80 = erlang_term_apply(v74, v75, v79)
-                                    let v81 = erlang_term_coerce(v80)
-                                    let v82 = atom.create(v54)
-                                    let v83 = atom.create(v56)
-                                    let v84 = []
-                                    let v85 = [v81, ..v84]
-                                    let v86 = erlang_term_apply(v82, v83, v85)
-                                    let v87 = erlang_term_coerce(v86)
-                                    let v96 =
-                                        case v87 {
+                                    let v47 =
+                                        case v30 {
                                             True -> {
-                                                erlang_term_coerce(v81)
+                                                let v31 = v11 >= 48
+                                                let v33 =
+                                                    case v31 {
+                                                        True -> {
+                                                            v11 <= 57
+                                                        }
+                                                        False -> False
+                                                    }
+                                                let v45 =
+                                                    case v33 {
+                                                        True -> {
+                                                            spiral_wrap_signed(v11 - 48, 32)
+                                                        }
+                                                        False -> {
+                                                            let v35 = v11 >= 97
+                                                            let v37 =
+                                                                case v35 {
+                                                                    True -> {
+                                                                        v11 <= 102
+                                                                    }
+                                                                    False -> False
+                                                                }
+                                                            case v37 {
+                                                                True -> {
+                                                                    spiral_wrap_signed(v11 - 87, 32)
+                                                                }
+                                                                False -> {
+                                                                    let v39 = v11 >= 65
+                                                                    let v41 =
+                                                                        case v39 {
+                                                                            True -> {
+                                                                                v11 <= 70
+                                                                            }
+                                                                            False -> False
+                                                                        }
+                                                                    case v41 {
+                                                                        True -> {
+                                                                            spiral_wrap_signed(v11 - 55, 32)
+                                                                        }
+                                                                        False -> -1
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                v45 >= 0
                                             }
-                                            False -> {
-                                                let v89 = atom.create(v54)
-                                                let v91 = atom.create("integer_to_binary")
-                                                let v92 = []
-                                                let v93 = [v81, ..v92]
-                                                let v94 = erlang_term_apply(v89, v91, v93)
-                                                erlang_term_coerce(v94)
-                                            }
+                                            False -> False
                                         }
-                                    let v97 = spiral_string_length(v70)
-                                    let v98 = spiral_string_length(v96)
-                                    let v99 = spiral_wrap_signed(v97 - v98, 32)
-                                    let v100 = v99 == 0
-                                    case v100 {
+                                    case v47 {
                                         True -> {
-                                            let v101 = erlang_term_coerce(v70)
-                                            let v102 = erlang_term_coerce(v96)
-                                            let v103 = atom.create(v54)
-                                            let v105 = atom.create(">=")
-                                            let v106 = []
-                                            let v107 = [v102, ..v106]
-                                            let v108 = [v101, ..v107]
-                                            let v109 = erlang_term_apply(v103, v105, v108)
-                                            erlang_term_coerce(v109)
+                                            let v48 = v9 >= 48
+                                            let v50 =
+                                                case v48 {
+                                                    True -> {
+                                                        v9 <= 57
+                                                    }
+                                                    False -> False
+                                                }
+                                            let v62 =
+                                                case v50 {
+                                                    True -> {
+                                                        spiral_wrap_signed(v9 - 48, 32)
+                                                    }
+                                                    False -> {
+                                                        let v52 = v9 >= 97
+                                                        let v54 =
+                                                            case v52 {
+                                                                True -> {
+                                                                    v9 <= 102
+                                                                }
+                                                                False -> False
+                                                            }
+                                                        case v54 {
+                                                            True -> {
+                                                                spiral_wrap_signed(v9 - 87, 32)
+                                                            }
+                                                            False -> {
+                                                                let v56 = v9 >= 65
+                                                                let v58 =
+                                                                    case v56 {
+                                                                        True -> {
+                                                                            v9 <= 70
+                                                                        }
+                                                                        False -> False
+                                                                    }
+                                                                case v58 {
+                                                                    True -> {
+                                                                        spiral_wrap_signed(v9 - 55, 32)
+                                                                    }
+                                                                    False -> -1
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            let v63 = spiral_wrap_signed(v62 * 16, 32)
+                                            let v64 = v11 >= 48
+                                            let v66 =
+                                                case v64 {
+                                                    True -> {
+                                                        v11 <= 57
+                                                    }
+                                                    False -> False
+                                                }
+                                            let v78 =
+                                                case v66 {
+                                                    True -> {
+                                                        spiral_wrap_signed(v11 - 48, 32)
+                                                    }
+                                                    False -> {
+                                                        let v68 = v11 >= 97
+                                                        let v70 =
+                                                            case v68 {
+                                                                True -> {
+                                                                    v11 <= 102
+                                                                }
+                                                                False -> False
+                                                            }
+                                                        case v70 {
+                                                            True -> {
+                                                                spiral_wrap_signed(v11 - 87, 32)
+                                                            }
+                                                            False -> {
+                                                                let v72 = v11 >= 65
+                                                                let v74 =
+                                                                    case v72 {
+                                                                        True -> {
+                                                                            v11 <= 70
+                                                                        }
+                                                                        False -> False
+                                                                    }
+                                                                case v74 {
+                                                                    True -> {
+                                                                        spiral_wrap_signed(v11 - 55, 32)
+                                                                    }
+                                                                    False -> -1
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            let v79 = spiral_wrap_signed(v63 + v78, 32)
+                                            let v80 = Us99Byte(v79)
+                                            let v81 = Uh39Cons(v80, v1)
+                                            url_units_465(v12, v81)
                                         }
                                         False -> {
-                                            v99 > 0
+                                            let v83 = Us99Point(v2)
+                                            let v84 = Uh39Cons(v83, v1)
+                                            url_units_465(v3, v84)
                                         }
                                     }
                                 }
-                                False -> {
-                                    let v113 = erlang_term_coerce(v11)
-                                    let v114 = erlang_term_coerce(v13)
-                                    let v115 = erlang_term_coerce(v113)
-                                    let v116 = atom.create(v16)
-                                    let v117 = atom.create(v18)
-                                    let v118 = []
-                                    let v119 = [v115, ..v118]
-                                    let v120 = [v9, ..v119]
-                                    let v121 = [v114, ..v120]
-                                    let v122 = erlang_term_apply(v116, v117, v121)
-                                    let v123 = erlang_term_coerce(v122)
-                                    let v124 = erlang_term_coerce(v123)
-                                    let v125 = spiral_string_slice(v124, 0, 18)
-                                    let v126 = erlang_term_coerce(v11)
-                                    let v127 = erlang_term_coerce(v13)
-                                    let v128 = erlang_term_coerce(v126)
-                                    let v129 = atom.create(v16)
-                                    let v130 = atom.create(v18)
-                                    let v131 = []
-                                    let v132 = [v128, ..v131]
-                                    let v133 = [v7, ..v132]
-                                    let v134 = [v127, ..v133]
-                                    let v135 = erlang_term_apply(v129, v130, v134)
-                                    let v136 = erlang_term_coerce(v135)
-                                    let v137 = erlang_term_coerce(v136)
-                                    let v138 = spiral_string_slice(v137, 0, 18)
-                                    let v139 = erlang_term_coerce(v125)
-                                    let v140 = erlang_term_coerce(v138)
-                                    let v142 = atom.create("erlang")
-                                    let v144 = atom.create(">=")
-                                    let v145 = []
-                                    let v146 = [v140, ..v145]
-                                    let v147 = [v139, ..v146]
-                                    let v148 = erlang_term_apply(v142, v144, v147)
-                                    erlang_term_coerce(v148)
+                                _ -> {
+                                    let v87 = Us99Point(v2)
+                                    let v88 = Uh39Cons(v87, v1)
+                                    url_units_465(v3, v88)
                                 }
                             }
-                        v150 == False
+                        }
+                        _ -> {
+                            let v91 = Us99Point(v2)
+                            let v92 = Uh39Cons(v91, v1)
+                            url_units_465(v3, v92)
+                        }
                     }
-                    Uh29Nil -> False
-                }
-            case v153 {
-                True -> {
-                    let v155 = Uh29Cons(v7, Uh29Nil)
-                    let v159 =
-                        case v1  {
-                            Uh29Nil -> v2
-                            _ -> {
-                                let v157 = method456(v1, Uh29Nil)
-                                Uh38Cons(v157, v2)
-                            }
-                        }
-                    runs_of_457(v8, v155, v159)
-                }
-                False -> {
-                    let v161 = Uh29Cons(v7, v1)
-                    runs_of_457(v8, v161, v2)
                 }
             }
         }
-        Uh29Nil -> {
-            case v1  {
-                Uh29Nil -> v2
-                _ -> {
-                    let v4 = method456(v1, Uh29Nil)
-                    Uh38Cons(v4, v2)
-                }
-            }
+        Uh13Nil -> {
+            method466(v1, Uh39Nil)
         }
     }
 }
 
-pub fn method458(v0: Uh38, v1: Uh38) -> Uh38 {
+pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
     case v0  {
-        Uh38Cons(v2, v3) -> {
-            let v4 = Uh38Cons(v2, v1)
-            method458(v3, v4)
-        }
-        Uh38Nil -> v1
-    }
-}
-
-pub fn closure147(capt: #(Dynamic)) -> fn(Dynamic) -> Bool {
-    fn (v1) {
-        let #(v0) = capt
-        let v2 = ""
-        let v3 = erlang_term_coerce(v2)
-        let v4 = "created_at"
-        let v5 = erlang_term_coerce(v4)
-        let v6 = erlang_term_coerce(v3)
-        let v7 = "maps"
-        let v8 = atom.create(v7)
-        let v9 = "get"
-        let v10 = atom.create(v9)
-        let v11 = []
-        let v12 = [v6, ..v11]
-        let v13 = [v1, ..v12]
-        let v14 = [v5, ..v13]
-        let v15 = erlang_term_apply(v8, v10, v14)
-        let v16 = erlang_term_coerce(v15)
-        let v17 = erlang_term_coerce(v16)
-        let v18 = spiral_string_slice(v17, 0, 18)
-        let v19 = erlang_term_coerce(v2)
-        let v20 = erlang_term_coerce(v4)
-        let v21 = erlang_term_coerce(v19)
-        let v22 = atom.create(v7)
-        let v23 = atom.create(v9)
-        let v24 = []
-        let v25 = [v21, ..v24]
-        let v26 = [v0, ..v25]
-        let v27 = [v20, ..v26]
-        let v28 = erlang_term_apply(v22, v23, v27)
-        let v29 = erlang_term_coerce(v28)
-        let v30 = erlang_term_coerce(v29)
-        let v31 = spiral_string_slice(v30, 0, 18)
-        let v32 = v18 == v31
-        let v141 =
-            case v32 {
-                True -> {
-                    let v33 = erlang_term_coerce(v2)
-                    let v34 = "id"
-                    let v35 = erlang_term_coerce(v34)
-                    let v36 = erlang_term_coerce(v33)
-                    let v37 = atom.create(v7)
-                    let v38 = atom.create(v9)
-                    let v39 = []
-                    let v40 = [v36, ..v39]
-                    let v41 = [v1, ..v40]
-                    let v42 = [v35, ..v41]
-                    let v43 = erlang_term_apply(v37, v38, v42)
-                    let v44 = erlang_term_coerce(v43)
-                    let v45 = "erlang"
-                    let v46 = atom.create(v45)
-                    let v47 = "is_binary"
-                    let v48 = atom.create(v47)
-                    let v49 = []
-                    let v50 = [v44, ..v49]
-                    let v51 = erlang_term_apply(v46, v48, v50)
-                    let v52 = erlang_term_coerce(v51)
-                    let v61 =
-                        case v52 {
-                            True -> {
-                                erlang_term_coerce(v44)
-                            }
-                            False -> {
-                                let v54 = atom.create(v45)
-                                let v56 = atom.create("integer_to_binary")
-                                let v57 = []
-                                let v58 = [v44, ..v57]
-                                let v59 = erlang_term_apply(v54, v56, v58)
-                                erlang_term_coerce(v59)
-                            }
-                        }
-                    let v62 = erlang_term_coerce(v2)
-                    let v63 = erlang_term_coerce(v34)
-                    let v64 = erlang_term_coerce(v62)
-                    let v65 = atom.create(v7)
-                    let v66 = atom.create(v9)
-                    let v67 = []
-                    let v68 = [v64, ..v67]
-                    let v69 = [v0, ..v68]
-                    let v70 = [v63, ..v69]
-                    let v71 = erlang_term_apply(v65, v66, v70)
-                    let v72 = erlang_term_coerce(v71)
-                    let v73 = atom.create(v45)
-                    let v74 = atom.create(v47)
-                    let v75 = []
-                    let v76 = [v72, ..v75]
-                    let v77 = erlang_term_apply(v73, v74, v76)
-                    let v78 = erlang_term_coerce(v77)
-                    let v87 =
-                        case v78 {
-                            True -> {
-                                erlang_term_coerce(v72)
-                            }
-                            False -> {
-                                let v80 = atom.create(v45)
-                                let v82 = atom.create("integer_to_binary")
-                                let v83 = []
-                                let v84 = [v72, ..v83]
-                                let v85 = erlang_term_apply(v80, v82, v84)
-                                erlang_term_coerce(v85)
-                            }
-                        }
-                    let v88 = spiral_string_length(v61)
-                    let v89 = spiral_string_length(v87)
-                    let v90 = spiral_wrap_signed(v88 - v89, 32)
-                    let v91 = v90 == 0
-                    case v91 {
+        Uh39Cons(v2, v3) -> {
+            case v2  {
+                Us99Byte(v7) -> {
+                    let v8 = v7 < 128
+                    case v8 {
                         True -> {
-                            let v92 = erlang_term_coerce(v61)
-                            let v93 = erlang_term_coerce(v87)
-                            let v94 = atom.create(v45)
-                            let v96 = atom.create(">=")
-                            let v97 = []
-                            let v98 = [v93, ..v97]
-                            let v99 = [v92, ..v98]
-                            let v100 = erlang_term_apply(v94, v96, v99)
-                            erlang_term_coerce(v100)
+                            let v9 = Uh13Cons(v7, v1)
+                            points_of_467(v3, v9)
                         }
                         False -> {
-                            v90 > 0
-                        }
-                    }
-                }
-                False -> {
-                    let v104 = erlang_term_coerce(v2)
-                    let v105 = erlang_term_coerce(v4)
-                    let v106 = erlang_term_coerce(v104)
-                    let v107 = atom.create(v7)
-                    let v108 = atom.create(v9)
-                    let v109 = []
-                    let v110 = [v106, ..v109]
-                    let v111 = [v1, ..v110]
-                    let v112 = [v105, ..v111]
-                    let v113 = erlang_term_apply(v107, v108, v112)
-                    let v114 = erlang_term_coerce(v113)
-                    let v115 = erlang_term_coerce(v114)
-                    let v116 = spiral_string_slice(v115, 0, 18)
-                    let v117 = erlang_term_coerce(v2)
-                    let v118 = erlang_term_coerce(v4)
-                    let v119 = erlang_term_coerce(v117)
-                    let v120 = atom.create(v7)
-                    let v121 = atom.create(v9)
-                    let v122 = []
-                    let v123 = [v119, ..v122]
-                    let v124 = [v0, ..v123]
-                    let v125 = [v118, ..v124]
-                    let v126 = erlang_term_apply(v120, v121, v125)
-                    let v127 = erlang_term_coerce(v126)
-                    let v128 = erlang_term_coerce(v127)
-                    let v129 = spiral_string_slice(v128, 0, 18)
-                    let v130 = erlang_term_coerce(v116)
-                    let v131 = erlang_term_coerce(v129)
-                    let v133 = atom.create("erlang")
-                    let v135 = atom.create(">=")
-                    let v136 = []
-                    let v137 = [v131, ..v136]
-                    let v138 = [v130, ..v137]
-                    let v139 = erlang_term_apply(v133, v135, v138)
-                    erlang_term_coerce(v139)
-                }
-            }
-        v141 == False
-    }
-}
-
-pub fn closure146(capt: Nil) -> fn(Dynamic) -> fn(Dynamic) -> Bool {
-    fn (v0) {
-        closure147(#(v0))
-    }
-}
-
-pub fn method462(v0: Uh29, v1: Uh29) -> Uh29 {
-    case v0  {
-        Uh29Cons(v2, v3) -> {
-            let v4 = method462(v3, v1)
-            Uh29Cons(v2, v4)
-        }
-        Uh29Nil -> v1
-    }
-}
-
-pub fn merged_461(v0: fn(Dynamic) -> fn(Dynamic) -> Bool, v1: Uh29, v2: Uh29, v3: Uh29) -> Uh29 {
-    case v1  {
-        Uh29Cons(v7, v8) -> {
-            case v2  {
-                Uh29Cons(v12, v13) -> {
-                    let v14 = v0(v12)
-                    let v15 = v14(v7)
-                    case v15 {
-                        True -> {
-                            let v16 = Uh29Cons(v12, v3)
-                            merged_461(v0, v1, v13, v16)
-                        }
-                        False -> {
-                            let v18 = Uh29Cons(v7, v3)
-                            merged_461(v0, v8, v2, v18)
-                        }
-                    }
-                }
-                Uh29Nil -> {
-                    let v10 = method456(v3, Uh29Nil)
-                    method462(v10, v1)
-                }
-            }
-        }
-        Uh29Nil -> {
-            let v5 = method456(v3, Uh29Nil)
-            method462(v5, v2)
-        }
-    }
-}
-
-pub fn merged_pairs_460(v0: Uh38) -> Uh38 {
-    case v0  {
-        Uh38Cons(v1, v2) -> {
-            case v2  {
-                Uh38Cons(v3, v4) -> {
-                    let v5 = closure146(Nil)
-                    let v7 = merged_461(v5, v1, v3, Uh29Nil)
-                    let v8 = merged_pairs_460(v4)
-                    Uh38Cons(v7, v8)
-                }
-                _ -> v0
-            }
-        }
-        _ -> v0
-    }
-}
-
-pub fn merged_runs_459(v0: Uh38) -> Uh29 {
-    case v0  {
-        Uh38Cons(v2, v3) -> {
-            case v3  {
-                Uh38Nil -> v2
-                _ -> {
-                    let v4 = merged_pairs_460(v0)
-                    merged_runs_459(v4)
-                }
-            }
-        }
-        Uh38Nil -> Uh29Nil
-    }
-}
-
-pub fn newest_posts_455(v0: Uh29) -> Uh29 {
-    let v2 = method456(v0, Uh29Nil)
-    let v5 = runs_of_457(v2, Uh29Nil, Uh38Nil)
-    let v7 = method458(v5, Uh38Nil)
-    merged_runs_459(v7)
-}
-
-pub fn method463(v0: String, v1: Uh29, v2: Uh37) -> Uh37 {
-    case v1  {
-        Uh29Cons(v3, v4) -> {
-            let v5 = method463(v0, v4, v2)
-            Uh37Cons(v0, v3, v5)
-        }
-        Uh29Nil -> v2
-    }
-}
-
-pub fn method452(v0: Uh29, v1: Uh29, v2: Uh36) -> Uh36 {
-    case v1  {
-        Uh29Cons(v3, v4) -> {
-            let v5 = method452(v0, v4, v2)
-            let v6 = ""
-            let v7 = erlang_term_coerce(v6)
-            let v9 = erlang_term_coerce("username")
-            let v10 = erlang_term_coerce(v7)
-            let v11 = "maps"
-            let v12 = atom.create(v11)
-            let v13 = "get"
-            let v14 = atom.create(v13)
-            let v15 = []
-            let v16 = [v10, ..v15]
-            let v17 = [v3, ..v16]
-            let v18 = [v9, ..v17]
-            let v19 = erlang_term_apply(v12, v14, v18)
-            let v20 = erlang_term_coerce(v19)
-            let v21 = erlang_term_coerce(v20)
-            let v23 = method453(v3, v0, 0)
-            let v24 = v23 > 1
-            let v56 =
-                case v24 {
-                    True -> {
-                        let v25 = { v21 } <> { " · " }
-                        let v26 = erlang_term_coerce(v6)
-                        let v28 = erlang_term_coerce("id")
-                        let v29 = erlang_term_coerce(v26)
-                        let v30 = atom.create(v11)
-                        let v31 = atom.create(v13)
-                        let v32 = []
-                        let v33 = [v29, ..v32]
-                        let v34 = [v3, ..v33]
-                        let v35 = [v28, ..v34]
-                        let v36 = erlang_term_apply(v30, v31, v35)
-                        let v37 = erlang_term_coerce(v36)
-                        let v38 = "erlang"
-                        let v39 = atom.create(v38)
-                        let v41 = atom.create("is_binary")
-                        let v42 = []
-                        let v43 = [v37, ..v42]
-                        let v44 = erlang_term_apply(v39, v41, v43)
-                        let v45 = erlang_term_coerce(v44)
-                        let v54 =
-                            case v45 {
-                                True -> {
-                                    erlang_term_coerce(v37)
+                            case v3  {
+                                Uh39Cons(v11, v12) -> {
+                                    let v13 = v7 >= 192
+                                    let v15 =
+                                        case v13 {
+                                            True -> {
+                                                v7 < 224
+                                            }
+                                            False -> False
+                                        }
+                                    let v24 =
+                                        case v15 {
+                                            True -> {
+                                                let v22 =
+                                                    case v11  {
+                                                        Us99Byte(v16) -> {
+                                                            let v17 = v16 >= 128
+                                                            let v19 =
+                                                                case v17 {
+                                                                    True -> {
+                                                                        v16 < 192
+                                                                    }
+                                                                    False -> False
+                                                                }
+                                                            case v19 {
+                                                                True -> {
+                                                                    v16 % 64
+                                                                }
+                                                                False -> -1
+                                                            }
+                                                        }
+                                                        _ -> -1
+                                                    }
+                                                v22 >= 0
+                                            }
+                                            False -> False
+                                        }
+                                    case v24 {
+                                        True -> {
+                                            let v31 =
+                                                case v11  {
+                                                    Us99Byte(v25) -> {
+                                                        let v26 = v25 >= 128
+                                                        let v28 =
+                                                            case v26 {
+                                                                True -> {
+                                                                    v25 < 192
+                                                                }
+                                                                False -> False
+                                                            }
+                                                        case v28 {
+                                                            True -> {
+                                                                v25 % 64
+                                                            }
+                                                            False -> -1
+                                                        }
+                                                    }
+                                                    _ -> -1
+                                                }
+                                            let v32 = v7 % 32
+                                            let v33 = spiral_wrap_signed(v32 * 64, 32)
+                                            let v34 = spiral_wrap_signed(v33 + v31, 32)
+                                            let v35 = Uh13Cons(v34, v1)
+                                            points_of_467(v12, v35)
+                                        }
+                                        False -> {
+                                            case v12  {
+                                                Uh39Cons(v37, v38) -> {
+                                                    let v39 = v7 >= 224
+                                                    let v41 =
+                                                        case v39 {
+                                                            True -> {
+                                                                v7 < 240
+                                                            }
+                                                            False -> False
+                                                        }
+                                                    let v50 =
+                                                        case v41 {
+                                                            True -> {
+                                                                let v48 =
+                                                                    case v11  {
+                                                                        Us99Byte(v42) -> {
+                                                                            let v43 = v42 >= 128
+                                                                            let v45 =
+                                                                                case v43 {
+                                                                                    True -> {
+                                                                                        v42 < 192
+                                                                                    }
+                                                                                    False -> False
+                                                                                }
+                                                                            case v45 {
+                                                                                True -> {
+                                                                                    v42 % 64
+                                                                                }
+                                                                                False -> -1
+                                                                            }
+                                                                        }
+                                                                        _ -> -1
+                                                                    }
+                                                                v48 >= 0
+                                                            }
+                                                            False -> False
+                                                        }
+                                                    let v59 =
+                                                        case v50 {
+                                                            True -> {
+                                                                let v57 =
+                                                                    case v37  {
+                                                                        Us99Byte(v51) -> {
+                                                                            let v52 = v51 >= 128
+                                                                            let v54 =
+                                                                                case v52 {
+                                                                                    True -> {
+                                                                                        v51 < 192
+                                                                                    }
+                                                                                    False -> False
+                                                                                }
+                                                                            case v54 {
+                                                                                True -> {
+                                                                                    v51 % 64
+                                                                                }
+                                                                                False -> -1
+                                                                            }
+                                                                        }
+                                                                        _ -> -1
+                                                                    }
+                                                                v57 >= 0
+                                                            }
+                                                            False -> False
+                                                        }
+                                                    case v59 {
+                                                        True -> {
+                                                            let v66 =
+                                                                case v11  {
+                                                                    Us99Byte(v60) -> {
+                                                                        let v61 = v60 >= 128
+                                                                        let v63 =
+                                                                            case v61 {
+                                                                                True -> {
+                                                                                    v60 < 192
+                                                                                }
+                                                                                False -> False
+                                                                            }
+                                                                        case v63 {
+                                                                            True -> {
+                                                                                v60 % 64
+                                                                            }
+                                                                            False -> -1
+                                                                        }
+                                                                    }
+                                                                    _ -> -1
+                                                                }
+                                                            let v73 =
+                                                                case v37  {
+                                                                    Us99Byte(v67) -> {
+                                                                        let v68 = v67 >= 128
+                                                                        let v70 =
+                                                                            case v68 {
+                                                                                True -> {
+                                                                                    v67 < 192
+                                                                                }
+                                                                                False -> False
+                                                                            }
+                                                                        case v70 {
+                                                                            True -> {
+                                                                                v67 % 64
+                                                                            }
+                                                                            False -> -1
+                                                                        }
+                                                                    }
+                                                                    _ -> -1
+                                                                }
+                                                            let v74 = v7 % 16
+                                                            let v75 = spiral_wrap_signed(v74 * 4096, 32)
+                                                            let v76 = spiral_wrap_signed(v66 * 64, 32)
+                                                            let v77 = spiral_wrap_signed(v75 + v76, 32)
+                                                            let v78 = spiral_wrap_signed(v77 + v73, 32)
+                                                            let v79 = Uh13Cons(v78, v1)
+                                                            points_of_467(v38, v79)
+                                                        }
+                                                        False -> {
+                                                            case v38  {
+                                                                Uh39Cons(v81, v82) -> {
+                                                                    let v83 = v7 >= 240
+                                                                    let v92 =
+                                                                        case v83 {
+                                                                            True -> {
+                                                                                let v90 =
+                                                                                    case v11  {
+                                                                                        Us99Byte(v84) -> {
+                                                                                            let v85 = v84 >= 128
+                                                                                            let v87 =
+                                                                                                case v85 {
+                                                                                                    True -> {
+                                                                                                        v84 < 192
+                                                                                                    }
+                                                                                                    False -> False
+                                                                                                }
+                                                                                            case v87 {
+                                                                                                True -> {
+                                                                                                    v84 % 64
+                                                                                                }
+                                                                                                False -> -1
+                                                                                            }
+                                                                                        }
+                                                                                        _ -> -1
+                                                                                    }
+                                                                                v90 >= 0
+                                                                            }
+                                                                            False -> False
+                                                                        }
+                                                                    let v101 =
+                                                                        case v92 {
+                                                                            True -> {
+                                                                                let v99 =
+                                                                                    case v37  {
+                                                                                        Us99Byte(v93) -> {
+                                                                                            let v94 = v93 >= 128
+                                                                                            let v96 =
+                                                                                                case v94 {
+                                                                                                    True -> {
+                                                                                                        v93 < 192
+                                                                                                    }
+                                                                                                    False -> False
+                                                                                                }
+                                                                                            case v96 {
+                                                                                                True -> {
+                                                                                                    v93 % 64
+                                                                                                }
+                                                                                                False -> -1
+                                                                                            }
+                                                                                        }
+                                                                                        _ -> -1
+                                                                                    }
+                                                                                v99 >= 0
+                                                                            }
+                                                                            False -> False
+                                                                        }
+                                                                    let v110 =
+                                                                        case v101 {
+                                                                            True -> {
+                                                                                let v108 =
+                                                                                    case v81  {
+                                                                                        Us99Byte(v102) -> {
+                                                                                            let v103 = v102 >= 128
+                                                                                            let v105 =
+                                                                                                case v103 {
+                                                                                                    True -> {
+                                                                                                        v102 < 192
+                                                                                                    }
+                                                                                                    False -> False
+                                                                                                }
+                                                                                            case v105 {
+                                                                                                True -> {
+                                                                                                    v102 % 64
+                                                                                                }
+                                                                                                False -> -1
+                                                                                            }
+                                                                                        }
+                                                                                        _ -> -1
+                                                                                    }
+                                                                                v108 >= 0
+                                                                            }
+                                                                            False -> False
+                                                                        }
+                                                                    case v110 {
+                                                                        True -> {
+                                                                            let v117 =
+                                                                                case v11  {
+                                                                                    Us99Byte(v111) -> {
+                                                                                        let v112 = v111 >= 128
+                                                                                        let v114 =
+                                                                                            case v112 {
+                                                                                                True -> {
+                                                                                                    v111 < 192
+                                                                                                }
+                                                                                                False -> False
+                                                                                            }
+                                                                                        case v114 {
+                                                                                            True -> {
+                                                                                                v111 % 64
+                                                                                            }
+                                                                                            False -> -1
+                                                                                        }
+                                                                                    }
+                                                                                    _ -> -1
+                                                                                }
+                                                                            let v124 =
+                                                                                case v37  {
+                                                                                    Us99Byte(v118) -> {
+                                                                                        let v119 = v118 >= 128
+                                                                                        let v121 =
+                                                                                            case v119 {
+                                                                                                True -> {
+                                                                                                    v118 < 192
+                                                                                                }
+                                                                                                False -> False
+                                                                                            }
+                                                                                        case v121 {
+                                                                                            True -> {
+                                                                                                v118 % 64
+                                                                                            }
+                                                                                            False -> -1
+                                                                                        }
+                                                                                    }
+                                                                                    _ -> -1
+                                                                                }
+                                                                            let v131 =
+                                                                                case v81  {
+                                                                                    Us99Byte(v125) -> {
+                                                                                        let v126 = v125 >= 128
+                                                                                        let v128 =
+                                                                                            case v126 {
+                                                                                                True -> {
+                                                                                                    v125 < 192
+                                                                                                }
+                                                                                                False -> False
+                                                                                            }
+                                                                                        case v128 {
+                                                                                            True -> {
+                                                                                                v125 % 64
+                                                                                            }
+                                                                                            False -> -1
+                                                                                        }
+                                                                                    }
+                                                                                    _ -> -1
+                                                                                }
+                                                                            let v132 = v7 % 8
+                                                                            let v133 = spiral_wrap_signed(v132 * 262144, 32)
+                                                                            let v134 = spiral_wrap_signed(v117 * 4096, 32)
+                                                                            let v135 = spiral_wrap_signed(v133 + v134, 32)
+                                                                            let v136 = spiral_wrap_signed(v124 * 64, 32)
+                                                                            let v137 = spiral_wrap_signed(v135 + v136, 32)
+                                                                            let v138 = spiral_wrap_signed(v137 + v131, 32)
+                                                                            let v139 = Uh13Cons(v138, v1)
+                                                                            points_of_467(v82, v139)
+                                                                        }
+                                                                        False -> {
+                                                                            let v142 = Uh13Cons(65533, v1)
+                                                                            points_of_467(v3, v142)
+                                                                        }
+                                                                    }
+                                                                }
+                                                                _ -> {
+                                                                    let v146 = Uh13Cons(65533, v1)
+                                                                    points_of_467(v3, v146)
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                _ -> {
+                                                    let v151 = Uh13Cons(65533, v1)
+                                                    points_of_467(v3, v151)
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
-                                False -> {
-                                    let v47 = atom.create(v38)
-                                    let v49 = atom.create("integer_to_binary")
-                                    let v50 = []
-                                    let v51 = [v37, ..v50]
-                                    let v52 = erlang_term_apply(v47, v49, v51)
-                                    erlang_term_coerce(v52)
+                                _ -> {
+                                    let v156 = Uh13Cons(65533, v1)
+                                    points_of_467(v3, v156)
                                 }
                             }
-                        let v55 = { v25 } <> { v54 }
-                        v55
+                        }
                     }
-                    False -> v21
                 }
-            let v57 = []
-            let v58 = erlang_term_coerce(v57)
-            let v60 = erlang_term_coerce("posts")
-            let v61 = erlang_term_coerce(v58)
-            let v62 = atom.create(v11)
-            let v63 = atom.create(v13)
-            let v64 = []
-            let v65 = [v61, ..v64]
-            let v66 = [v3, ..v65]
-            let v67 = [v60, ..v66]
-            let v68 = erlang_term_apply(v62, v63, v67)
-            let v69 = erlang_term_coerce(v68)
-            let v71 = atom.create("lists")
-            let v73 = atom.create("reverse")
-            let v74 = []
-            let v75 = [v69, ..v74]
-            let v76 = erlang_term_apply(v71, v73, v75)
-            let v78 = items_from_301(v76, Uh29Nil)
-            let v80 = method454(v3, v78, Uh29Nil)
-            let v81 = newest_posts_455(v80)
-            let v83 = method463(v56, v81, Uh37Nil)
-            Uh36Cons(v83, v5)
+                Us99Point(v4) -> {
+                    let v5 = Uh13Cons(v4, v1)
+                    points_of_467(v3, v5)
+                }
+            }
         }
-        Uh29Nil -> v2
+        Uh39Nil -> {
+            method259(v1, Uh13Nil)
+        }
     }
 }
 
-pub fn method464(v0: Uh29, v1: Uh3) -> Uh3 {
+pub fn method468(v0: Uh13, v1: Uh3) -> Uh3 {
     case v0  {
-        Uh29Cons(v2, v3) -> {
-            let v4 = method464(v3, v1)
-            let v6 = erlang_term_coerce("")
-            let v8 = erlang_term_coerce("id")
-            let v9 = erlang_term_coerce(v6)
-            let v11 = atom.create("maps")
-            let v13 = atom.create("get")
-            let v14 = []
-            let v15 = [v9, ..v14]
-            let v16 = [v2, ..v15]
-            let v17 = [v8, ..v16]
-            let v18 = erlang_term_apply(v11, v13, v17)
-            let v19 = erlang_term_coerce(v18)
-            let v20 = "erlang"
-            let v21 = atom.create(v20)
-            let v23 = atom.create("is_binary")
-            let v24 = []
-            let v25 = [v19, ..v24]
-            let v26 = erlang_term_apply(v21, v23, v25)
-            let v27 = erlang_term_coerce(v26)
-            let v36 =
-                case v27 {
+        Uh13Cons(v2, v3) -> {
+            let v4 = method468(v3, v1)
+            let v5 = v2 >= 0
+            let v7 =
+                case v5 {
                     True -> {
-                        erlang_term_coerce(v19)
+                        v2 <= 1114111
+                    }
+                    False -> False
+                }
+            let v11 =
+                case v7 {
+                    True -> {
+                        let v8 = v2 < 55296
+                        case v8 {
+                            True -> True
+                            False -> {
+                                v2 > 57343
+                            }
+                        }
+                    }
+                    False -> False
+                }
+            let v14 =
+                case v11 {
+                    True -> {
+                        unicode_erlang_characters_to_binary([v2])
                     }
                     False -> {
-                        let v29 = atom.create(v20)
-                        let v31 = atom.create("integer_to_binary")
-                        let v32 = []
-                        let v33 = [v19, ..v32]
-                        let v34 = erlang_term_apply(v29, v31, v33)
-                        erlang_term_coerce(v34)
+                        ""
                     }
                 }
-            Uh3Cons(v36, v4)
+            Uh3Cons(v14, v4)
         }
-        Uh29Nil -> v1
+        Uh13Nil -> v1
     }
 }
 
-pub fn first_value_465(v0: String, v1: Uh3) -> String {
+pub fn first_value_464(v0: String, v1: Uh3) -> String {
     case v1  {
         Uh3Cons(v2, v3) -> {
             let v5 = option.from_result(result.map(string.split_once(v2, "="), pair.first))
@@ -848,58 +703,69 @@ pub fn first_value_465(v0: String, v1: Uh3) -> String {
                         bit_array.byte_size(bit_array.from_string(v10))
                     }
                 }
-            let v14 = spiral_wrap_signed(v13 + 1, 32)
-            let v15 = v13 < 0
-            let #(v24, v25) =
-                case v15 {
+            let v14 = v13 < 0
+            let #(v25, v26) =
+                case v14 {
                     True -> {
                         #(v2, "")
                     }
                     False -> {
-                        let v17 = spiral_wrap_signed(v13 - 1, 32)
-                        let v18 = spiral_string_slice(v2, 0, v17)
+                        let v16 = spiral_wrap_signed(v13 - 1, 32)
+                        let v17 = spiral_string_slice(v2, 0, v16)
+                        let v18 = spiral_wrap_signed(v13 + 1, 32)
                         let v19 = spiral_string_length(v2)
-                        let v20 = spiral_wrap_signed(v19 - v14, 32)
-                        let v21 = spiral_wrap_signed(v14 + v20, 32)
-                        let v22 = spiral_wrap_signed(v21 - 1, 32)
-                        let v23 = spiral_string_slice(v2, v14, v22)
-                        #(v18, v23)
+                        let v20 = spiral_wrap_signed(v19 - v13, 32)
+                        let v21 = spiral_wrap_signed(v20 - 1, 32)
+                        let v22 = spiral_wrap_signed(v18 + v21, 32)
+                        let v23 = spiral_wrap_signed(v22 - 1, 32)
+                        let v24 = spiral_string_slice(v2, v18, v23)
+                        #(v17, v24)
                     }
                 }
-            let v26 = v25 != ""
-            let v40 =
-                case v26 {
+            let v27 = v26 != ""
+            let v45 =
+                case v27 {
                     True -> {
-                        let v29 = v24 |> string.replace("+", " ")
-                        let v30 = erlang_term_coerce(v29)
-                        let v32 = atom.create("uri_string")
-                        let v34 = atom.create("percent_decode")
-                        let v35 = []
-                        let v36 = [v30, ..v35]
-                        let v37 = erlang_term_apply(v32, v34, v36)
-                        let v38 = erlang_term_coerce(v37)
-                        v38 == v0
+                        let v28 = string.to_utf_codepoints(v25)
+                        let v29 = v28 |> list.reverse
+                        let listm_fold = v29 |> list.fold (Uh13Nil, fn (acc, x) {
+                        let v31 = x
+                        let v32 = string.utf_codepoint_to_int(v31)
+                        let v33 = acc
+                        Uh13Cons(v32, v33)
+                        })
+                        let v35 = listm_fold
+                        let v37 = url_units_465(v35, Uh39Nil)
+                        let v39 = points_of_467(v37, Uh13Nil)
+                        let v41 = method468(v39, Uh3Nil)
+                        let v43 = concat_balanced_22("", v41)
+                        v43 == v0
                     }
                     False -> False
                 }
-            let v55 =
-                case v40 {
+            let v64 =
+                case v45 {
                     True -> {
-                        let v43 = v25 |> string.replace("+", " ")
-                        let v44 = erlang_term_coerce(v43)
-                        let v46 = atom.create("uri_string")
-                        let v48 = atom.create("percent_decode")
-                        let v49 = []
-                        let v50 = [v44, ..v49]
-                        let v51 = erlang_term_apply(v46, v48, v50)
-                        let v52 = erlang_term_coerce(v51)
-                        Us2Some(v52)
+                        let v46 = string.to_utf_codepoints(v26)
+                        let v47 = v46 |> list.reverse
+                        let listm_fold = v47 |> list.fold (Uh13Nil, fn (acc, x) {
+                        let v49 = x
+                        let v50 = string.utf_codepoint_to_int(v49)
+                        let v51 = acc
+                        Uh13Cons(v50, v51)
+                        })
+                        let v53 = listm_fold
+                        let v55 = url_units_465(v53, Uh39Nil)
+                        let v57 = points_of_467(v55, Uh13Nil)
+                        let v59 = method468(v57, Uh3Nil)
+                        let v61 = concat_balanced_22("", v59)
+                        Us2Some(v61)
                     }
                     False -> Us2None
                 }
-            case v55  {
-                Us2None -> first_value_465(v0, v3)
-                Us2Some(v56) -> v56
+            case v64  {
+                Us2None -> first_value_464(v0, v3)
+                Us2Some(v65) -> v65
             }
         }
         Uh3Nil -> {
@@ -908,10 +774,10 @@ pub fn first_value_465(v0: String, v1: Uh3) -> String {
     }
 }
 
-pub fn method466(v0: Uh3, v1: Uh3) -> Uh3 {
+pub fn method469(v0: Uh3, v1: Uh3) -> Uh3 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method466(v3, v1)
+            let v4 = method469(v3, v1)
             let v5 = v2 != ""
             case v5 {
                 True -> Uh3Cons(v2, v4)
@@ -922,10 +788,45 @@ pub fn method466(v0: Uh3, v1: Uh3) -> Uh3 {
     }
 }
 
-pub fn method467(v0: Uh3, v1: Uh13) -> Uh13 {
+pub fn mix_of_470(v0: String) -> String {
+    let v2 = v0 == ""
+    let v6 =
+        case v2 {
+            True -> Uh3Nil
+            False -> {
+                split_list_2("&", v0)
+            }
+        }
+    let v7 = first_value_464("mix", v6)
+    let v8 = v7 == ""
+    let v10 =
+        case v8 {
+            True -> {
+                ""
+            }
+            False -> v7
+        }
+    let v11 = v10 == ""
+    let v15 =
+        case v11 {
+            True -> Uh3Nil
+            False -> {
+                split_list_2(".", v10)
+            }
+        }
+    let v17 = method469(v15, Uh3Nil)
+    case v17  {
+        Uh3Cons(v18, v19) -> v18
+        Uh3Nil -> {
+            ""
+        }
+    }
+}
+
+pub fn method471(v0: Uh3, v1: Uh13) -> Uh13 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method467(v3, v1)
+            let v4 = method471(v3, v1)
             let v5 = count_of_text_10(v2)
             let v8 =
                 case v5  {
@@ -938,16 +839,101 @@ pub fn method467(v0: Uh3, v1: Uh13) -> Uh13 {
     }
 }
 
-pub fn method468(v0: Uh3, v1: Uh3) -> Bool {
+pub fn method472(v0: Uh3, v1: Uh3) -> Bool {
     case v1,v0  {
         Uh3Cons(v2, v3),Uh3Cons(v4, v5) -> {
             let v6 = v2 == v4
             case v6 {
-                True -> method468(v5, v3)
+                True -> method472(v5, v3)
                 False -> False
             }
         }
         Uh3Nil,Uh3Nil -> True
         _,_ -> False
+    }
+}
+
+pub fn method474(v0: String, v1: Uh37, v2: Int) -> Int {
+    case v1  {
+        Uh37Cons(v3, v4, v5) -> {
+            let v7 = erlang_term_coerce("")
+            let v9 = erlang_term_coerce("created_at")
+            let v10 = erlang_term_coerce(v7)
+            let v12 = atom.create("maps")
+            let v14 = atom.create("get")
+            let v15 = []
+            let v16 = [v10, ..v15]
+            let v17 = [v4, ..v16]
+            let v18 = [v9, ..v17]
+            let v19 = erlang_term_apply(v12, v14, v18)
+            let v20 = erlang_term_coerce(v19)
+            let v21 = erlang_term_coerce(v20)
+            let v22 = erlang_term_coerce(v21)
+            let v23 = erlang_term_coerce(v0)
+            let v25 = atom.create("erlang")
+            let v27 = atom.create(">=")
+            let v28 = []
+            let v29 = [v23, ..v28]
+            let v30 = [v22, ..v29]
+            let v31 = erlang_term_apply(v25, v27, v30)
+            let v32 = erlang_term_coerce(v31)
+            let v34 =
+                case v32 {
+                    True -> {
+                        spiral_wrap_signed(v2 + 1, 32)
+                    }
+                    False -> v2
+                }
+            method474(v0, v5, v34)
+        }
+        Uh37Nil -> v2
+    }
+}
+
+pub fn method473(v0: String, v1: Uh36, v2: Uh13) -> Uh13 {
+    case v1  {
+        Uh36Cons(v3, v4) -> {
+            let v5 = method473(v0, v4, v2)
+            let v7 = method474(v0, v3, 0)
+            Uh13Cons(v7, v5)
+        }
+        Uh36Nil -> v2
+    }
+}
+
+pub fn method477(v0: Uh37, v1: Uh37) -> Uh37 {
+    case v0  {
+        Uh37Cons(v2, v3, v4) -> {
+            let v5 = Uh37Cons(v2, v3, v1)
+            method477(v4, v5)
+        }
+        Uh37Nil -> v1
+    }
+}
+
+pub fn method476(v0: Uh36, v1: Uh36) -> Uh36 {
+    case v0  {
+        Uh36Cons(v2, v3) -> {
+            let v4 = method476(v3, v1)
+            let v6 = method477(v2, Uh37Nil)
+            Uh36Cons(v6, v4)
+        }
+        Uh36Nil -> v1
+    }
+}
+
+pub fn dropped_480(v0: Int, v1: Uh37) -> Uh37 {
+    case v1  {
+        Uh37Cons(v2, v3, v4) -> {
+            let v5 = v0 > 0
+            case v5 {
+                True -> {
+                    let v6 = spiral_wrap_signed(v0 - 1, 32)
+                    dropped_480(v6, v4)
+                }
+                False -> v1
+            }
+        }
+        _ -> v1
     }
 }

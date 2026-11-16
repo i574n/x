@@ -5,7 +5,7 @@ edition.workspace = true
 repository.workspace = true
 
 [package.metadata.spiral]
-entry = "digest.spi"
+entry = "post_digest.spi"
 output = "digest.rs"
 
 [lib]

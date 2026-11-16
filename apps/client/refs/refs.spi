@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# refs static =
     :< testing
 
@@ -115,7 +115,7 @@
     := base, bearer, refs, authors, named, depth, hints = x
     traced_refs base bearer refs authors named (query_of depth hints)
 
-:= refs_export () : () = export "xc_refs" ((\ x => refs_of x) : refs_args -> refs_reply)
+:= refs_export () : () = export "xc_refs" refs_of
 
 := main () : i32 =
     refs_export ()

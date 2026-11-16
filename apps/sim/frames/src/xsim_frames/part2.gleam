@@ -3,8 +3,28 @@ import gleam/option
 import gleam/pair
 import gleam/result
 import gleam/string
-import xsim_frames/types.{type Uh0, type Uh1, type Uh2, type Uh3, type Uh4, type Us11, type Uh6, Uh0Cons, Uh0Nil, Uh1Cons, Uh1Nil, Uh2Cons, Uh2Nil, Uh3Cons, Uh3Nil, Uh4Cons, Uh4Nil, Uh5Nil, Uh6Cons, Uh6Nil, Us10PlainRow, Us10TallyRow, Us11None, Us11Some, Us12Broken, Us12Held, Us13BreakingEditsFail, Us13NoStaleResults, Us13OneCompilePerPrefix, Us13SequentialEquivalence, Us13UnwantedResultsFreed, Us13WithdrawnDemandHidden, Us1None, Us1Some, Us2None, Us2Some, Us5BrokenId, Us5Evicting, Us5Result, Us5Visible, Us5Wanted, Us6None, Us6Some, Us7Cancelled, Us7Evicted, Us7Started, Us8None, Us8Some, Us9None, Us9Some}
-import xsim_frames/part1.{closure1, count_at_16, digits_end_9, fields_from_6, method17, method18, method19, method4, spiral_array_from_list, spiral_array_get, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2, text_at_13}
+import xsim_frames/types.{type Uh0, type Uh1, type Uh2, type Uh3, type Uh4, type Us11, type Uh6, Uh0Cons, Uh0Nil, Uh1Cons, Uh1Nil, Uh2Cons, Uh2Nil, Uh3Cons, Uh3Nil, Uh4Cons, Uh4Nil, Uh5Nil, Uh6Cons, Uh6Nil, Us10CountRow, Us10PlainRow, Us11None, Us11Some, Us12Broken, Us12Held, Us13BreakingEditsFail, Us13NoStaleResults, Us13OneCompilePerPrefix, Us13SequentialEquivalence, Us13UnwantedResultsFreed, Us13WithdrawnDemandHidden, Us1None, Us1Some, Us2None, Us2Some, Us5BrokenId, Us5Evicting, Us5Result, Us5Visible, Us5Wanted, Us6None, Us6Some, Us7Cancelled, Us7Evicted, Us7Started, Us8None, Us8Some, Us9None, Us9Some}
+import xsim_frames/part1.{closure1, count_at_16, digits_end_9, fields_from_6, method17, method4, spiral_array_from_list, spiral_array_get, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2, text_at_13}
+
+pub fn method18(v0: Uh3, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh3Cons(v2, v3) -> {
+            let v4 = method18(v3, v1)
+            Uh3Cons(v2, v4)
+        }
+        Uh3Nil -> v1
+    }
+}
+
+pub fn method19(v0: Uh2, v1: Uh2) -> Uh2 {
+    case v0  {
+        Uh2Cons(v2, v3, v4) -> {
+            let v5 = method19(v4, v1)
+            Uh2Cons(v2, v3, v5)
+        }
+        Uh2Nil -> v1
+    }
+}
 
 pub fn method5(v0: Uh3, v1: Uh0, v2: Uh1, v3: Uh2, v4: Uh2, v5: Uh2, v6: Uh3, v7: Bool, v8: Uh4, v9: Uh3, v10: Uh3) -> #(Uh0, Uh1, Uh2, Uh2, Uh2, Uh3, Bool, Uh4, Uh3, Uh3) {
     let #(v290, v291, v292, v293, v294, v295, v296, v297, v298, v299) =
@@ -103,7 +123,7 @@ pub fn method5(v0: Uh3, v1: Uh0, v2: Uh1, v3: Uh2, v4: Uh2, v5: Uh2, v6: Uh3, v7
                                         case v61  {
                                             Us8None -> Us9None
                                             Us8Some(v65) -> {
-                                                let v66 = Us10TallyRow(v65)
+                                                let v66 = Us10CountRow(v65)
                                                 Us9Some(v66)
                                             }
                                         }
@@ -187,7 +207,7 @@ pub fn method5(v0: Uh3, v1: Uh0, v2: Uh1, v3: Uh2, v4: Uh2, v5: Uh2, v6: Uh3, v7
                                         _ -> {
                                             let #(v209, v210, v211, v212, v213, v214, v215, v216, v217, v218) =
                                                 case v73  {
-                                                    Us10TallyRow(v169) -> {
+                                                    Us10CountRow(v169) -> {
                                                         let v171 = text_at_13("key", v25)
                                                         let v173 = count_at_16("count", v25)
                                                         case v169  {

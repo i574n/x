@@ -118,7 +118,7 @@
 
 := framed_shape (s : scenario) : i32 * bool * string =
     := framed = framed_run s
-    framed::in_box::tallies::framed, all_held framed, runs_commute framed (plain_run s) |> verdict_text
+    framed::in_box::counts::framed, all_held framed, runs_commute framed (plain_run s) |> verdict_text
 
 := framed_vs_posts (cells : list string) : (i32 * bool * string) * (i32 * bool * string) =
     := s = from_cells (cast 7 3 2) "" cells
@@ -294,7 +294,7 @@
 := framed_edits_run (s : scenario) : scheduler =
     scheduled_run (plain_faults ()) (exploded split_named 20 s::all_events) 1 300 12
 
-:= framed_edit_count (s : scenario) : i32 = (framed_edits_run s)::in_box::tallies::framed_edits
+:= framed_edit_count (s : scenario) : i32 = (framed_edits_run s)::in_box::counts::framed_edits
 
 := frame_edit_shape (s : scenario) : bool * bool * bool =
     := edits = edit_count s::all_events

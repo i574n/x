@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# assemble static =
     :< testing
 
@@ -62,5 +62,5 @@
     |> _assert_eq "4||cell c1 is missing frame 2 of 2"
 
 := main () : i32 =
-    export "xc_assemble" ((\ bundle => assembled_of bundle) : string -> assembled_reply)
+    export "xc_assemble" assembled_of
     0i32

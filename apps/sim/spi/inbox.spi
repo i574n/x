@@ -27,15 +27,15 @@
 
 :== social_state = { demand : demand; clock : dict::dict string clock_mark }
 
-:== tallies = { framed : i32; framed_edits : i32; duplicates : i32; buffered : i32 }
+:== inbox_counts = { framed : i32; framed_edits : i32; duplicates : i32; buffered : i32 }
 
-:== inbox = { intake : intake; graph : graph; reactions : social_state; dirty : dict::set string; tallies : tallies }
+:== inbox = { intake : intake; graph : graph; reactions : social_state; dirty : dict::set string; counts : inbox_counts }
 
 :| inbox_step =
     | Applied : inbox
     | Waiting
 
-:= no_tallies () : tallies = { framed = 0; framed_edits = 0; duplicates = 0; buffered = 0 }
+:= no_inbox_counts () : inbox_counts = { framed = 0; framed_edits = 0; duplicates = 0; buffered = 0 }
 
 := empty_intake () : intake = { seen = dict::set_empty (); pending = []; frames = dict::empty () }
 
@@ -47,12 +47,12 @@
         graph = empty_graph ()
         reactions = { demand = dict::empty (); clock = dict::empty () }
         dirty = dict::set_empty ()
-        tallies = no_tallies ()
+        counts = no_inbox_counts ()
     }
 
 := touched (id : string) (w : inbox) : inbox = { w ?| dirty = dict::set_add id w::dirty }
 
-:= counted_as (bump : tallies -> tallies) (w : inbox) : inbox = { w ?| tallies = bump w::tallies }
+:= counted_as (bump : inbox_counts -> inbox_counts) (w : inbox) : inbox = { w ?| counts = bump w::counts }
 
 := parked (d : delivery) (w : inbox) : inbox =
     := i = w::intake
@@ -173,9 +173,9 @@
 
 := edit_made (r : revised) (source : string) : event = Revision (Edited { post_id = r::post_id; source })
 
-:= framed_once (t : tallies) : tallies = { t ?| framed = t::framed + 1 }
+:= framed_once (t : inbox_counts) : inbox_counts = { t ?| framed = t::framed + 1 }
 
-:= edit_framed_once (t : tallies) : tallies = { t ?| framed_edits = t::framed_edits + 1 }
+:= edit_framed_once (t : inbox_counts) : inbox_counts = { t ?| framed_edits = t::framed_edits + 1 }
 
 := joined_gathering (part : frame_part) (at : i32) (g : gathering) : gathering =
     { frame_parts = dict::insert part::k part g::frame_parts; first = ? at < g::first ?> at |: g::first }
@@ -185,7 +185,7 @@
 
 :== maker = string -> event
 
-:== tally_bump = tallies -> tallies
+:== count_bump = inbox_counts -> inbox_counts
 
 :~ ^ applied_event (at : i32) (e : event) (w : inbox) : inbox_step =
     ?= e ?|
@@ -209,18 +209,18 @@
     frame_gathered (edit_key f::post_id f::rev) at f::part (edit_made f) edit_framed_once w
 
 :& :~ frame_gathered
-    (key : string) (at : i32) (part : frame_part) (made : maker) (bump : tally_bump) (w : inbox)
+    (key : string) (at : i32) (part : frame_part) (made : maker) (bump : count_bump) (w : inbox)
     : inbox_step
     =
     frame_step key (joined_at key at part w) part made bump w
 
 :& :~ frame_step
-    (key : string) (g : gathering) (part : frame_part) (made : maker) (bump : tally_bump) (w : inbox)
+    (key : string) (g : gathering) (part : frame_part) (made : maker) (bump : count_bump) (w : inbox)
     : inbox_step
     =
     ? dict::count g::frame_parts = part::n ?> frame_done key g made bump w |: Applied (with_gathering key g w)
 
-:& :~ frame_done (key : string) (g : gathering) (made : maker) (bump : tally_bump) (w : inbox) : inbox_step =
+:& :~ frame_done (key : string) (g : gathering) (made : maker) (bump : count_bump) (w : inbox) : inbox_step =
     completed g::first (made (rebuilt_parts g::frame_parts)) (without_gathering key w |> counted_as bump)
 
 :& :~ completed (first : i32) (e : event) (w : inbox) : inbox_step =
@@ -304,10 +304,10 @@
 :# duplicates_are_counted_once =
     := ~id = "p0"
     := w = run [ post_at 0i32 id None "inl a = 1"; post_at 0i32 id None "inl a = 1" ]
-    (w::tallies::duplicates, dict::count w::graph::posts) |> _assert_eq (1i32, 1i32)
+    (w::counts::duplicates, dict::count w::graph::posts) |> _assert_eq (1i32, 1i32)
 
 := waiting_shape (w : inbox) : i32 * i32 * i32 =
-    w::tallies::buffered, dict::count w::graph::posts, (listm::length w::intake::pending : i32)
+    w::counts::buffered, dict::count w::graph::posts, (listm::length w::intake::pending : i32)
 
 ///> rust -d sha2
 ///> gleam
@@ -321,7 +321,7 @@
 :# frames_in_any_order_rebuild_the_post =
     := ~id = "f"
     := w = run [ frame_delivery 2i32 id 2i32 2i32 "b"; frame_delivery 1i32 id 1i32 2i32 "a" ]
-    (w::tallies::framed, sources w id) |> _assert_eq (1i32, [ "ab" ])
+    (w::counts::framed, sources w id) |> _assert_eq (1i32, [ "ab" ])
 
 ///> rust -d sha2
 ///> gleam

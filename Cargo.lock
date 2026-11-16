@@ -826,7 +826,6 @@ dependencies = [
 name = "xc_jsonl"
 version = "0.0.1"
 dependencies = [
- "serde_json",
  "xc_select",
 ]
 

@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# view static =
     :< testing
 
@@ -34,11 +34,8 @@
 
 :== view_args = string * i32 * i32 * i32 * bool
 
+:~ view_of ((text, limit, per_author, depth, hints) : view_args) : string * i32 = rendered text limit per_author depth hints
+
 := main () : i32 =
-    export
-        "xc_view"
-        (
-            \ (text, limit, per_author, depth, hints) => rendered text limit per_author depth hints
-            : view_args -> string * i32
-        )
+    export "xc_view" view_of
     0i32

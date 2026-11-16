@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# api static =
     :< testing
 
@@ -47,6 +47,6 @@
         ((\ (resource, status, body) => classified_reply resource status body) : string * i32 * string -> i32 * string)
 
 := main () : i32 =
-    export "xc_posts_read" ((\ bundle => posts_read bundle) : string -> i32)
+    export "xc_posts_read" posts_read
     classified_export ()
     0i32

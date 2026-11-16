@@ -13,23 +13,23 @@ name = "xc"
 path = "xc.rs"
 
 [dependencies]
-xc_args = { path = "../args" }
-xc_net = { path = "../net" }
-xc_api = { path = "../api" }
-xc_users = { path = "../users" }
-xc_fetch = { path = "../fetch" }
-xc_refs = { path = "../refs" }
-xc_write = { path = "../write" }
-xc_digest = { path = "../digest" }
-xc_jsonl = { path = "../jsonl" }
-xc_assemble = { path = "../assemble" }
-xc_locate = { path = "../locate" }
-xc_thread = { path = "../thread" }
-xc_chain = { path = "../chain" }
-xc_token = { path = "../token" }
-xc_view = { path = "../view" }
-xc_frames = { path = "../frames" }
-xc_preview = { path = "../preview" }
-xc_census = { path = "../census" }
-xc_events = { path = "../events" }
+args = { package = "xc_args", path = "../args" }
+net = { package = "xc_net", path = "../net" }
+api = { package = "xc_api", path = "../api" }
+users = { package = "xc_users", path = "../users" }
+fetch = { package = "xc_fetch", path = "../fetch" }
+refs = { package = "xc_refs", path = "../refs" }
+write = { package = "xc_write", path = "../write" }
+digest = { package = "xc_digest", path = "../digest" }
+jsonl = { package = "xc_jsonl", path = "../jsonl" }
+assemble = { package = "xc_assemble", path = "../assemble" }
+locate = { package = "xc_locate", path = "../locate" }
+thread = { package = "xc_thread", path = "../thread" }
+chain = { package = "xc_chain", path = "../chain" }
+token = { package = "xc_token", path = "../token" }
+view = { package = "xc_view", path = "../view" }
+frames = { package = "xc_frames", path = "../frames" }
+preview = { package = "xc_preview", path = "../preview" }
+census = { package = "xc_census", path = "../census" }
+events = { package = "xc_events", path = "../events" }
 mimalloc = "0.1.52"

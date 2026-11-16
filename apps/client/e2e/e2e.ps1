@@ -162,7 +162,7 @@ try {
         }
         Write-Output "x e2e / mastodon post-thread / $($statuses.Count) statuses / exit $($tooted.Exit)"
     } finally {
-        if (!$social.HasExited) { Stop-Process -Id $social.Id -Force }
+        if (!$social.HasExited) { $social.Kill($true) }
     }
 
     $blueskyPort, $blueskyLog = (Join-Path $WorkDir "bluesky.port"), (Join-Path $WorkDir "bluesky.jsonl")
@@ -213,7 +213,7 @@ try {
         Check ($mixed.Exit -eq 2 -and $mixed.Requests.Count -eq 0 -and $mixed.Text.Contains("needs XC_SITE=x")) "xc delete-thread under XC_SITE=bluesky: exit $($mixed.Exit), $($mixed.Requests.Count) X request(s); it must refuse before reading X"
         Write-Output "x e2e / bluesky delete-thread refused / exit $($mixed.Exit)"
     } finally {
-        if (!$sky.HasExited) { Stop-Process -Id $sky.Id -Force }
+        if (!$sky.HasExited) { $sky.Kill($true) }
     }
 
     Check ((Step-Of $results 'X_BEARER_TOKEN = \$null').Requests.Count -eq 0) "a run without X_BEARER_TOKEN sent requests"
@@ -240,7 +240,7 @@ try {
     Check ($leaks.Count -eq 0) "a token appeared in program output"
     Write-Output "x e2e / $((Read-Requests).Count) requests to the sim on port $port"
 } finally {
-    if (!$xServer.HasExited) { if ($IsWindows) { taskkill /PID $xServer.Id /T /F *> $null } else { Stop-Process -Id $xServer.Id -Force } }
+    if (!$xServer.HasExited) { $xServer.Kill($true) }
 }
 
 if ($Accept) {

@@ -47,7 +47,7 @@ enum US0 {
     US0_ShowHelp,
     US0_Rejected(Rc<str>),
 }
-fn method2(mut v0: Rc<RefCell<Vec<Rc<str>>>>, mut v1: Rc<UH0>, mut v2: i32) -> i32 {
+fn method3(mut v0: Rc<RefCell<Vec<Rc<str>>>>, mut v1: Rc<UH0>, mut v2: i32) -> i32 {
     loop {
         match Rc::unwrap_or_clone(v1) {
             UH0::UH0_Cons(v3, v4) => {
@@ -64,16 +64,16 @@ fn method2(mut v0: Rc<RefCell<Vec<Rc<str>>>>, mut v1: Rc<UH0>, mut v2: i32) -> i
         }
     }
 }
-fn delimited_3(mut v0: Rc<str>, mut v1: Rc<UH0>) -> Rc<str> {
+fn delimited_4(mut v0: Rc<str>, mut v1: Rc<UH0>) -> Rc<str> {
     let mut v2: Rc<RefCell<Vec<Rc<str>>>> = Rc::new(RefCell::new(Vec::new()));
     let v3: i32 = 0i32;
-    let v4: i32 = method2(v2.clone(), v1, v3);
+    let v4: i32 = method3(v2.clone(), v1, v3);
     let v5: Rc<Vec<Rc<str>>> = Rc::new(v2.borrow().clone());
     let v6: Rc<RefCell<Vec<Rc<str>>>> = Rc::new(RefCell::new((v5).as_ref().clone()));
     let v7: Rc<str> = Rc::<str>::from((*v6.borrow()).join(&*v0));
     v7
 }
-fn fields_of_1(mut v0: US0) -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) {
+fn fields_of_2(mut v0: US0) -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) {
     let (mut v88, mut v89, mut v90, mut v91, mut v92, mut v93, mut v94, mut v95, mut v96, mut v97, mut v98, mut v99, mut v100, mut v101, mut v102): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = match &v0 {
         US0::US0_ShowTimeline(v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12) => {
             let v1: US1 = v1.clone();
@@ -102,7 +102,7 @@ fn fields_of_1(mut v0: US0) -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32,
                     let v16: Rc<UH0> = v16.clone();
                     let v17: Rc<RefCell<Vec<Rc<str>>>> = Rc::new(RefCell::new(Vec::new()));
                     let v18: i32 = 0i32;
-                    let v19: i32 = method2(v17.clone(), v16, v18);
+                    let v19: i32 = method3(v17.clone(), v16, v18);
                     let v20: Rc<Vec<Rc<str>>> = Rc::new(v17.borrow().clone());
                     let v21: Rc<RefCell<Vec<Rc<str>>>> = Rc::new(RefCell::new((v20).as_ref().clone()));
                     let v22: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(","); } LIT.with(|lit| lit.clone()) };
@@ -131,7 +131,7 @@ fn fields_of_1(mut v0: US0) -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32,
                         US3::US3_CensusThreads(v54) => {
                             let v54: Rc<UH0> = v54;
                             let v55: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\n"); } LIT.with(|lit| lit.clone()) };
-                            let v56: Rc<str> = delimited_3(v55, v54);
+                            let v56: Rc<str> = delimited_4(v55, v54);
                             (12i32, v56)
                         }
                         US3::US3_DeleteThread(v49) => {
@@ -141,7 +141,7 @@ fn fields_of_1(mut v0: US0) -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32,
                         US3::US3_Events(v57) => {
                             let v57: Rc<UH0> = v57;
                             let v58: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\n"); } LIT.with(|lit| lit.clone()) };
-                            let v59: Rc<str> = delimited_3(v58, v57);
+                            let v59: Rc<str> = delimited_4(v58, v57);
                             (13i32, v59)
                         }
                         US3::US3_PostThread(v44) => {
@@ -155,7 +155,7 @@ fn fields_of_1(mut v0: US0) -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32,
                         US3::US3_PreviewThreads(v46) => {
                             let v46: Rc<UH0> = v46;
                             let v47: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\n"); } LIT.with(|lit| lit.clone()) };
-                            let v48: Rc<str> = delimited_3(v47, v46);
+                            let v48: Rc<str> = delimited_4(v47, v46);
                             (11i32, v48)
                         }
                         US3::US3_ReadThread(v43) => {
@@ -197,33 +197,33 @@ fn fields_of_1(mut v0: US0) -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32,
     };
     (v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102)
 }
-fn command_line_argument_count_4() -> i32 {
+fn command_line_argument_count_5() -> i32 {
     let mut v0: usize = std::env::args().count();
     let v1: i32 = ((v0) as i32);
     let mut v2: i32 = v1.wrapping_sub(1i32);
     v2
 }
-fn command_line_argument_6(mut v0: i32) -> Rc<str> {
+fn command_line_argument_7(mut v0: i32) -> Rc<str> {
     let v1: i32 = v0.wrapping_add(1i32);
     let mut v2: usize = ((v1) as usize);
     let v3: Rc<str> = Rc::<str>::from(std::env::args().nth(v2).unwrap_or_default());
     v3
 }
-fn from_5(mut v0: i32, mut v1: Rc<UH0>) -> Rc<UH0> {
+fn from_6(mut v0: i32, mut v1: Rc<UH0>) -> Rc<UH0> {
     loop {
         let mut v2: bool = v0 < 0i32;
         if v2 {
             return v1;
         } else {
             let v3: i32 = v0.wrapping_sub(1i32);
-            let v4: Rc<str> = command_line_argument_6(v0);
+            let v4: Rc<str> = command_line_argument_7(v0);
             let v5: Rc<UH0> = Rc::new(UH0::UH0_Cons(v4, v1));
             (v0, v1) = (v3, v5);
             continue;
         }
     }
 }
-fn method7(mut v0: Rc<UH0>, mut v1: bool) -> bool {
+fn method8(mut v0: Rc<UH0>, mut v1: bool) -> bool {
     loop {
         match Rc::unwrap_or_clone(v0) {
             UH0::UH0_Cons(v2, v3) => {
@@ -255,7 +255,7 @@ fn method7(mut v0: Rc<UH0>, mut v1: bool) -> bool {
         }
     }
 }
-fn one_value_10(mut v0: Rc<str>, mut v1: Rc<UH0>, mut v2: Rc<dyn Fn(Rc<str>) -> US0>) -> US0 {
+fn one_value_11(mut v0: Rc<str>, mut v1: Rc<UH0>, mut v2: Rc<dyn Fn(Rc<str>) -> US0>) -> US0 {
     match Rc::unwrap_or_clone(v1) {
         UH0::UH0_Cons(v3, v4) => {
             let v3: Rc<str> = v3;
@@ -294,7 +294,7 @@ fn closure2() -> Rc<dyn Fn(Rc<str>) -> US0> {
         US0::US0_OnThread(v1)
     }); } CLOSURE.with(|closure| closure.clone())
 }
-fn thread_command_12(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
+fn thread_command_14(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
     let mut v2: bool = &*v0 == "post-thread";
     if v2 {
         match &*v1 {
@@ -324,7 +324,7 @@ fn thread_command_12(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
                                             } else {
                                                 let v16: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("post-thread"); } LIT.with(|lit| lit.clone()) };
                                                 let v17: Rc<dyn Fn(Rc<str>) -> US0> = closure1();
-                                                one_value_10(v16, v1, v17)
+                                                one_value_11(v16, v1, v17)
                                             }
                                         }
                                     }
@@ -337,7 +337,7 @@ fn thread_command_12(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
                                         } else {
                                             let v25: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("post-thread"); } LIT.with(|lit| lit.clone()) };
                                             let v26: Rc<dyn Fn(Rc<str>) -> US0> = closure1();
-                                            one_value_10(v25, v1, v26)
+                                            one_value_11(v25, v1, v26)
                                         }
                                     }
                                 }
@@ -355,7 +355,7 @@ fn thread_command_12(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
                                 } else {
                                     let v34: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("post-thread"); } LIT.with(|lit| lit.clone()) };
                                     let v35: Rc<dyn Fn(Rc<str>) -> US0> = closure1();
-                                    one_value_10(v34, v1, v35)
+                                    one_value_11(v34, v1, v35)
                                 }
                             }
                         }
@@ -363,21 +363,21 @@ fn thread_command_12(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
                     _ => {
                         let v39: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("post-thread"); } LIT.with(|lit| lit.clone()) };
                         let v40: Rc<dyn Fn(Rc<str>) -> US0> = closure1();
-                        one_value_10(v39, v1, v40)
+                        one_value_11(v39, v1, v40)
                     }
                 }
             }
             _ => {
                 let v43: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("post-thread"); } LIT.with(|lit| lit.clone()) };
                 let v44: Rc<dyn Fn(Rc<str>) -> US0> = closure1();
-                one_value_10(v43, v1, v44)
+                one_value_11(v43, v1, v44)
             }
         }
     } else {
         let v47: bool = &*v0 == "delete-thread";
         if v47 {
             let v48: Rc<dyn Fn(Rc<str>) -> US0> = closure2();
-            one_value_10(v0, v1, v48)
+            one_value_11(v0, v1, v48)
         } else {
             let v50: bool = &*v0 == "events";
             if v50 {
@@ -421,61 +421,64 @@ fn thread_command_12(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
 }
 fn closure3() -> Rc<dyn Fn(Rc<str>) -> US0> {
     thread_local!{ static CLOSURE: Rc<dyn Fn(Rc<str>) -> US0> = Rc::new(move |mut v0: Rc<str>| -> US0 {
-        US0::US0_RefreshToken(v0)
-    }); } CLOSURE.with(|closure| closure.clone())
-}
-fn closure4() -> Rc<dyn Fn(Rc<str>) -> US0> {
-    thread_local!{ static CLOSURE: Rc<dyn Fn(Rc<str>) -> US0> = Rc::new(move |mut v0: Rc<str>| -> US0 {
         let v1: US3 = US3::US3_ReadThread(v0);
         US0::US0_OnThread(v1)
     }); } CLOSURE.with(|closure| closure.clone())
 }
-fn other_command_11(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
-    let mut v2: bool = &*v0 == "refresh";
+fn thread_or_postable_13(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
+    let mut v2: bool = &*v0 == "thread";
     if v2 {
         let v3: Rc<dyn Fn(Rc<str>) -> US0> = closure3();
-        one_value_10(v0, v1, v3)
+        one_value_11(v0, v1, v3)
     } else {
-        let v5: bool = &*v0 == "thread";
+        let v5: bool = &*v0 == "postable";
         if v5 {
-            let v6: Rc<dyn Fn(Rc<str>) -> US0> = closure4();
-            one_value_10(v0, v1, v6)
-        } else {
-            let v8: bool = &*v0 == "postable";
-            if v8 {
-                match Rc::unwrap_or_clone(v1) {
-                    UH0::UH0_Cons(v9, v10) => {
-                        let v9: Rc<str> = v9;
-                        let v10: Rc<UH0> = v10;
-                        match Rc::unwrap_or_clone(v10) {
-                            UH0::UH0_Cons(v11, v12) => {
-                                let v11: Rc<str> = v11;
-                                let v12: Rc<UH0> = v12;
-                                let v13: bool = &*v9 == "census";
-                                if v13 {
-                                    let v14: Rc<UH0> = Rc::new(UH0::UH0_Cons(v11, v12));
-                                    let v15: US3 = US3::US3_CensusThreads(v14);
-                                    US0::US0_OnThread(v15)
-                                } else {
-                                    let v17: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("postable takes census FILE..."); } LIT.with(|lit| lit.clone()) };
-                                    US0::US0_Rejected(v17)
-                                }
-                            }
-                            _ => {
-                                let v20: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("postable takes census FILE..."); } LIT.with(|lit| lit.clone()) };
-                                US0::US0_Rejected(v20)
+            match Rc::unwrap_or_clone(v1) {
+                UH0::UH0_Cons(v6, v7) => {
+                    let v6: Rc<str> = v6;
+                    let v7: Rc<UH0> = v7;
+                    match Rc::unwrap_or_clone(v7) {
+                        UH0::UH0_Cons(v8, v9) => {
+                            let v8: Rc<str> = v8;
+                            let v9: Rc<UH0> = v9;
+                            let v10: bool = &*v6 == "census";
+                            if v10 {
+                                let v11: Rc<UH0> = Rc::new(UH0::UH0_Cons(v8, v9));
+                                let v12: US3 = US3::US3_CensusThreads(v11);
+                                US0::US0_OnThread(v12)
+                            } else {
+                                let v14: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("postable takes census FILE..."); } LIT.with(|lit| lit.clone()) };
+                                US0::US0_Rejected(v14)
                             }
                         }
-                    }
-                    _ => {
-                        let v23: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("postable takes census FILE..."); } LIT.with(|lit| lit.clone()) };
-                        US0::US0_Rejected(v23)
+                        _ => {
+                            let v17: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("postable takes census FILE..."); } LIT.with(|lit| lit.clone()) };
+                            US0::US0_Rejected(v17)
+                        }
                     }
                 }
-            } else {
-                thread_command_12(v0, v1)
+                _ => {
+                    let v20: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("postable takes census FILE..."); } LIT.with(|lit| lit.clone()) };
+                    US0::US0_Rejected(v20)
+                }
             }
+        } else {
+            thread_command_14(v0, v1)
         }
+    }
+}
+fn closure4() -> Rc<dyn Fn(Rc<str>) -> US0> {
+    thread_local!{ static CLOSURE: Rc<dyn Fn(Rc<str>) -> US0> = Rc::new(move |mut v0: Rc<str>| -> US0 {
+        US0::US0_RefreshToken(v0)
+    }); } CLOSURE.with(|closure| closure.clone())
+}
+fn other_command_12(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
+    let mut v2: bool = &*v0 == "refresh";
+    if v2 {
+        let v3: Rc<dyn Fn(Rc<str>) -> US0> = closure4();
+        one_value_11(v0, v1, v3)
+    } else {
+        thread_or_postable_13(v0, v1)
     }
 }
 fn closure5() -> Rc<dyn Fn(Rc<str>) -> US0> {
@@ -488,31 +491,31 @@ fn closure6() -> Rc<dyn Fn(Rc<str>) -> US0> {
         US0::US0_RemovePost(v0)
     }); } CLOSURE.with(|closure| closure.clone())
 }
-fn write_command_9(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
+fn write_command_10(mut v0: Rc<str>, mut v1: Rc<UH0>) -> US0 {
     let mut v2: bool = &*v0 == "post";
     if v2 {
         let v3: Rc<dyn Fn(Rc<str>) -> US0> = closure5();
-        one_value_10(v0, v1, v3)
+        one_value_11(v0, v1, v3)
     } else {
         let v5: bool = &*v0 == "delete";
         if v5 {
             let v6: Rc<dyn Fn(Rc<str>) -> US0> = closure6();
-            one_value_10(v0, v1, v6)
+            one_value_11(v0, v1, v6)
         } else {
-            other_command_11(v0, v1)
+            other_command_12(v0, v1)
         }
     }
 }
-fn parse_writes_8(mut v0: Rc<UH0>) -> US0 {
+fn parse_writes_9(mut v0: Rc<UH0>) -> US0 {
     match &*v0 {
         UH0::UH0_Cons(v1, v2) => {
             let v1: Rc<str> = v1.clone();
             let mut v2: Rc<UH0> = v2.clone();
             let v3: bool = false;
-            let v4: bool = method7(v0, v3);
+            let v4: bool = method8(v0, v3);
             let v5: bool = v4 == false;
             if v5 {
-                write_command_9(v1, v2)
+                write_command_10(v1, v2)
             } else {
                 US0::US0_ShowHelp
             }
@@ -522,19 +525,18 @@ fn parse_writes_8(mut v0: Rc<UH0>) -> US0 {
         }
     }
 }
-fn parsed_fields_0() -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) {
-    let mut v0: i32 = command_line_argument_count_4();
+fn parsed_fields_1() -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) {
+    let mut v0: i32 = command_line_argument_count_5();
     let v1: i32 = v0.wrapping_sub(1i32);
     let mut v2: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
-    let v3: Rc<UH0> = from_5(v1, v2);
+    let v3: Rc<UH0> = from_6(v1, v2);
     let (mut v73, mut v74, mut v75, mut v76, mut v77, mut v78, mut v79, mut v80, mut v81, mut v82, mut v83, mut v84, mut v85, mut v86, mut v87): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = match &*v3 {
-        UH0::UH0_Cons(v4, v5) => {
+        UH0::UH0_Cons(v4, _) => {
             let v4: Rc<str> = v4.clone();
-            let v5: Rc<UH0> = v5.clone();
             let v6: bool = &*v4 == "timeline";
             let v10: bool = if v6 {
                 let v7: bool = false;
-                let v8: bool = method7(v3.clone(), v7);
+                let v8: bool = method8(v3.clone(), v7);
                 let v9: bool = v8 == false;
                 v9
             } else {
@@ -544,29 +546,35 @@ fn parsed_fields_0() -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str
                 let (mut v11, mut v12, mut v13, mut v14, mut v15, mut v16, mut v17, mut v18, mut v19, mut v20, mut v21, mut v22, mut v23, mut v24, mut v25): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = xc_timeline::xc_timeline_fields();
                 (v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25)
             } else {
-                let v26: US0 = parse_writes_8(v3);
-                let (mut v27, mut v28, mut v29, mut v30, mut v31, mut v32, mut v33, mut v34, mut v35, mut v36, mut v37, mut v38, mut v39, mut v40, mut v41): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = fields_of_1(v26);
+                let v26: US0 = parse_writes_9(v3);
+                let (mut v27, mut v28, mut v29, mut v30, mut v31, mut v32, mut v33, mut v34, mut v35, mut v36, mut v37, mut v38, mut v39, mut v40, mut v41): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = fields_of_2(v26);
                 (v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41)
             }
         }
         _ => {
-            let v57: US0 = parse_writes_8(v3);
-            let (mut v58, mut v59, mut v60, mut v61, mut v62, mut v63, mut v64, mut v65, mut v66, mut v67, mut v68, mut v69, mut v70, mut v71, mut v72): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = fields_of_1(v57);
+            let v57: US0 = parse_writes_9(v3);
+            let (mut v58, mut v59, mut v60, mut v61, mut v62, mut v63, mut v64, mut v65, mut v66, mut v67, mut v68, mut v69, mut v70, mut v71, mut v72): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = fields_of_2(v57);
             (v58, v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72)
         }
     };
     (v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87)
 }
+fn parsed_tuple_0() -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) {
+    let (mut v0, mut v1, mut v2, mut v3, mut v4, mut v5, mut v6, mut v7, mut v8, mut v9, mut v10, mut v11, mut v12, mut v13, mut v14): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = parsed_fields_1();
+    (v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
+}
 fn closure0() -> Rc<dyn Fn() -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool)> {
     thread_local!{ static CLOSURE: Rc<dyn Fn() -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool)> = Rc::new(move || -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) {
-        let (mut v0, mut v1, mut v2, mut v3, mut v4, mut v5, mut v6, mut v7, mut v8, mut v9, mut v10, mut v11, mut v12, mut v13, mut v14): (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) = parsed_fields_0();
-        (v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
+        parsed_tuple_0()
     }); } CLOSURE.with(|closure| closure.clone())
+}
+fn usage_text_15() -> Rc<str> {
+    let mut v0: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("usage: xc timeline [options] USERNAME...\n       xc timeline [options] [--max-following N|all] --following USERNAME\n       xc post TEXT | xc delete ID   (user credentials: OAuth 1.0a keys or X_OAUTH2_ACCESS_TOKEN)\n       xc refresh ENV_FILE   renew X_OAUTH2_ACCESS_TOKEN in ENV_FILE with X_OAUTH2_REFRESH_TOKEN\n       xc thread ID          the program a thread of framed posts (CELL k/n) carries\n       xc post-thread [--dry-run] FILE   post FILE as such a thread (user credentials)\n       xc post-thread --resume ROOT_ID FILE   finish a half-posted thread of FILE after its last post\n       xc post-thread --dry-run FILE...   preview each FILE's thread after a '=== FILE' line\n       xc postable census FILE...   a row of cells and posts per FILE, then their total\n       xc delete-thread ID   delete your posts of that thread (user credentials)\nenv:   X_BEARER_TOKEN (required), X_API_BASE_URL (default https://api.x.com)\n       --per-account N   posts shown per account, 1..100 (default 5)\n       --limit N         timeline entries shown (default 20)\n       --per-author N    entries shown per author (default all)\n       --start-time DATE posts at or after DATE (YYYY-MM-DD, local midnight, or YYYY-MM-DDTHH:MM:SSZ)\n       --end-time DATE   posts before DATE\n       --all            replies too (hidden by default, like a profile's Posts tab)\n       --no-reposts      hide reposts; --originals hides replies and reposts\n       --depth N         referenced posts (quoted, replied to, reposted), 0..3 (default 0)\n       --hints           media alt text and url titles under each post\n       --json            one JSON object per entry (JSON Lines) instead of text\n       --max-following N accounts followed by USERNAME to include, or all (default 20)"); } LIT.with(|lit| lit.clone()) };
+    v0
 }
 fn closure7() -> Rc<dyn Fn() -> Rc<str>> {
     thread_local!{ static CLOSURE: Rc<dyn Fn() -> Rc<str>> = Rc::new(move || -> Rc<str> {
-        let mut v0: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("usage: xc timeline [options] USERNAME...\n       xc timeline [options] [--max-following N|all] --following USERNAME\n       xc post TEXT | xc delete ID   (user credentials: OAuth 1.0a keys or X_OAUTH2_ACCESS_TOKEN)\n       xc refresh ENV_FILE   renew X_OAUTH2_ACCESS_TOKEN in ENV_FILE with X_OAUTH2_REFRESH_TOKEN\n       xc thread ID          the program a thread of framed posts (CELL k/n) carries\n       xc post-thread [--dry-run] FILE   post FILE as such a thread (user credentials)\n       xc post-thread --resume ROOT_ID FILE   finish a half-posted thread of FILE after its last post\n       xc post-thread --dry-run FILE...   preview each FILE's thread after a '=== FILE' line\n       xc postable census FILE...   a row of cells and posts per FILE, then their total\n       xc delete-thread ID   delete your posts of that thread (user credentials)\nenv:   X_BEARER_TOKEN (required), X_API_BASE_URL (default https://api.x.com)\n       --per-account N   posts shown per account, 1..100 (default 5)\n       --limit N         timeline entries shown (default 20)\n       --per-author N    entries shown per author (default all)\n       --start-time DATE posts at or after DATE (YYYY-MM-DD, local midnight, or YYYY-MM-DDTHH:MM:SSZ)\n       --end-time DATE   posts before DATE\n       --all            replies too (hidden by default, like a profile's Posts tab)\n       --no-reposts      hide reposts; --originals hides replies and reposts\n       --depth N         referenced posts (quoted, replied to, reposted), 0..3 (default 0)\n       --hints           media alt text and url titles under each post\n       --json            one JSON object per entry (JSON Lines) instead of text\n       --max-following N accounts followed by USERNAME to include, or all (default 20)"); } LIT.with(|lit| lit.clone()) };
-        v0
+        usage_text_15()
     }); } CLOSURE.with(|closure| closure.clone())
 }
 pub fn xc_parse_os_args() -> (i32, Rc<str>, bool, Rc<str>, i32, i32, i32, i32, Rc<str>, Rc<str>, bool, bool, i32, bool, bool) {

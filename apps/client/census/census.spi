@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# census static =
     :< testing
 
@@ -131,6 +131,8 @@
     := rows = pieces "\n" payload |> listm::fold (rows_into site) [] |> listm::rev
     sm'::concat_list "\n" (listm::append rows (report_tail rows))
 
+:~ census_report ((site, payload) : string * string) : string = files_report site payload
+
 := main () : i32 =
-    export "xc_census_files" ((\ (site, payload) => files_report site payload) : string * string -> string)
+    export "xc_census_files" census_report
     0i32

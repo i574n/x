@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 test frames static =
     :< testing
 
@@ -37,6 +37,8 @@ test each_post_carries_its_weight =
     := ~text = "a"
     framed_by (local_chunks OnX) (weight_on OnX) [ text ] |> _assert_eq "[{\"text\":\"c1 1/1\\na\",\"weight\":8}]"
 
+:~ frames_pair ((name, text) : string * string) : string = framed_json name text
+
 := main () : i32 =
-    export "xc_frames" ((\ (name, t) => framed_json name t) : string * string -> string)
+    export "xc_frames" frames_pair
     0i32

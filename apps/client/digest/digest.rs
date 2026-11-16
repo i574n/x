@@ -1,6 +1,16 @@
 #![allow(unused_mut, unused_variables, unused_imports, unused_parens, unused_braces, unused_assignments, dead_code, non_snake_case, non_camel_case_types, unreachable_code, while_true)]
 use std::cell::RefCell;
 use std::rc::Rc;
+fn string_concat(parts: &[&str]) -> Rc<str> {
+    let mut joined = Rc::<[u8]>::new_uninit_slice(parts.iter().map(|part| part.len()).sum());
+    let bytes = Rc::get_mut(&mut joined).unwrap().as_mut_ptr() as *mut u8;
+    let mut at = 0;
+    for part in parts {
+        unsafe { std::ptr::copy_nonoverlapping(part.as_ptr(), bytes.add(at), part.len()) };
+        at += part.len();
+    }
+    unsafe { Rc::from_raw(Rc::into_raw(joined.assume_init()) as *const str) }
+}
 #[derive(Clone)]
 enum UH0 {
     UH0_Nil,
@@ -658,10 +668,9 @@ fn single_line_29(mut v0: Rc<str>) -> Rc<str> {
 fn method30(mut v0: Rc<UH3>, mut v1: Rc<str>) -> Rc<str> {
     loop {
         match Rc::unwrap_or_clone(v0) {
-            UH3::UH3_Cons(v2, v3, v4, v5) => {
+            UH3::UH3_Cons(v2, v3, _, v5) => {
                 let v2: Rc<str> = v2;
                 let mut v3: Rc<str> = v3;
-                let v4: Rc<str> = v4;
                 let v5: Rc<UH3> = v5;
                 let v6: bool = &*v3 == "";
                 let v8: Rc<str> = if v6 {
@@ -719,8 +728,7 @@ fn method31(mut v0: &Rc<UH1>, mut v1: Rc<UH5>, mut v2: &Rc<UH6>, mut v3: Rc<UH4>
                     let mut v28: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("[media]"); } LIT.with(|lit| lit.clone()) };
                     v28
                 }
-                US3::US3_Some(v9, v10, v11) => {
-                    let v9: Rc<str> = v9;
+                US3::US3_Some(_, v10, v11) => {
                     let v10: US1 = v10;
                     let v11: Rc<str> = v11;
                     let v19: Rc<str> = match v10 {
@@ -743,14 +751,11 @@ fn method31(mut v0: &Rc<UH1>, mut v1: Rc<UH5>, mut v2: &Rc<UH6>, mut v3: Rc<UH4>
                     };
                     let v20: bool = &*v11 == "";
                     if v20 {
-                        let mut v21: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("["); } LIT.with(|lit| lit.clone()) }, v19));
-                        let v22: Rc<str> = Rc::<str>::from(format!("{}{}", v21, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("]"); } LIT.with(|lit| lit.clone()) }));
+                        let v22: Rc<str> = string_concat(&["[", &*v19, "]"]);
                         v22
                     } else {
-                        let v23: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("["); } LIT.with(|lit| lit.clone()) }, v19));
-                        let v24: Rc<str> = Rc::<str>::from(format!("{}{}", v23, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("] "); } LIT.with(|lit| lit.clone()) }));
                         let v25: Rc<str> = single_line_29(v11);
-                        let mut v26: Rc<str> = Rc::<str>::from(format!("{}{}", v24, v25));
+                        let mut v26: Rc<str> = string_concat(&["[", &*v19, "] ", &*v25]);
                         v26
                     }
                 }
@@ -784,14 +789,12 @@ fn method33(mut v0: Rc<UH3>, mut v1: Rc<UH3>) -> Rc<UH3> {
 }
 fn method34(mut v0: Rc<UH3>, mut v1: Rc<UH4>) -> Rc<UH4> {
     match Rc::unwrap_or_clone(v0) {
-        UH3::UH3_Cons(v2, v3, v4, v5) => {
-            let v2: Rc<str> = v2;
-            let mut v3: Rc<str> = v3;
+        UH3::UH3_Cons(_, _, v4, v5) => {
             let v4: Rc<str> = v4;
             let v5: Rc<UH3> = v5;
             let v6: Rc<UH4> = method34(v5, v1);
             let v7: Rc<str> = single_line_29(v4);
-            let v8: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("[url] "); } LIT.with(|lit| lit.clone()) }, v7));
+            let v8: Rc<str> = string_concat(&["[url] ", &*v7]);
             Rc::new(UH4::UH4_Cons(v8, v6))
         }
         UH3::UH3_Nil => {
@@ -827,11 +830,10 @@ fn entry_of_26(mut v0: &Rc<UH1>, mut v1: Rc<UH5>, mut v2: Rc<UH6>, mut v3: &Rc<H
         match v13 {
             US2::US2_None => {
                 let v16: Rc<str> = v3.l1.clone();
-                let v17: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("user "); } LIT.with(|lit| lit.clone()) }, v16));
+                let v17: Rc<str> = string_concat(&["user ", &*v16]);
                 v17
             }
-            US2::US2_Some(v14, v15) => {
-                let v14: Rc<str> = v14;
+            US2::US2_Some(_, v15) => {
                 let mut v15: Rc<str> = v15;
                 v15
             }
@@ -873,8 +875,7 @@ fn method37(mut v0: Rc<UH2>, mut v1: Rc<UH4>) -> Rc<UH4> {
                     v8
                 }
             };
-            let mut v12: Rc<str> = Rc::<str>::from(format!("{}{}", v11, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(":"); } LIT.with(|lit| lit.clone()) }));
-            let v13: Rc<str> = Rc::<str>::from(format!("{}{}", v12, v3));
+            let v13: Rc<str> = string_concat(&[&*v11, ":", &*v3]);
             Rc::new(UH4::UH4_Cons(v13, v5))
         }
         UH2::UH2_Nil => {

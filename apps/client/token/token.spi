@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# token static =
     :< testing
 
@@ -162,5 +162,5 @@
     |> _assert_eq "X_BEARER_TOKEN=kept~\nX_OAUTH2_ACCESS_TOKEN=new~\nX_OAUTH2_REFRESH_TOKEN=r2~\n"
 
 := main () : i32 =
-    export "xc_refresh" ((\ x => refreshed x) : refresh_args -> i32 * string)
+    export "xc_refresh" refreshed
     0i32

@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# preview static =
     :< testing
 
@@ -63,6 +63,8 @@
     |> each \ p => p::text, p::weight
     |> _assert_eq [ text, 8i32 ]
 
+:~ preview_pair ((site, text) : string * string) : string = preview site text
+
 := main () : i32 =
-    export "xc_preview" ((\ (site, t) => preview site t) : string * string -> string)
+    export "xc_preview" preview_pair
     0i32

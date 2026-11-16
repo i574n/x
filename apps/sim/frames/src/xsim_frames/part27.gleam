@@ -1,17 +1,18 @@
 import gleam/erlang/atom
 import gleam/string
-import xsim_frames/types.{type Uh3, type Uh13, type Uh37, type Uh36, type Uh39, type Heap0, type Uh43, type Uh41, type Us103, type Uh45, type Uh44, type Uh46, type Us105, type Uh47, type Uh48, type Us104, type Uh49, type Us106, type Uh50, type Uh51, Heap0, Uh13Cons, Uh13Nil, Uh29Nil, Uh36Cons, Uh36Nil, Uh37Cons, Uh37Nil, Uh39Cons, Uh39Nil, Uh3Cons, Uh3Nil, Uh40ShownPost, Uh41Cons, Uh42Nil, Uh43Cons, Uh43Nil, Uh44AutoLink, Uh44Code, Uh44Image, Uh44Link, Uh44LinkedImage, Uh44Strong, Uh44Text, Uh45Cons, Uh45Nil, Uh46Cons, Uh46Nil, Uh47Cons, Uh47Nil, Uh48Cons, Uh48Nil, Uh49Cons, Uh49Nil, Uh50Cons, Uh50Nil, Uh51Cons, Us102Original, Us102QuoteOf, Us102ReplyTo, Us102RepostOf, Us103H1, Us103H2, Us103H3, Us103H4, Us103H5, Us103H6, Us104Bullets, Us104CodeBlock, Us104Heading, Us104Numbered, Us104Paragraph, Us104Rule, Us104Table, Us105AlignCenter, Us105AlignLeft, Us105AlignNone, Us105AlignRight, Us106Markup, Us3None, Us3Some}
+import xsim_frames/types.{type Uh3, type Uh13, type Uh37, type Uh36, type Heap0, type Uh40, type Uh43, type Us105, type Uh46, type Uh45, type Uh47, type Us107, type Uh48, type Uh49, type Us106, type Uh50, type Us108, type Uh51, Heap0, Uh13Cons, Uh13Nil, Uh29Nil, Uh36Cons, Uh36Nil, Uh37Cons, Uh37Nil, Uh3Cons, Uh3Nil, Uh40Cons, Uh40Nil, Uh41Nil, Uh42Nil, Uh43Cons, Uh43Nil, Uh44ShownPost, Uh45AutoLink, Uh45Code, Uh45Image, Uh45Link, Uh45LinkedImage, Uh45Strong, Uh45Text, Uh46Cons, Uh46Nil, Uh47Cons, Uh47Nil, Uh48Cons, Uh48Nil, Uh49Cons, Uh49Nil, Uh50Cons, Uh50Nil, Uh51Cons, Uh51Nil, Us101Original, Us101QuoteOf, Us101ReplyTo, Us101RepostOf, Us105H1, Us105H2, Us105H3, Us105H4, Us105H5, Us105H6, Us106Bullets, Us106CodeBlock, Us106Heading, Us106Numbered, Us106Paragraph, Us106Rule, Us106Table, Us107AlignCenter, Us107AlignLeft, Us107AlignNone, Us107AlignRight, Us108Markup, Us3None, Us3Some}
 import xsim_frames/part1.{count_of_text_10, erlang_term_apply, erlang_term_coerce, spiral_array_from_list, spiral_array_get, spiral_string_index, spiral_string_length, spiral_string_slice, spiral_wrap_signed}
-import xsim_frames/part12.{items_from_301}
-import xsim_frames/part26.{method481, method482}
+import xsim_frames/part11.{items_from_300}
+import xsim_frames/part25.{method476}
+import xsim_frames/part26.{merged_from_478, method492, method493, method495, method496}
 
-pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
+pub fn method494(v0: Uh43, v1: Uh40) -> Uh40 {
     case v0  {
-        Uh39Cons(v2, v3, v4) -> {
-            let v5 = method480(v4, v1)
+        Uh43Cons(v2, v3, v4) -> {
+            let v5 = method494(v4, v1)
             let #(v340, v341, v342, v343, v344, v345, v346) =
                 case v3  {
-                    Uh40ShownPost(v6) -> {
+                    Uh44ShownPost(v6) -> {
                         let v7 = ""
                         let v8 = erlang_term_coerce(v7)
                         let v10 = erlang_term_coerce("id")
@@ -74,7 +75,7 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                         let v63 = erlang_term_coerce(v62)
                         let v64 = erlang_term_coerce(v63)
                         let v65 = "0"
-                        let v68 = Heap0(l0: v38, l1: v2, l2: v51, l3: v64, l4: v65, l5: v65, l6: v65, l7: Uh3Nil, l8: Uh42Nil)
+                        let v68 = Heap0(l0: v38, l1: v2, l2: v51, l3: v64, l4: v65, l5: v65, l6: v65, l7: Uh3Nil, l8: Uh41Nil)
                         let v69 = erlang_term_coerce(v7)
                         let v71 = erlang_term_coerce("kind")
                         let v72 = erlang_term_coerce(v69)
@@ -103,7 +104,7 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                                     let v93 = erlang_term_apply(v87, v88, v92)
                                     let v94 = erlang_term_coerce(v93)
                                     let v95 = erlang_term_coerce(v94)
-                                    Us102RepostOf(v95)
+                                    Us101RepostOf(v95)
                                 }
                                 False -> {
                                     let v97 = v81 == "reply"
@@ -121,7 +122,7 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                                             let v108 = erlang_term_apply(v102, v103, v107)
                                             let v109 = erlang_term_coerce(v108)
                                             let v110 = erlang_term_coerce(v109)
-                                            Us102ReplyTo(v110)
+                                            Us101ReplyTo(v110)
                                         }
                                         False -> {
                                             let v112 = v81 == "quote"
@@ -170,12 +171,12 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                                                             let v154 = erlang_term_apply(v148, v149, v153)
                                                             let v155 = erlang_term_coerce(v154)
                                                             let v156 = erlang_term_coerce(v155)
-                                                            Us102QuoteOf(v144, v156)
+                                                            Us101QuoteOf(v144, v156)
                                                         }
-                                                        False -> Us102QuoteOf(v7, v7)
+                                                        False -> Us101QuoteOf(v7, v7)
                                                     }
                                                 }
-                                                False -> Us102Original
+                                                False -> Us101Original
                                             }
                                         }
                                     }
@@ -201,9 +202,9 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                         let v181 = []
                         let v182 = [v176, ..v181]
                         let v183 = erlang_term_apply(v178, v180, v182)
-                        let v185 = items_from_301(v183, Uh29Nil)
-                        let v187 = method481(v185, Uh29Nil)
-                        let v189 = method482(v187, Uh43Nil)
+                        let v185 = items_from_300(v183, Uh29Nil)
+                        let v187 = method495(v185, Uh29Nil)
+                        let v189 = method496(v187, Uh42Nil)
                         let v190 = erlang_term_coerce(v7)
                         let v192 = erlang_term_coerce("quote")
                         let v193 = erlang_term_coerce(v190)
@@ -224,7 +225,7 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                         let v209 = v208 == False
                         let v234 =
                             case v209 {
-                                True -> Uh43Nil
+                                True -> Uh42Nil
                                 False -> {
                                     let v211 = []
                                     let v212 = erlang_term_coerce(v211)
@@ -243,9 +244,9 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                                     let v225 = []
                                     let v226 = [v222, ..v225]
                                     let v227 = erlang_term_apply(v223, v224, v226)
-                                    let v229 = items_from_301(v227, Uh29Nil)
-                                    let v231 = method481(v229, Uh29Nil)
-                                    method482(v231, Uh43Nil)
+                                    let v229 = items_from_300(v227, Uh29Nil)
+                                    let v231 = method495(v229, Uh29Nil)
+                                    method496(v231, Uh42Nil)
                                 }
                             }
                         let v235 = erlang_term_coerce(v7)
@@ -383,50 +384,67 @@ pub fn method480(v0: Uh39, v1: Uh41) -> Uh41 {
                         #(v68, v163, v189, v234, v280, v326, v339)
                     }
                 }
-            Uh41Cons(v340, v341, v342, v343, v344, v345, v346, v5)
+            Uh40Cons(v340, v341, v342, v343, v344, v345, v346, v5)
         }
-        Uh39Nil -> v1
+        Uh43Nil -> v1
     }
 }
 
-pub fn length_from_484(v0: Int, v1: Uh37) -> Int {
+pub fn length_from_498(v0: Int, v1: Uh37) -> Int {
     case v1  {
         Uh37Cons(v2, v3, v4) -> {
             let v5 = spiral_wrap_signed(v0 + 1, 32)
-            length_from_484(v5, v4)
+            length_from_498(v5, v4)
         }
         Uh37Nil -> v0
     }
 }
 
-pub fn consumed_483(v0: Uh36, v1: Uh36) -> Uh13 {
+pub fn consumed_497(v0: Uh36, v1: Uh36) -> Uh13 {
     case v0  {
         Uh36Cons(v3, v4) -> {
-            let v6 = length_from_484(0, v3)
+            let v6 = length_from_498(0, v3)
             let v12 =
                 case v1  {
                     Uh36Cons(v8, v9) -> v8
                     Uh36Nil -> Uh37Nil
                 }
-            let v13 = length_from_484(0, v12)
+            let v13 = length_from_498(0, v12)
             let v14 = spiral_wrap_signed(v6 - v13, 32)
             let v19 =
                 case v1  {
                     Uh36Cons(v15, v16) -> v16
                     Uh36Nil -> Uh36Nil
                 }
-            let v20 = consumed_483(v4, v19)
+            let v20 = consumed_497(v4, v19)
             Uh13Cons(v14, v20)
         }
         Uh36Nil -> Uh13Nil
     }
 }
 
-pub fn trusted_488(v0: String) -> Us106 {
-    Us106Markup(v0)
+pub fn page_dir_475(v0: String, v1: String, v2: Uh36, _v3: Uh3, v4: Uh13, v5: Int) -> #(Uh40, Uh13) {
+    let v6 = v1 == "up"
+    let v9 =
+        case v6 {
+            True -> {
+                method476(v2, Uh36Nil)
+            }
+            False -> v2
+        }
+    let #(v10, v11) = merged_from_478(v0, v1, v9, v4, v5)
+    let v13 = method492(v10, Uh43Nil)
+    let v15 = method493(v13, Uh43Nil)
+    let v17 = method494(v15, Uh40Nil)
+    let v18 = consumed_497(v9, v11)
+    #(v17, v18)
 }
 
-pub fn entity_497(v0: String) -> String {
+pub fn trusted_503(v0: String) -> Us108 {
+    Us108Markup(v0)
+}
+
+pub fn entity_512(v0: String) -> String {
     let v1 = v0 == "&"
     case v1 {
         True -> {
@@ -462,7 +480,7 @@ pub fn entity_497(v0: String) -> String {
     }
 }
 
-pub fn run_of_495(v0: String, v1: Int, v2: Int) -> String {
+pub fn run_of_510(v0: String, v1: Int, v2: Int) -> String {
     let v3 = v2 <= v1
     case v3 {
         True -> {
@@ -475,15 +493,15 @@ pub fn run_of_495(v0: String, v1: Int, v2: Int) -> String {
     }
 }
 
-pub fn escape_step_496(v0: String, v1: Int, v2: Int, v3: String) -> #(Int, String) {
+pub fn escape_step_511(v0: String, v1: Int, v2: Int, v3: String) -> #(Int, String) {
     let v4 = spiral_string_index(v0, v1)
-    let v5 = entity_497(v4)
+    let v5 = entity_512(v4)
     let v6 = v5 == ""
     case v6 {
         True -> #(v2, v3)
         False -> {
             let v7 = spiral_wrap_signed(v1 + 1, 32)
-            let v8 = run_of_495(v0, v2, v1)
+            let v8 = run_of_510(v0, v2, v1)
             let v9 = { v3 } <> { v8 }
             let v10 = { v9 } <> { v5 }
             #(v7, v10)
@@ -491,278 +509,278 @@ pub fn escape_step_496(v0: String, v1: Int, v2: Int, v3: String) -> #(Int, Strin
     }
 }
 
-pub fn escape_from_494(v0: String, v1: Int, v2: Int, v3: String) -> String {
+pub fn escape_from_509(v0: String, v1: Int, v2: Int, v3: String) -> String {
     let v4 = spiral_string_length(v0)
     let v5 = v1 >= v4
     case v5 {
         True -> {
-            let v6 = run_of_495(v0, v2, v1)
+            let v6 = run_of_510(v0, v2, v1)
             let v7 = { v3 } <> { v6 }
             v7
         }
         False -> {
-            let #(v8, v9) = escape_step_496(v0, v1, v2, v3)
+            let #(v8, v9) = escape_step_511(v0, v1, v2, v3)
             let v10 = spiral_wrap_signed(v1 + 1, 32)
-            escape_from_494(v0, v10, v8, v9)
+            escape_from_509(v0, v10, v8, v9)
         }
     }
 }
 
-pub fn escape_493(v0: String) -> Us106 {
-    let v4 = escape_from_494(v0, 0, 0, "")
-    Us106Markup(v4)
+pub fn escape_508(v0: String) -> Us108 {
+    let v4 = escape_from_509(v0, 0, 0, "")
+    Us108Markup(v4)
 }
 
-pub fn markup_text_502(v0: Us106) -> String {
+pub fn markup_text_517(v0: Us108) -> String {
     case v0  {
-        Us106Markup(v1) -> v1
+        Us108Markup(v1) -> v1
     }
 }
 
-pub fn attribute_501(v0: String, v1: String) -> String {
+pub fn attribute_516(v0: String, v1: String) -> String {
     let v2 = { " " } <> { v1 }
     let v3 = { v2 } <> { "=\"" }
-    let v4 = escape_493(v0)
-    let v5 = markup_text_502(v4)
+    let v4 = escape_508(v0)
+    let v5 = markup_text_517(v4)
     let v6 = { v3 } <> { v5 }
     let v7 = { v6 } <> { "\"" }
     v7
 }
 
-pub fn attributes_500(v0: Uh50) -> String {
+pub fn attributes_515(v0: Uh51) -> String {
     case v0  {
-        Uh50Cons(v1, v2, v3) -> {
-            let v4 = attribute_501(v2, v1)
-            let v5 = attributes_500(v3)
+        Uh51Cons(v1, v2, v3) -> {
+            let v4 = attribute_516(v2, v1)
+            let v5 = attributes_515(v3)
             let v6 = { v4 } <> { v5 }
             v6
         }
-        Uh50Nil -> {
+        Uh51Nil -> {
             ""
         }
     }
 }
 
-pub fn element_499(v0: String, v1: Uh50, v2: Us106) -> Us106 {
+pub fn element_514(v0: String, v1: Uh51, v2: Us108) -> Us108 {
     let v3 = { "<" } <> { v0 }
-    let v4 = attributes_500(v1)
+    let v4 = attributes_515(v1)
     let v5 = { v3 } <> { v4 }
     let v6 = { v5 } <> { ">" }
-    let v7 = markup_text_502(v2)
+    let v7 = markup_text_517(v2)
     let v8 = { v6 } <> { v7 }
     let v9 = { v8 } <> { "</" }
     let v10 = { v9 } <> { v0 }
     let v11 = { v10 } <> { ">" }
-    Us106Markup(v11)
+    Us108Markup(v11)
 }
 
-pub fn anchor_498(v0: String, v1: Us106) -> Us106 {
-    let v5 = Uh50Cons("href", v0, Uh50Nil)
-    element_499("a", v5, v1)
+pub fn anchor_513(v0: String, v1: Us108) -> Us108 {
+    let v5 = Uh51Cons("href", v0, Uh51Nil)
+    element_514("a", v5, v1)
 }
 
-pub fn joined_508(v0: Us106, v1: Us106) -> Us106 {
-    let v2 = markup_text_502(v0)
-    let v3 = markup_text_502(v1)
+pub fn joined_523(v0: Us108, v1: Us108) -> Us108 {
+    let v2 = markup_text_517(v0)
+    let v3 = markup_text_517(v1)
     let v4 = { v2 } <> { v3 }
-    Us106Markup(v4)
+    Us108Markup(v4)
 }
 
-pub fn quoted_507(v0: String) -> Us106 {
+pub fn quoted_522(v0: String) -> Us108 {
     let v1 = "\""
-    let v2 = trusted_488(v1)
-    let v3 = escape_493(v0)
-    let v4 = joined_508(v2, v3)
-    let v5 = trusted_488(v1)
-    joined_508(v4, v5)
+    let v2 = trusted_503(v1)
+    let v3 = escape_508(v0)
+    let v4 = joined_523(v2, v3)
+    let v5 = trusted_503(v1)
+    joined_523(v4, v5)
 }
 
-pub fn image_506(v0: String, v1: String) -> Us106 {
-    let v3 = trusted_488("<img src=")
-    let v4 = quoted_507(v1)
-    let v5 = joined_508(v3, v4)
-    let v7 = trusted_488(" alt=")
-    let v8 = joined_508(v5, v7)
-    let v9 = quoted_507(v0)
-    let v10 = joined_508(v8, v9)
-    let v12 = trusted_488(">")
-    joined_508(v10, v12)
+pub fn image_521(v0: String, v1: String) -> Us108 {
+    let v3 = trusted_503("<img src=")
+    let v4 = quoted_522(v1)
+    let v5 = joined_523(v3, v4)
+    let v7 = trusted_503(" alt=")
+    let v8 = joined_523(v5, v7)
+    let v9 = quoted_522(v0)
+    let v10 = joined_523(v8, v9)
+    let v12 = trusted_503(">")
+    joined_523(v10, v12)
 }
 
-pub fn badge_510(v0: String, v1: String, v2: String) -> Us106 {
-    let v3 = image_506(v2, v1)
-    anchor_498(v0, v3)
+pub fn badge_525(v0: String, v1: String, v2: String) -> Us108 {
+    let v3 = image_521(v2, v1)
+    anchor_513(v0, v3)
 }
 
-pub fn wrap_504(v0: String, v1: Us106) -> Us106 {
-    element_499(v0, Uh50Nil, v1)
+pub fn wrap_519(v0: String, v1: Us108) -> Us108 {
+    element_514(v0, Uh51Nil, v1)
 }
 
-pub fn code_of_503(v0: String) -> Us106 {
-    let v2 = escape_493(v0)
-    wrap_504("code", v2)
+pub fn code_of_518(v0: String) -> Us108 {
+    let v2 = escape_508(v0)
+    wrap_519("code", v2)
 }
 
-pub fn linked_492(v0: String, v1: String) -> Us106 {
-    let v2 = escape_493(v0)
-    anchor_498(v1, v2)
+pub fn linked_507(v0: String, v1: String) -> Us108 {
+    let v2 = escape_508(v0)
+    anchor_513(v1, v2)
 }
 
-pub fn link_html_509(v0: String, v1: String) -> Us106 {
-    linked_492(v1, v0)
+pub fn link_html_524(v0: String, v1: String) -> Us108 {
+    linked_507(v1, v0)
 }
 
-pub fn pic_505(v0: String, v1: String) -> Us106 {
-    image_506(v1, v0)
+pub fn pic_520(v0: String, v1: String) -> Us108 {
+    image_521(v1, v0)
 }
 
-pub fn strong_511(v0: Us106) -> Us106 {
-    wrap_504("strong", v0)
+pub fn strong_526(v0: Us108) -> Us108 {
+    wrap_519("strong", v0)
 }
 
-pub fn inline_by_491(v0: fn(Uh45) -> Us106, v1: Uh44) -> Us106 {
+pub fn inline_by_506(v0: fn(Uh46) -> Us108, v1: Uh45) -> Us108 {
     case v1  {
-        Uh44AutoLink(v15) -> linked_492(v15, v15)
-        Uh44Code(v4) -> code_of_503(v4)
-        Uh44Image(v12, v13) -> pic_505(v13, v12)
-        Uh44Link(v9, v10) -> link_html_509(v10, v9)
-        Uh44LinkedImage(v17, v18, v19) -> badge_510(v19, v18, v17)
-        Uh44Strong(v6) -> {
+        Uh45AutoLink(v15) -> linked_507(v15, v15)
+        Uh45Code(v4) -> code_of_518(v4)
+        Uh45Image(v12, v13) -> pic_520(v13, v12)
+        Uh45Link(v9, v10) -> link_html_524(v10, v9)
+        Uh45LinkedImage(v17, v18, v19) -> badge_525(v19, v18, v17)
+        Uh45Strong(v6) -> {
             let v7 = v0(v6)
-            strong_511(v7)
+            strong_526(v7)
         }
-        Uh44Text(v2) -> escape_493(v2)
+        Uh45Text(v2) -> escape_508(v2)
     }
 }
 
-pub fn inlines_html_490(v0: Uh45) -> Us106 {
-    case v0  {
-        Uh45Cons(v1, v2) -> {
-            let v3 = closure152(Nil)
-            let v4 = inline_by_491(v3, v1)
-            let v5 = inlines_html_490(v2)
-            joined_508(v4, v5)
-        }
-        Uh45Nil -> {
-            trusted_488("")
-        }
-    }
-}
-
-pub fn closure152(capt: Nil) -> fn(Uh45) -> Us106 {
-    fn (v0) {
-        inlines_html_490(v0)
-    }
-}
-
-pub fn items_html_489(v0: Uh46) -> Us106 {
+pub fn inlines_html_505(v0: Uh46) -> Us108 {
     case v0  {
         Uh46Cons(v1, v2) -> {
-            let v4 = trusted_488("<li>")
-            let v5 = inlines_html_490(v1)
-            let v6 = joined_508(v4, v5)
-            let v8 = trusted_488("</li>\n")
-            let v9 = joined_508(v6, v8)
-            let v10 = items_html_489(v2)
-            joined_508(v9, v10)
+            let v3 = closure152(Nil)
+            let v4 = inline_by_506(v3, v1)
+            let v5 = inlines_html_505(v2)
+            joined_523(v4, v5)
         }
         Uh46Nil -> {
-            trusted_488("")
+            trusted_503("")
         }
     }
 }
 
-pub fn bullets_html_487(v0: Uh46) -> Us106 {
-    let v2 = trusted_488("<ul>\n")
-    let v3 = items_html_489(v0)
-    let v4 = joined_508(v2, v3)
-    let v6 = trusted_488("</ul>\n")
-    joined_508(v4, v6)
+pub fn closure152(capt: Nil) -> fn(Uh46) -> Us108 {
+    fn (v0) {
+        inlines_html_505(v0)
+    }
 }
 
-pub fn code_open_513(v0: String) -> Us106 {
+pub fn items_html_504(v0: Uh47) -> Us108 {
+    case v0  {
+        Uh47Cons(v1, v2) -> {
+            let v4 = trusted_503("<li>")
+            let v5 = inlines_html_505(v1)
+            let v6 = joined_523(v4, v5)
+            let v8 = trusted_503("</li>\n")
+            let v9 = joined_523(v6, v8)
+            let v10 = items_html_504(v2)
+            joined_523(v9, v10)
+        }
+        Uh47Nil -> {
+            trusted_503("")
+        }
+    }
+}
+
+pub fn bullets_html_502(v0: Uh47) -> Us108 {
+    let v2 = trusted_503("<ul>\n")
+    let v3 = items_html_504(v0)
+    let v4 = joined_523(v2, v3)
+    let v6 = trusted_503("</ul>\n")
+    joined_523(v4, v6)
+}
+
+pub fn code_open_528(v0: String) -> Us108 {
     let v1 = v0 == ""
     case v1 {
         True -> {
-            trusted_488("<pre><code>")
+            trusted_503("<pre><code>")
         }
         False -> {
-            let v5 = trusted_488("<pre><code class=\"language-")
-            let v6 = escape_493(v0)
-            let v7 = joined_508(v5, v6)
-            let v9 = trusted_488("\">")
-            joined_508(v7, v9)
+            let v5 = trusted_503("<pre><code class=\"language-")
+            let v6 = escape_508(v0)
+            let v7 = joined_523(v5, v6)
+            let v9 = trusted_503("\">")
+            joined_523(v7, v9)
         }
     }
 }
 
-pub fn code_html_514(v0: Uh3) -> Us106 {
+pub fn code_html_529(v0: Uh3) -> Us108 {
     case v0  {
         Uh3Cons(v1, v2) -> {
-            let v3 = escape_493(v1)
-            let v5 = trusted_488("\n")
-            let v6 = joined_508(v3, v5)
-            let v7 = code_html_514(v2)
-            joined_508(v6, v7)
+            let v3 = escape_508(v1)
+            let v5 = trusted_503("\n")
+            let v6 = joined_523(v3, v5)
+            let v7 = code_html_529(v2)
+            joined_523(v6, v7)
         }
         Uh3Nil -> {
-            trusted_488("")
+            trusted_503("")
         }
     }
 }
 
-pub fn pre_html_512(v0: String, v1: Uh3) -> Us106 {
-    let v2 = code_open_513(v0)
-    let v3 = code_html_514(v1)
-    let v4 = joined_508(v2, v3)
-    let v6 = trusted_488("</code></pre>\n")
-    joined_508(v4, v6)
+pub fn pre_html_527(v0: String, v1: Uh3) -> Us108 {
+    let v2 = code_open_528(v0)
+    let v3 = code_html_529(v1)
+    let v4 = joined_523(v2, v3)
+    let v6 = trusted_503("</code></pre>\n")
+    joined_523(v4, v6)
 }
 
-pub fn level_tag_516(v0: Us103) -> String {
+pub fn level_tag_531(v0: Us105) -> String {
     let v7 = spiral_array_from_list([ "H1", "H2", "H3", "H4", "H5", "H6" ])
-    let v8 = case v0 { Us103H1 -> 0 Us103H2 -> 1 Us103H3 -> 2 Us103H4 -> 3 Us103H5 -> 4 Us103H6 -> 5 }
+    let v8 = case v0 { Us105H1 -> 0 Us105H2 -> 1 Us105H3 -> 2 Us105H4 -> 3 Us105H5 -> 4 Us105H6 -> 5 }
     let v9 = spiral_array_get(v7, v8)
     v9 |> string.lowercase
 }
 
-pub fn heading_html_515(v0: Uh45, v1: Us103) -> Us106 {
-    let v2 = level_tag_516(v1)
-    let v3 = inlines_html_490(v0)
-    let v4 = wrap_504(v2, v3)
-    let v6 = trusted_488("\n")
-    joined_508(v4, v6)
+pub fn heading_html_530(v0: Uh46, v1: Us105) -> Us108 {
+    let v2 = level_tag_531(v1)
+    let v3 = inlines_html_505(v0)
+    let v4 = wrap_519(v2, v3)
+    let v6 = trusted_503("\n")
+    joined_523(v4, v6)
 }
 
-pub fn digit_520(v0: Int) -> String {
+pub fn digit_535(v0: Int) -> String {
     let v1 = spiral_wrap_signed(v0, 32)
     let v3 = spiral_wrap_signed(v1 + 1, 32)
-    run_of_495("0123456789", v1, v3)
+    run_of_510("0123456789", v1, v3)
 }
 
-pub fn show_i64_519(v0: Int) -> String {
+pub fn show_i64_534(v0: Int) -> String {
     let v1 = v0 < 10
     case v1 {
-        True -> digit_520(v0)
+        True -> digit_535(v0)
         False -> {
             let v3 = v0 / 10
-            let v4 = show_i64_519(v3)
+            let v4 = show_i64_534(v3)
             let v5 = v0 % 10
-            let v6 = digit_520(v5)
+            let v6 = digit_535(v5)
             let v7 = { v4 } <> { v6 }
             v7
         }
     }
 }
 
-pub fn ordered_open_518(v0: Int) -> String {
+pub fn ordered_open_533(v0: Int) -> String {
     let v1 = v0 == 1
     case v1 {
         True -> {
             "<ol>\n"
         }
         False -> {
-            let v3 = show_i64_519(v0)
+            let v3 = show_i64_534(v0)
             let v4 = { "<ol start=\"" } <> { v3 }
             let v5 = { v4 } <> { "\">\n" }
             v5
@@ -770,174 +788,139 @@ pub fn ordered_open_518(v0: Int) -> String {
     }
 }
 
-pub fn numbered_html_517(v0: Uh46, v1: Int) -> Us106 {
-    let v2 = ordered_open_518(v1)
-    let v3 = trusted_488(v2)
-    let v4 = items_html_489(v0)
-    let v5 = joined_508(v3, v4)
-    let v7 = trusted_488("</ol>\n")
-    joined_508(v5, v7)
+pub fn numbered_html_532(v0: Uh47, v1: Int) -> Us108 {
+    let v2 = ordered_open_533(v1)
+    let v3 = trusted_503(v2)
+    let v4 = items_html_504(v0)
+    let v5 = joined_523(v3, v4)
+    let v7 = trusted_503("</ol>\n")
+    joined_523(v5, v7)
 }
 
-pub fn para_html_521(v0: Uh45) -> Us106 {
-    let v2 = trusted_488("<p>")
-    let v3 = inlines_html_490(v0)
-    let v4 = joined_508(v2, v3)
-    let v6 = trusted_488("</p>\n")
-    joined_508(v4, v6)
+pub fn para_html_536(v0: Uh46) -> Us108 {
+    let v2 = trusted_503("<p>")
+    let v3 = inlines_html_505(v0)
+    let v4 = joined_523(v2, v3)
+    let v6 = trusted_503("</p>\n")
+    joined_523(v4, v6)
 }
 
-pub fn hr_522() -> Us106 {
-    trusted_488("<hr>\n")
+pub fn hr_537() -> Us108 {
+    trusted_503("<hr>\n")
 }
 
-pub fn align_head_527(v0: Uh47) -> #(Us105, Uh47) {
+pub fn align_head_542(v0: Uh48) -> #(Us107, Uh48) {
     case v0  {
-        Uh47Cons(v1, v2) -> #(v1, v2)
-        Uh47Nil -> {
-            #(Us105AlignNone, Uh47Nil)
+        Uh48Cons(v1, v2) -> #(v1, v2)
+        Uh48Nil -> {
+            #(Us107AlignNone, Uh48Nil)
         }
     }
 }
 
-pub fn align_attr_529(v0: Us105) -> String {
+pub fn align_attr_544(v0: Us107) -> String {
     case v0  {
-        Us105AlignCenter -> {
+        Us107AlignCenter -> {
             " style=\"text-align: center\""
         }
-        Us105AlignLeft -> {
+        Us107AlignLeft -> {
             " style=\"text-align: left\""
         }
-        Us105AlignNone -> {
+        Us107AlignNone -> {
             ""
         }
-        Us105AlignRight -> {
+        Us107AlignRight -> {
             " style=\"text-align: right\""
         }
     }
 }
 
-pub fn cell_html_528(v0: String, v1: Us105, v2: Uh45) -> Us106 {
+pub fn cell_html_543(v0: String, v1: Us107, v2: Uh46) -> Us108 {
     let v3 = { "<" } <> { v0 }
-    let v4 = align_attr_529(v1)
+    let v4 = align_attr_544(v1)
     let v5 = { v3 } <> { v4 }
     let v6 = { v5 } <> { ">" }
-    let v7 = trusted_488(v6)
-    let v8 = inlines_html_490(v2)
-    let v9 = joined_508(v7, v8)
+    let v7 = trusted_503(v6)
+    let v8 = inlines_html_505(v2)
+    let v9 = joined_523(v7, v8)
     let v10 = { "</" } <> { v0 }
     let v11 = { v10 } <> { ">" }
-    let v12 = trusted_488(v11)
-    joined_508(v9, v12)
+    let v12 = trusted_503(v11)
+    joined_523(v9, v12)
 }
 
-pub fn cells_html_526(v0: String, v1: Uh47, v2: Uh46) -> Us106 {
+pub fn cells_html_541(v0: String, v1: Uh48, v2: Uh47) -> Us108 {
     case v2  {
-        Uh46Cons(v5, v6) -> {
-            let #(v7, v8) = align_head_527(v1)
-            let v9 = cell_html_528(v0, v7, v5)
-            let v10 = cells_html_526(v0, v8, v6)
-            joined_508(v9, v10)
+        Uh47Cons(v5, v6) -> {
+            let #(v7, v8) = align_head_542(v1)
+            let v9 = cell_html_543(v0, v7, v5)
+            let v10 = cells_html_541(v0, v8, v6)
+            joined_523(v9, v10)
         }
-        Uh46Nil -> {
-            trusted_488("")
+        Uh47Nil -> {
+            trusted_503("")
         }
     }
 }
 
-pub fn row_html_525(v0: String, v1: Uh47, v2: Uh46) -> Us106 {
-    let v4 = trusted_488("<tr>")
-    let v5 = cells_html_526(v0, v1, v2)
-    let v6 = joined_508(v4, v5)
-    let v8 = trusted_488("</tr>\n")
-    joined_508(v6, v8)
+pub fn row_html_540(v0: String, v1: Uh48, v2: Uh47) -> Us108 {
+    let v4 = trusted_503("<tr>")
+    let v5 = cells_html_541(v0, v1, v2)
+    let v6 = joined_523(v4, v5)
+    let v8 = trusted_503("</tr>\n")
+    joined_523(v6, v8)
 }
 
-pub fn rows_html_530(v0: Uh47, v1: Uh48) -> Us106 {
+pub fn rows_html_545(v0: Uh48, v1: Uh49) -> Us108 {
     case v1  {
-        Uh48Cons(v2, v3) -> {
-            let v5 = row_html_525("td", v0, v2)
-            let v6 = rows_html_530(v0, v3)
-            joined_508(v5, v6)
-        }
-        Uh48Nil -> {
-            trusted_488("")
-        }
-    }
-}
-
-pub fn table_html_524(v0: Uh47, v1: Uh46, v2: Uh48) -> Us106 {
-    let v4 = trusted_488("<table>\n<thead>\n")
-    let v6 = row_html_525("th", v0, v1)
-    let v7 = joined_508(v4, v6)
-    let v9 = trusted_488("</thead>\n<tbody>\n")
-    let v10 = joined_508(v7, v9)
-    let v11 = rows_html_530(v0, v2)
-    let v12 = joined_508(v10, v11)
-    let v14 = trusted_488("</tbody>\n</table>\n")
-    joined_508(v12, v14)
-}
-
-pub fn table_of_523(v0: Uh48, v1: Uh46, v2: Uh47) -> Us106 {
-    table_html_524(v2, v1, v0)
-}
-
-pub fn block_html_486(v0: Us104) -> Us106 {
-    case v0  {
-        Us104Bullets(v6) -> bullets_html_487(v6)
-        Us104CodeBlock(v11, v12) -> pre_html_512(v11, v12)
-        Us104Heading(v1, v2) -> heading_html_515(v2, v1)
-        Us104Numbered(v8, v9) -> numbered_html_517(v9, v8)
-        Us104Paragraph(v4) -> para_html_521(v4)
-        Us104Rule -> hr_522()
-        Us104Table(v15, v16, v17) -> table_of_523(v17, v16, v15)
-    }
-}
-
-pub fn blocks_html_485(v0: Uh49) -> Us106 {
-    case v0  {
-        Uh49Cons(v1, v2) -> {
-            let v3 = block_html_486(v1)
-            let v4 = blocks_html_485(v2)
-            joined_508(v3, v4)
+        Uh49Cons(v2, v3) -> {
+            let v5 = row_html_540("td", v0, v2)
+            let v6 = rows_html_545(v0, v3)
+            joined_523(v5, v6)
         }
         Uh49Nil -> {
-            trusted_488("")
+            trusted_503("")
         }
     }
 }
 
-pub fn method532(v0: Uh43, v1: Uh51) -> Uh51 {
+pub fn table_html_539(v0: Uh48, v1: Uh47, v2: Uh49) -> Us108 {
+    let v4 = trusted_503("<table>\n<thead>\n")
+    let v6 = row_html_540("th", v0, v1)
+    let v7 = joined_523(v4, v6)
+    let v9 = trusted_503("</thead>\n<tbody>\n")
+    let v10 = joined_523(v7, v9)
+    let v11 = rows_html_545(v0, v2)
+    let v12 = joined_523(v10, v11)
+    let v14 = trusted_503("</tbody>\n</table>\n")
+    joined_523(v12, v14)
+}
+
+pub fn table_of_538(v0: Uh49, v1: Uh47, v2: Uh48) -> Us108 {
+    table_html_539(v2, v1, v0)
+}
+
+pub fn block_html_501(v0: Us106) -> Us108 {
     case v0  {
-        Uh43Cons(v2, v3, v4, v5) -> {
-            let v6 = method532(v5, v1)
-            let v7 = v3 == "video"
-            let v43 =
-                case v7 {
-                    True -> {
-                        let v8 = { "/media/" } <> { v2 }
-                        let v13 = ""
-                        let v21 = Uh50Cons("src", v8, Uh50Nil)
-                        let v22 = Uh50Cons("controls", v13, v21)
-                        let v23 = Uh50Cons("preload", "metadata", v22)
-                        let v24 = Uh50Cons("playsinline", v13, v23)
-                        let v25 = Uh50Cons("loop", v13, v24)
-                        let v26 = Uh50Cons("muted", v13, v25)
-                        let v27 = Uh50Cons("class", "vid", v26)
-                        let v28 = trusted_488(v13)
-                        element_499("video", v27, v28)
-                    }
-                    False -> {
-                        let v31 = { "/media/" } <> { v2 }
-                        let v37 = Uh50Cons("alt", v4, Uh50Nil)
-                        let v38 = Uh50Cons("src", v31, v37)
-                        let v39 = Uh50Cons("loading", "lazy", v38)
-                        let v41 = trusted_488("")
-                        element_499("img", v39, v41)
-                    }
-                }
-            Uh51Cons(v43, v6)
+        Us106Bullets(v6) -> bullets_html_502(v6)
+        Us106CodeBlock(v11, v12) -> pre_html_527(v11, v12)
+        Us106Heading(v1, v2) -> heading_html_530(v2, v1)
+        Us106Numbered(v8, v9) -> numbered_html_532(v9, v8)
+        Us106Paragraph(v4) -> para_html_536(v4)
+        Us106Rule -> hr_537()
+        Us106Table(v15, v16, v17) -> table_of_538(v17, v16, v15)
+    }
+}
+
+pub fn blocks_html_500(v0: Uh50) -> Us108 {
+    case v0  {
+        Uh50Cons(v1, v2) -> {
+            let v3 = block_html_501(v1)
+            let v4 = blocks_html_500(v2)
+            joined_523(v3, v4)
         }
-        Uh43Nil -> v1
+        Uh50Nil -> {
+            trusted_503("")
+        }
     }
 }

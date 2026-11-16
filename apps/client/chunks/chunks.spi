@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# chunks static =
     :< testing
 

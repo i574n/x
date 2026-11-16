@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# chain static =
     :< testing
 
@@ -110,5 +110,5 @@
         ? code = 0i32 ?> chain_reply bundle |: code, "", failure
 
 := main () : i32 =
-    export "xc_chain" ((\ x => chains x) : ask -> pages_reply)
+    export "xc_chain" chains
     0i32

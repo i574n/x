@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# fetch static =
     :< testing
 
@@ -129,5 +129,5 @@
     fetched base bearer lines { max_results filters = fetch_filters start_time end_time nr np; depth hints }
 
 := main () : i32 =
-    export "xc_fetch" ((\ x => fetched_of x) : fetch_args -> fetch_reply)
+    export "xc_fetch" fetched_of
     0i32

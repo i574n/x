@@ -107,7 +107,7 @@ pub type Us8 {
 
 pub type Us10 {
     Us10PlainRow(f0i0 : Us5)
-    Us10TallyRow(f1i0 : Us7)
+    Us10CountRow(f1i0 : Us7)
 }
 
 pub type Us9 {
@@ -740,76 +740,76 @@ pub type Uh38 {
 }
 
 pub type Us99 {
-    Us99Some(f0i0 : Int, f0i1 : String, f0i2 : Dynamic)
-    Us99None
-}
-
-pub type Uh40 {
-    Uh40ShownPost(Dynamic)
+    Us99Byte(f0i0 : Int)
+    Us99Point(f1i0 : Int)
 }
 
 pub type Uh39 {
     Uh39Nil
-    Uh39Cons(String, Uh40, Uh39)
+    Uh39Cons(Us99, Uh39)
 }
 
 pub type Us100 {
-    Us100Some(f0i0 : String, f0i1 : Uh40)
-    Us100None
-}
-
-pub type Us101 {
-    Us101Quoted
-    Us101RepliedTo
-    Us101Reposted
-}
-
-pub type Uh42 {
-    Uh42Nil
-    Uh42Cons(Us101, String, Uh42)
-}
-
-pub type Heap0 { Heap0(l0 : String, l1 : String, l2 : String, l3 : String, l4 : String, l5 : String, l6 : String, l7 : Uh3, l8 : Uh42) }
-
-pub type Us102 {
-    Us102Original
-    Us102ReplyTo(f1i0 : String)
-    Us102RepostOf(f2i0 : String)
-    Us102QuoteOf(f3i0 : String, f3i1 : String)
-}
-
-pub type Uh43 {
-    Uh43Nil
-    Uh43Cons(String, String, String, Uh43)
+    Us100Quoted
+    Us100RepliedTo
+    Us100Reposted
 }
 
 pub type Uh41 {
     Uh41Nil
-    Uh41Cons(Heap0, Us102, Uh43, Uh43, Int, Int, String, Uh41)
+    Uh41Cons(Us100, String, Uh41)
+}
+
+pub type Heap0 { Heap0(l0 : String, l1 : String, l2 : String, l3 : String, l4 : String, l5 : String, l6 : String, l7 : Uh3, l8 : Uh41) }
+
+pub type Us101 {
+    Us101Original
+    Us101ReplyTo(f1i0 : String)
+    Us101RepostOf(f2i0 : String)
+    Us101QuoteOf(f3i0 : String, f3i1 : String)
+}
+
+pub type Uh42 {
+    Uh42Nil
+    Uh42Cons(String, String, String, Uh42)
+}
+
+pub type Uh40 {
+    Uh40Nil
+    Uh40Cons(Heap0, Us101, Uh42, Uh42, Int, Int, String, Uh40)
+}
+
+pub type Us102 {
+    Us102Some(f0i0 : String, f0i1 : Dynamic, f0i2 : Uh36)
+    Us102None
 }
 
 pub type Us103 {
-    Us103H1
-    Us103H2
-    Us103H3
-    Us103H4
-    Us103H5
-    Us103H6
-}
-
-pub type Uh45 {
-    Uh45Nil
-    Uh45Cons(Uh44, Uh45)
+    Us103Some(f0i0 : Int, f0i1 : String, f0i2 : Dynamic)
+    Us103None
 }
 
 pub type Uh44 {
-    Uh44Text(String)
-    Uh44Code(String)
-    Uh44Strong(Uh45)
-    Uh44Link(String, String)
-    Uh44Image(String, String)
-    Uh44AutoLink(String)
-    Uh44LinkedImage(String, String, String)
+    Uh44ShownPost(Dynamic)
+}
+
+pub type Uh43 {
+    Uh43Nil
+    Uh43Cons(String, Uh44, Uh43)
+}
+
+pub type Us104 {
+    Us104Some(f0i0 : String, f0i1 : Uh44)
+    Us104None
+}
+
+pub type Us105 {
+    Us105H1
+    Us105H2
+    Us105H3
+    Us105H4
+    Us105H5
+    Us105H6
 }
 
 pub type Uh46 {
@@ -817,107 +817,122 @@ pub type Uh46 {
     Uh46Cons(Uh45, Uh46)
 }
 
-pub type Us105 {
-    Us105AlignNone
-    Us105AlignLeft
-    Us105AlignCenter
-    Us105AlignRight
+pub type Uh45 {
+    Uh45Text(String)
+    Uh45Code(String)
+    Uh45Strong(Uh46)
+    Uh45Link(String, String)
+    Uh45Image(String, String)
+    Uh45AutoLink(String)
+    Uh45LinkedImage(String, String, String)
 }
 
 pub type Uh47 {
     Uh47Nil
-    Uh47Cons(Us105, Uh47)
+    Uh47Cons(Uh46, Uh47)
+}
+
+pub type Us107 {
+    Us107AlignNone
+    Us107AlignLeft
+    Us107AlignCenter
+    Us107AlignRight
 }
 
 pub type Uh48 {
     Uh48Nil
-    Uh48Cons(Uh46, Uh48)
-}
-
-pub type Us104 {
-    Us104Heading(f0i0 : Us103, f0i1 : Uh45)
-    Us104Paragraph(f1i0 : Uh45)
-    Us104Bullets(f2i0 : Uh46)
-    Us104Numbered(f3i0 : Int, f3i1 : Uh46)
-    Us104CodeBlock(f4i0 : String, f4i1 : Uh3)
-    Us104Rule
-    Us104Table(f6i0 : Uh47, f6i1 : Uh46, f6i2 : Uh48)
+    Uh48Cons(Us107, Uh48)
 }
 
 pub type Uh49 {
     Uh49Nil
-    Uh49Cons(Us104, Uh49)
+    Uh49Cons(Uh47, Uh49)
 }
 
 pub type Us106 {
-    Us106Markup(f0i0 : String)
+    Us106Heading(f0i0 : Us105, f0i1 : Uh46)
+    Us106Paragraph(f1i0 : Uh46)
+    Us106Bullets(f2i0 : Uh47)
+    Us106Numbered(f3i0 : Int, f3i1 : Uh47)
+    Us106CodeBlock(f4i0 : String, f4i1 : Uh3)
+    Us106Rule
+    Us106Table(f6i0 : Uh48, f6i1 : Uh47, f6i2 : Uh49)
 }
 
 pub type Uh50 {
     Uh50Nil
-    Uh50Cons(String, String, Uh50)
+    Uh50Cons(Us106, Uh50)
+}
+
+pub type Us108 {
+    Us108Markup(f0i0 : String)
 }
 
 pub type Uh51 {
     Uh51Nil
-    Uh51Cons(Us106, Uh51)
-}
-
-pub type Us107 {
-    Us107Some(f0i0 : Int, f0i1 : Int)
-    Us107None
-}
-
-pub type Us108 {
-    Us108Some(f0i0 : Dynamic)
-    Us108None
-}
-
-pub type Us109 {
-    Us109AppBearer
-}
-
-pub type Us110 {
-    Us110UsersBy
-    Us110UsersByIds
-    Us110Following(f2i0 : Dynamic)
-    Us110Timeline(f3i0 : Dynamic)
-    Us110Lookup
-    Us110Single(f5i0 : String)
-    Us110SearchRecent
-    Us110SearchAll
-    Us110Elsewhere
-}
-
-pub type Us111 {
-    Us111Ok(f0i0 : Dynamic)
-    Us111Error
+    Uh51Cons(String, String, Uh51)
 }
 
 pub type Uh52 {
     Uh52Nil
-    Uh52Cons(Int, String, Uh52)
+    Uh52Cons(Us108, Uh52)
+}
+
+pub type Us109 {
+    Us109Some(f0i0 : Int, f0i1 : Int)
+    Us109None
+}
+
+pub type Us110 {
+    Us110Some(f0i0 : Dynamic)
+    Us110None
+}
+
+pub type Us111 {
+    Us111AppBearer
 }
 
 pub type Us112 {
-    Us112UserBearer
-    Us112OAuth1User
+    Us112UsersBy
+    Us112UsersByIds
+    Us112Following(f2i0 : Dynamic)
+    Us112Timeline(f3i0 : Dynamic)
+    Us112Lookup
+    Us112Single(f5i0 : String)
+    Us112SearchRecent
+    Us112SearchAll
+    Us112Elsewhere
 }
 
 pub type Us113 {
-    Us113ClientBasic
+    Us113Ok(f0i0 : Dynamic)
+    Us113Error
+}
+
+pub type Uh53 {
+    Uh53Nil
+    Uh53Cons(Int, String, Uh53)
 }
 
 pub type Us114 {
-    Us114Unauthenticated
+    Us114UserBearer
+    Us114OAuth1User
 }
 
 pub type Us115 {
-    Us115Ok(f0i0 : Dynamic)
-    Us115Error(f1i0 : Us73)
+    Us115ClientBasic
 }
 
 pub type Us116 {
-    Us116Ok(f0i0 : String, f0i1 : String, f0i2 : String, f0i3 : dict.Dict(String, Dynamic), f0i4 : dict.Dict(String, Dynamic), f0i5 : Int, f0i6 : dict.Dict(String, Dynamic), f0i7 : String, f0i8 : Dynamic, f0i9 : Uh3, f0i10 : Dynamic, f0i11 : dict.Dict(String, Nil), f0i12 : Int, f0i13 : Uh36, f0i14 : String, f0i15 : String)
-    Us116Error(f1i0 : String)
+    Us116Unauthenticated
+}
+
+pub type Us117 {
+    Us117Ok(f0i0 : Dynamic)
+    Us117Error(f1i0 : Us73)
+}
+
+pub type Us118 {
+    Us118Ok(f0i0 : String, f0i1 : String, f0i2 : String, f0i3 : dict.Dict(String, Dynamic), f0i4 : dict.Dict(String, Dynamic), f0i5 : Int, f0i6 : dict.Dict(String, Dynamic), f0i7 : String, f0i8 : Dynamic, f0i9 : Uh3, f0i10 : Dynamic, f0i11 : dict.Dict(String, Nil), f0i12 : Int, f0i13 : Uh36, f0i14 : String, f0i15 : String)
+    Us118Error(f1i0 : String)
 }

@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# write static =
     :< testing
 
@@ -271,5 +271,5 @@
     (sm'::ends_with "same --resume command" (resumed_text id), sm'::contains "continue" plain) |> _assert_eq (!+, !-)
 
 := main () : i32 =
-    export "xc_write" ((\ x => written x) : write_args -> i32 * string)
+    export "xc_write" written
     0i32

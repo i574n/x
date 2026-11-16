@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# xc static =
     :< testing
 
@@ -45,29 +45,29 @@
     := kind, payload, _, _, _, _, _, _, _, _, _, _, _, _, _ = w
     { kind; payload; selection = selection_of w; window = window_fields_of w }
 
-:= wire_args () : parsed_wire = $'xc_args::xc_parse_os_args()'
+:= wire_args () : parsed_wire = args.parsed_tuple ()
 
 := parsed_args () : command_fields = parsed_of (wire_args ())
 
-:= usage () : string = $'xc_args::xc_usage()'
+:= usage () : string = args.usage_text ()
 
-:= fresh_nonce () : string = $'xc_net::xc_fresh_nonce()'
+:= fresh_nonce () : string = net.nonce_now ()
 
-:= unix_seconds () : string = $'xc_net::xc_unix_seconds()'
+:= unix_seconds () : string = net.seconds_now ()
 
 :== site = { base : string; bearer : string }
 
 := users_named (s : site) (hs : string) : i32 * string * string * string =
     := { base bearer } = s
-    $'xc_users::xc_users_named(&*!base, &*!bearer, &*!hs)'
+    users.named_of (base, bearer, hs)
 
 := users_followed (s : site) (id : string) (cap : i32) : i32 * string * string =
     := { base bearer } = s
-    $'xc_users::xc_users_followed(&*!base, &*!bearer, &*!id, !cap)'
+    users.followed_of (base, bearer, id, cap)
 
 := users_by_ids (s : site) (ids : string) : i32 * string * string =
     := { base bearer } = s
-    $'xc_users::xc_users_by_ids(&*!base, &*!bearer, &*!ids)'
+    users.by_ids_of (base, bearer, ids)
 
 :== window = { max_results : i32; since : string; until : string; nr : bool; np : bool; depth : i32; hints : bool }
 
@@ -80,7 +80,7 @@
 := fetch (s : site) (lines : string) (w : window) : fetch_reply =
     := { base bearer } = s
     := { max_results since until nr np depth hints } = w
-    $'xc_fetch::xc_fetch(&*!base, &*!bearer, &*!lines, !max_results, &*!since, &*!until, !nr, !np, !depth, !hints)'
+    fetch.fetched_of (base, bearer, lines, max_results, since, until, nr, np, depth, hints)
 
 := fetch_notes (r : fetch_reply) : string =
     := _, notes, _, _, _, _ = r
@@ -92,7 +92,7 @@
     := { base bearer } = s
     := _, _, _, ids, authors, named = r
     := { depth hints } = w
-    $'xc_refs::xc_refs(&*!base, &*!bearer, &*!ids, &*!authors, &*!named, !depth, !hints)'
+    refs.refs_of (base, bearer, ids, authors, named, depth, hints)
 
 :== keys =
     {
@@ -111,15 +111,15 @@
 := remote_write (k : keys) (o : order) : i32 * string =
     := ck, cs, t, ts, token = key_parts k
     := { base nonce stamp kind payload site } = o
-    $'xc_write::xc_write(&*!base, &*!token, &*!ck, &*!cs, &*!t, &*!ts, &*!nonce, &*!stamp, !kind, &*!payload, &*!site)'
+    write.written (base, token, ck, cs, t, ts, nonce, stamp, kind, payload, site)
 
-:= digest (bundle : string) : string = $'xc_digest::xc_digest(&*!bundle)'
+:= digest (bundle : string) : string = post_digest.digested bundle
 
 := text_view (text : string) (limit : i32) (per_author : i32) (depth : i32) (hints : bool) : string * i32 =
-    $'xc_view::xc_view(&*!text, !limit, !per_author, !depth, !hints)'
+    view.view_of (text, limit, per_author, depth, hints)
 
 := json_view (text : string) (limit : i32) (per_author : i32) (depth : i32) : string * i32 =
-    $'xc_jsonl::xc_jsonl(&*!text, !limit, !per_author, !depth)'
+    jsonl.jsonl_of (text, limit, per_author, depth)
 
 := view (text : string) (p : command_fields) : string * i32 =
     := { limit per_author } = p::selection
@@ -199,7 +199,7 @@
     write_error ("xc: " ++# message)
     4i32
 
-:= api_requests_so_far () : i32 = $'xc_net::xc_requests()'
+:= api_requests_so_far () : i32 = net.requests_made ()
 
 := requests_counted (n : i32) : string = sm'::obj_to_string n ++# (? n = 1i32 ?> " API request" |: " API requests")
 
@@ -224,7 +224,7 @@
 
 := posts_read_in (docs : string) : i32 =
     := bundle = "[" ++# docs ++# "]"
-    $'xc_api::xc_posts_read(&*!bundle)'
+    api.posts_read bundle
 
 := timeline_cost (docs : string) (shown : i32) : () =
     cost_noted (
@@ -314,10 +314,12 @@
     ?> no_user ()
     |: remote_write k (order_of kind payload) |> reported
 
+:= refresh_unit (x : string * string * string * string * string) : i32 * string = token.refreshed x
+
 := refresh (path : string) : i32 * string =
     := base, id, secret = base_url (), env_of "X_OAUTH2_CLIENT_ID", env_of "X_OAUTH2_CLIENT_SECRET"
     := token = env_of "X_OAUTH2_REFRESH_TOKEN"
-    $'xc_token::xc_refresh(&*!base, &*!id, &*!secret, &*!token, &*!path)'
+    refresh_unit (base, id, secret, token, path)
 
 := no_client () : i32 =
     write_error "xc: refresh needs X_OAUTH2_CLIENT_ID, X_OAUTH2_CLIENT_SECRET and X_OAUTH2_REFRESH_TOKEN"
@@ -339,9 +341,11 @@
 
 := thread_pages (s : site) (id : string) : i32 * string * string =
     := { base bearer } = s
-    $'xc_thread::xc_thread_pages(&*!base, &*!bearer, &*!id)'
+    thread.thread_pages_of (base, bearer, id)
 
-:= assembled (bundle : string) : i32 * string * string = $'xc_assemble::xc_assemble(&xc_locate::xc_locate(&*!bundle))'
+:= thread_ids_unit (x : string * string * string) : i32 * string * string = thread.thread_ids_of x
+
+:= assembled (bundle : string) : i32 * string * string = assemble.assembled_of (locate.located bundle)
 
 := thread (s : site) (id : string) : i32 * string * string =
     := code, bundle, failure = thread_pages s id
@@ -364,11 +368,11 @@
 
 := framed (text : string) : string =
     := name = platform_name ()
-    $'xc_frames::xc_frames(&*!name, &*!text)'
+    frames.frames_pair (name, text)
 
 := preview (text : string) : string =
     := site = platform_name ()
-    $'xc_preview::xc_preview(&*!site, &*!text)'
+    preview.preview_pair (site, text)
 
 :~ run_post_thread (dry : bool) (path : string) : i32 =
     ? not (is_file path)
@@ -385,14 +389,14 @@
 
 := run_preview_threads (payload : string) : i32 = split_on "\n" payload |> listm::fold previewed_into 0i32
 
-:= census_files (site : string) (payload : string) : string = $'xc_census::xc_census_files(&*!site, &*!payload)'
+:= census_files (site : string) (payload : string) : string = census.census_report (site, payload)
 
 := run_census (payload : string) : i32 =
     write_line (census_files (platform_name ()) payload)
     0i32
 
 := run_events (payload : string) : i32 =
-    write_line ($'xc_events::xc_events(&*!payload)' : string)
+    write_line (events.events_reply payload)
     0i32
 
 := run_post_or_events (kind : i32) (payload : string) : i32 =
@@ -400,7 +404,7 @@
 
 := thread_ids (s : site) (id : string) : i32 * string * string =
     := { base bearer } = s
-    $'xc_thread::xc_thread_ids(&*!base, &*!bearer, &*!id)'
+    thread_ids_unit (base, bearer, id)
 
 := deleted_from (r : i32 * string * string) : i32 =
     := code, ids, failure = r
@@ -412,7 +416,7 @@
 
 := thread_chain (s : site) (id : string) : i32 * string * string =
     := { base bearer } = s
-    $'xc_chain::xc_chain(&*!base, &*!bearer, &*!id)'
+    chain.chains (base, bearer, id)
 
 := resume_payload (planned : string) (found : string) : string =
     "{\"planned\":" ++# planned ++# ",\"found\":" ++# found ++# "}"

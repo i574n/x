@@ -1,5 +1,5 @@
-///- --package ..
-:# digest static =
+///- --package .
+:# post_digest static =
     :< testing
 
 :< sm'_operators
@@ -81,5 +81,5 @@
     digested bundle |> _assert_eq (quote_line "p" ++# "\n" ++# quote_line "r")
 
 := main () : i32 =
-    export "xc_digest" ((\ bundle => digested bundle) : string -> string)
+    export "xc_digest" digested
     0i32

@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# timeline static =
     :< testing
 

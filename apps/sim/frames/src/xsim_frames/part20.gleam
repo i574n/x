@@ -1,351 +1,24 @@
 import gleam/bit_array
 import gleam/erlang/atom
 import gleam/int
+import gleam/list
 import gleam/string
-import xsim_frames/types.{type Uh3, type Us87, type Us88, type Us91, type Us92, Uh29Nil, Uh3Cons, Uh3Nil, Us3None, Us3Some, Us56Error, Us56Ok, Us80Error, Us80Ok, Us87None, Us87Some, Us88Error, Us88Ok, Us89EventsCells, Us89EventsEdits, Us89EventsSeed, Us89EventsUsers, Us90None, Us90Some, Us91None, Us91Some, Us92Error, Us92Ok}
-import xsim_frames/part1.{count_of_text_10, erlang_term_apply, erlang_term_coerce, spiral_fs_coerce, spiral_fs_read_file, spiral_fs_write_file, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2, unicode_erlang_characters_to_binary}
-import xsim_frames/part12.{items_from_301}
-import xsim_frames/part16.{method370, method371}
-import xsim_frames/part18.{method396, method400, method401}
-import xsim_frames/part19.{closure111, method409, method410}
-import xsim_frames/part2.{delimited_21, method20, taken_31}
+import xsim_frames/types.{type Uh3, type Uh8, type Us79, type Us93, type Us94, Uh29Nil, Uh3Cons, Uh3Nil, Uh8Cons, Uh8Nil, Us56Error, Us56Ok, Us79OnBluesky, Us79OnMastodon, Us79OnX, Us80Error, Us80Ok, Us92Error, Us92Ok, Us93None, Us93Some, Us94Error, Us94Ok}
+import xsim_frames/part1.{erlang_term_apply, erlang_term_coerce, method4, spiral_fs_coerce, spiral_fs_read_file, spiral_fs_write_file, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2, unicode_erlang_characters_to_binary, unicode_erlang_nfc}
+import xsim_frames/part11.{items_from_300}
+import xsim_frames/part13.{closure94}
+import xsim_frames/part14.{defused_dots_by_310, defused_entities_331}
+import xsim_frames/part15.{method369, method370, split_cell_on_349}
+import xsim_frames/part17.{method395, method399, method400}
+import xsim_frames/part18.{method408, method409}
+import xsim_frames/part19.{closure117, closure119, flags_parsed_415}
+import xsim_frames/part2.{concat_balanced_22, delimited_21, method18, method20, taken_31}
 import xsim_frames/part5.{closure16}
-import xsim_frames/part8.{scenario_final_228, scenario_stream_227}
-import xsim_frames/part9.{method258, method259}
+import xsim_frames/part6.{blank_tail_length_162}
+import xsim_frames/part8.{world_files_145}
+import xsim_frames/part9.{method257, method258}
 
-pub fn closure115(capt: #(String, Int, Int, Int, Int, String, Int, Bool, String, String, String)) -> fn(String) -> Us88 {
-    fn (v11) {
-        let #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10) = capt
-        let v12 = v10 == "duplicates"
-        case v12 {
-            True -> {
-                let v13 = v11 == ""
-                let v17 =
-                    case v13 {
-                        True -> Uh3Nil
-                        False -> {
-                            split_list_2(".", v11)
-                        }
-                    }
-                let v54 =
-                    case v17  {
-                        Uh3Cons(v18, v19) -> {
-                            case v19  {
-                                Uh3Cons(v27, v28) -> {
-                                    case v28  {
-                                        Uh3Nil -> {
-                                            let v29 = v18 == ""
-                                            let v31 =
-                                                case v29 {
-                                                    True -> {
-                                                        "0"
-                                                    }
-                                                    False -> v18
-                                                }
-                                            let v32 = count_of_text_10(v31)
-                                            let v33 = { v27 } <> { "000" }
-                                            let v34 = spiral_string_slice(v33, 0, 2)
-                                            let v35 = count_of_text_10(v34)
-                                            case v32  {
-                                                Us3Some(v36) -> {
-                                                    case v35  {
-                                                        Us3Some(v37) -> {
-                                                            let v38 = spiral_string_length(v27)
-                                                            let v39 = v38 <= 3
-                                                            case v39 {
-                                                                True -> {
-                                                                    let v40 = spiral_wrap_signed(v36 * 1000, 32)
-                                                                    let v41 = spiral_wrap_signed(v40 + v37, 32)
-                                                                    Us3Some(v41)
-                                                                }
-                                                                False -> Us3None
-                                                            }
-                                                        }
-                                                        _ -> Us3None
-                                                    }
-                                                }
-                                                _ -> Us3None
-                                            }
-                                        }
-                                        _ -> Us3None
-                                    }
-                                }
-                                Uh3Nil -> {
-                                    let v20 = count_of_text_10(v18)
-                                    case v20  {
-                                        Us3None -> Us3None
-                                        Us3Some(v21) -> {
-                                            let v22 = spiral_wrap_signed(v21 * 1000, 32)
-                                            Us3Some(v22)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        _ -> Us3None
-                    }
-                case v54  {
-                    Us3None -> {
-                        let v57 = { "--duplicates takes a decimal like 0.1, got '" } <> { v11 }
-                        let v58 = { v57 } <> { "'" }
-                        Us88Error(v58)
-                    }
-                    Us3Some(v55) -> Us88Ok(v0, v1, v2, v3, v4, v5, v55, v7, v8, v9)
-                }
-            }
-            False -> {
-                let v62 = v10 == "spi"
-                let v68 =
-                    case v62 {
-                        True -> Us87Some(v11, v1, v2, v3, v4, v5, v6, v7, v8, v9)
-                        False -> {
-                            let v64 = v10 == "personas"
-                            case v64 {
-                                True -> Us87Some(v0, v1, v2, v3, v4, v11, v6, v7, v8, v9)
-                                False -> Us87None
-                            }
-                        }
-                    }
-                let v69 = v10 == "out"
-                let v75 =
-                    case v69 {
-                        True -> Us87Some(v0, v1, v2, v3, v4, v5, v6, v7, v11, v9)
-                        False -> {
-                            let v71 = v10 == "expected"
-                            case v71 {
-                                True -> Us87Some(v0, v1, v2, v3, v4, v5, v6, v7, v8, v11)
-                                False -> Us87None
-                            }
-                        }
-                    }
-                let v87 =
-                    case v68  {
-                        Us87None -> v75
-                        Us87Some(v76, v77, v78, v79, v80, v81, v82, v83, v84, v85) -> v68
-                    }
-                case v87  {
-                    Us87None -> {
-                        let v99 = v10 == "cells"
-                        let v115 =
-                            case v99 {
-                                True -> {
-                                    Us90Some(Us89EventsCells)
-                                }
-                                False -> {
-                                    let v102 = v10 == "seed"
-                                    case v102 {
-                                        True -> {
-                                            Us90Some(Us89EventsSeed)
-                                        }
-                                        False -> {
-                                            let v105 = v10 == "users"
-                                            case v105 {
-                                                True -> {
-                                                    Us90Some(Us89EventsUsers)
-                                                }
-                                                False -> {
-                                                    let v108 = v10 == "edits"
-                                                    case v108 {
-                                                        True -> {
-                                                            Us90Some(Us89EventsEdits)
-                                                        }
-                                                        False -> Us90None
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        case v115  {
-                            Us90None -> {
-                                let v167 = { "unknown option --" } <> { v10 }
-                                Us88Error(v167)
-                            }
-                            Us90Some(v116) -> {
-                                let v117 = count_of_text_10(v11)
-                                case v117  {
-                                    Us3None -> {
-                                        let v160 = { "--" } <> { v10 }
-                                        let v161 = { v160 } <> { " takes a whole number, got '" }
-                                        let v162 = { v161 } <> { v11 }
-                                        let v163 = { v162 } <> { "'" }
-                                        Us88Error(v163)
-                                    }
-                                    Us3Some(v118) -> {
-                                        let #(v149, v150, v151, v152, v153, v154, v155, v156, v157, v158) =
-                                            case v116  {
-                                                Us89EventsCells -> #(v0, v118, v2, v3, v4, v5, v6, v7, v8, v9)
-                                                _ -> {
-                                                    let #(v139, v140, v141, v142, v143, v144, v145, v146, v147, v148) =
-                                                        case v116  {
-                                                            Us89EventsSeed -> #(v0, v1, v118, v3, v4, v5, v6, v7, v8, v9)
-                                                            _ -> {
-                                                                let #(v129, v130, v131, v132, v133, v134, v135, v136, v137, v138) =
-                                                                    case v116  {
-                                                                        Us89EventsUsers -> #(v0, v1, v2, v118, v4, v5, v6, v7, v8, v9)
-                                                                        _ -> {
-                                                                            let #(v119, v120, v121, v122, v123, v124, v125, v126, v127, v128) =
-                                                                                case v116  {
-                                                                                    Us89EventsEdits -> #(v0, v1, v2, v3, v118, v5, v6, v7, v8, v9)
-                                                                                    _ -> panic as "spiral: union case ruled out by partial evaluation"
-                                                                                }
-                                                                            #(v119, v120, v121, v122, v123, v124, v125, v126, v127, v128)
-                                                                        }
-                                                                    }
-                                                                #(v129, v130, v131, v132, v133, v134, v135, v136, v137, v138)
-                                                            }
-                                                        }
-                                                    #(v139, v140, v141, v142, v143, v144, v145, v146, v147, v148)
-                                                }
-                                            }
-                                        Us88Ok(v149, v150, v151, v152, v153, v154, v155, v156, v157, v158)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Us87Some(v88, v89, v90, v91, v92, v93, v94, v95, v96, v97) -> Us88Ok(v88, v89, v90, v91, v92, v93, v94, v95, v96, v97)
-                }
-            }
-        }
-    }
-}
-
-pub fn closure114(capt: #(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88 {
-    fn (v10) {
-        let #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9) = capt
-        closure115(#(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10))
-    }
-}
-
-pub fn closure113(capt: Nil) -> fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88 {
-    fn (dom) {
-        let #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9) = dom
-        closure114(#(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9))
-    }
-}
-
-pub fn valued_then_413(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: String, v13: Uh3) -> Us88 {
-    case v13  {
-        Uh3Cons(v14, v15) -> {
-            let v16 = v1(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11))
-            let v18 = v12 |> string.starts_with("--")
-            let v25 =
-                case v18 {
-                    True -> {
-                        let v19 = spiral_string_length(v12)
-                        let v20 = spiral_wrap_signed(v19 - 2, 32)
-                        let v21 = spiral_wrap_signed(2 + v20, 32)
-                        let v22 = spiral_wrap_signed(v21 - 1, 32)
-                        spiral_string_slice(v12, 2, v22)
-                    }
-                    False -> {
-                        ""
-                    }
-                }
-            let v26 = v16(v25)
-            let v27 = v26(v14)
-            continued_414(v0, v1, v27, v15)
-        }
-        Uh3Nil -> {
-            let v30 = v12 |> string.starts_with("--")
-            let v37 =
-                case v30 {
-                    True -> {
-                        let v31 = spiral_string_length(v12)
-                        let v32 = spiral_wrap_signed(v31 - 2, 32)
-                        let v33 = spiral_wrap_signed(2 + v32, 32)
-                        let v34 = spiral_wrap_signed(v33 - 1, 32)
-                        spiral_string_slice(v12, 2, v34)
-                    }
-                    False -> {
-                        ""
-                    }
-                }
-            let v38 = { "--" } <> { v37 }
-            let v39 = { v38 } <> { " needs a value" }
-            Us88Error(v39)
-        }
-    }
-}
-
-pub fn arg_parsed_412(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: String, v13: Uh3) -> Us88 {
-    let v14 = v0(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11))
-    let v16 = v12 |> string.starts_with("--")
-    let v23 =
-        case v16 {
-            True -> {
-                let v17 = spiral_string_length(v12)
-                let v18 = spiral_wrap_signed(v17 - 2, 32)
-                let v19 = spiral_wrap_signed(2 + v18, 32)
-                let v20 = spiral_wrap_signed(v19 - 1, 32)
-                spiral_string_slice(v12, 2, v20)
-            }
-            False -> {
-                ""
-            }
-        }
-    let v24 = v14(v23)
-    case v24  {
-        Us87None -> valued_then_413(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13)
-        Us87Some(v25, v26, v27, v28, v29, v30, v31, v32, v33, v34) -> flags_parsed_411(v0, v1, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v13)
-    }
-}
-
-pub fn flags_parsed_411(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: Uh3) -> Us88 {
-    case v12  {
-        Uh3Cons(v14, v15) -> {
-            let v17 = v14 |> string.starts_with("--")
-            let v24 =
-                case v17 {
-                    True -> {
-                        let v18 = spiral_string_length(v14)
-                        let v19 = spiral_wrap_signed(v18 - 2, 32)
-                        let v20 = spiral_wrap_signed(2 + v19, 32)
-                        let v21 = spiral_wrap_signed(v20 - 1, 32)
-                        spiral_string_slice(v14, 2, v21)
-                    }
-                    False -> {
-                        ""
-                    }
-                }
-            let v25 = v24 == ""
-            case v25 {
-                True -> {
-                    let v26 = { "unexpected argument '" } <> { v14 }
-                    let v27 = { v26 } <> { "'" }
-                    Us88Error(v27)
-                }
-                False -> arg_parsed_412(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v14, v15)
-            }
-        }
-        Uh3Nil -> Us88Ok(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11)
-    }
-}
-
-pub fn continued_414(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: Us88, v3: Uh3) -> Us88 {
-    case v2  {
-        Us88Error(v15) -> Us88Error(v15)
-        Us88Ok(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13) -> flags_parsed_411(v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v3)
-    }
-}
-
-pub fn method415(v0: Uh3, v1: Uh3) -> Uh3 {
-    case v0  {
-        Uh3Cons(v2, v3) -> {
-            let v4 = method415(v3, v1)
-            let v5 = v2 != ""
-            case v5 {
-                True -> Uh3Cons(v2, v4)
-                False -> v4
-            }
-        }
-        Uh3Nil -> v1
-    }
-}
-
-pub fn closure110(capt: Nil) -> fn(String) -> Int {
+pub fn closure116(capt: Nil) -> fn(String) -> Int {
     fn (v0) {
         let v2 = atom.create("crypto")
         let v3 = erlang_term_coerce(v2)
@@ -440,35 +113,35 @@ pub fn closure110(capt: Nil) -> fn(String) -> Int {
         let v85 = []
         let v86 = [v80, ..v85]
         let v87 = erlang_term_apply(v82, v84, v86)
-        let v89 = items_from_301(v87, Uh29Nil)
-        let v91 = method396(v89, Uh3Nil)
+        let v89 = items_from_300(v87, Uh29Nil)
+        let v91 = method395(v89, Uh3Nil)
         let v96 =
             case v91  {
                 Uh3Cons(v92, v93) -> v93
                 Uh3Nil -> Uh3Nil
             }
-        let v97 = closure111(Nil)
-        let v98 = closure113(Nil)
+        let v97 = closure117(Nil)
+        let v98 = closure119(Nil)
         let v99 = ""
-        let v106 = flags_parsed_411(v97, v98, v99, -1, 1, 3, 1, v99, 200, False, v99, v99, v96)
-        let v137 =
-            case v106  {
-                Us88Ok(v107, v108, v109, v110, v111, v112, v113, v114, v115, v116) -> {
-                    let v117 = v107 == ""
-                    let v125 =
-                        case v117 {
+        let v109 = flags_parsed_415(v97, v98, v99, v99, v99, -1, 1, 0, v99, 3000000, "500", "spiralposts", 0, 0, "2026-10-18T08:00:00Z", v96)
+        let v143 =
+            case v109  {
+                Us92Ok(v110, v111, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122) -> {
+                    let v123 = v110 == ""
+                    let v131 =
+                        case v123 {
                             True -> {
                                 "missing --spi"
                             }
                             False -> {
-                                let v119 = v115 == ""
-                                case v119 {
+                                let v125 = v111 == ""
+                                case v125 {
                                     True -> {
                                         "missing --out"
                                     }
                                     False -> {
-                                        let v121 = v116 == ""
-                                        case v121 {
+                                        let v127 = v112 == ""
+                                        case v127 {
                                             True -> {
                                                 "missing --expected"
                                             }
@@ -478,23 +151,23 @@ pub fn closure110(capt: Nil) -> fn(String) -> Int {
                                 }
                             }
                         }
-                    let v126 = v125 != ""
-                    case v126 {
+                    let v132 = v131 != ""
+                    case v132 {
                         True -> {
-                            let v134 =
-                                case v117 {
+                            let v140 =
+                                case v123 {
                                     True -> {
                                         "missing --spi"
                                     }
                                     False -> {
-                                        let v128 = v115 == ""
-                                        case v128 {
+                                        let v134 = v111 == ""
+                                        case v134 {
                                             True -> {
                                                 "missing --out"
                                             }
                                             False -> {
-                                                let v130 = v116 == ""
-                                                case v130 {
+                                                let v136 = v112 == ""
+                                                case v136 {
                                                     True -> {
                                                         "missing --expected"
                                                     }
@@ -504,411 +177,597 @@ pub fn closure110(capt: Nil) -> fn(String) -> Int {
                                         }
                                     }
                                 }
-                            Us88Error(v134)
+                            Us92Error(v140)
                         }
-                        False -> v106
+                        False -> v109
                     }
                 }
-                _ -> v106
+                _ -> v109
             }
-        let v258 =
-            case v137  {
-                Us88Error(v255) -> {
-                    let v256 = { "XSIM rejected events: " } <> { v255 }
-                    v256
+        let v268 =
+            case v143  {
+                Us92Error(v265) -> {
+                    let v266 = { "XSIM rejected world: " } <> { v265 }
+                    v266
                 }
-                Us88Ok(v138, v139, v140, v141, v142, v143, v144, v145, v146, v147) -> {
-                    let v148 = spiral_fs_read_file(v138)
-                    let v149 = method370()
-                    let v150 = method371()
-                    let v151 = case v148 { Ok(x) -> v149(x) Error(x) -> v150(x) }
-                    let v164 =
-                        case v151  {
-                            Us80Error(v161) -> panic as "file_system.read_all_text: file:read_file failed"
-                            Us80Ok(v152) -> {
-                                let v153 = bit_array.to_string(v152)
-                                let v154 = method258()
-                                let v155 = method259()
-                                let v156 = case v153 { Ok(x) -> v154(x) Error(x) -> v155(x) }
-                                case v156  {
+                Us92Ok(v144, v145, v146, v147, v148, v149, v150, v151, v152, v153, v154, v155, v156) -> {
+                    let v157 = spiral_fs_read_file(v144)
+                    let v158 = method369()
+                    let v159 = method370()
+                    let v160 = case v157 { Ok(x) -> v158(x) Error(x) -> v159(x) }
+                    let v173 =
+                        case v160  {
+                            Us80Error(v170) -> panic as "file_system.read_all_text: file:read_file failed"
+                            Us80Ok(v161) -> {
+                                let v162 = bit_array.to_string(v161)
+                                let v163 = method257()
+                                let v164 = method258()
+                                let v165 = case v162 { Ok(x) -> v163(x) Error(x) -> v164(x) }
+                                case v165  {
                                     Us56Error -> panic as "file_system.read_all_text: the file is not UTF-8"
-                                    Us56Ok(v157) -> v157
+                                    Us56Ok(v166) -> v166
                                 }
                             }
                         }
-                    let v165 = erlang_term_coerce(v164)
-                    let v166 = erlang_term_coerce(v99)
-                    let v168 = atom.create("Elixir.Spiral.Cells.Document")
-                    let v170 = atom.create("parse_spi")
-                    let v171 = []
-                    let v172 = [v166, ..v171]
-                    let v173 = [v165, ..v172]
-                    let v174 = erlang_term_apply(v168, v170, v173)
-                    let v175 = []
-                    let v176 = erlang_term_coerce(v175)
-                    let v178 = atom.create("cells")
-                    let v179 = erlang_term_coerce(v178)
-                    let v180 = erlang_term_coerce(v179)
-                    let v181 = erlang_term_coerce(v176)
-                    let v183 = atom.create("maps")
-                    let v185 = atom.create("get")
-                    let v186 = []
-                    let v187 = [v181, ..v186]
-                    let v188 = [v174, ..v187]
-                    let v189 = [v180, ..v188]
-                    let v190 = erlang_term_apply(v183, v185, v189)
-                    let v191 = erlang_term_coerce(v190)
-                    let v192 = atom.create(v81)
-                    let v193 = atom.create(v83)
-                    let v194 = []
-                    let v195 = [v191, ..v194]
-                    let v196 = erlang_term_apply(v192, v193, v195)
-                    let v198 = items_from_301(v196, Uh29Nil)
-                    let v200 = method400(v198, Uh29Nil)
-                    let v202 = method401(v200, Uh3Nil)
-                    let v203 = v139 < 0
-                    let v205 =
-                        case v203 {
-                            True -> v202
-                            False -> taken_31(v139, v202)
+                    let v174 = erlang_term_coerce(v173)
+                    let v175 = erlang_term_coerce(v99)
+                    let v177 = atom.create("Elixir.Spiral.Cells.Document")
+                    let v179 = atom.create("parse_spi")
+                    let v180 = []
+                    let v181 = [v175, ..v180]
+                    let v182 = [v174, ..v181]
+                    let v183 = erlang_term_apply(v177, v179, v182)
+                    let v184 = []
+                    let v185 = erlang_term_coerce(v184)
+                    let v187 = atom.create("cells")
+                    let v188 = erlang_term_coerce(v187)
+                    let v189 = erlang_term_coerce(v188)
+                    let v190 = erlang_term_coerce(v185)
+                    let v192 = atom.create("maps")
+                    let v194 = atom.create("get")
+                    let v195 = []
+                    let v196 = [v190, ..v195]
+                    let v197 = [v183, ..v196]
+                    let v198 = [v189, ..v197]
+                    let v199 = erlang_term_apply(v192, v194, v198)
+                    let v200 = erlang_term_coerce(v199)
+                    let v201 = atom.create(v81)
+                    let v202 = atom.create(v83)
+                    let v203 = []
+                    let v204 = [v200, ..v203]
+                    let v205 = erlang_term_apply(v201, v202, v204)
+                    let v207 = items_from_300(v205, Uh29Nil)
+                    let v209 = method399(v207, Uh29Nil)
+                    let v211 = method400(v209, Uh3Nil)
+                    let v212 = v147 < 0
+                    let v214 =
+                        case v212 {
+                            True -> v211
+                            False -> taken_31(v147, v211)
                         }
-                    let v206 = unicode_erlang_characters_to_binary([0])
-                    let v207 = delimited_21(v206, v205)
-                    let v208 = closure16(Nil)
-                    let v209 = unicode_erlang_characters_to_binary([0])
-                    let v210 = split_list_2(v209, v207)
-                    let v211 = scenario_stream_227(v140, v141, v142, v143, v144, v145, v208, v210)
-                    let v212 = unicode_erlang_characters_to_binary([0])
-                    let v213 = split_list_2(v212, v207)
-                    let v214 = scenario_final_228(v140, v141, v142, v143, v144, v145, v208, v213)
-                    let v215 = spiral_fs_write_file(v146, v211)
-                    let v216 = spiral_fs_coerce(v215)
-                    let v217 = atom.create(v20)
-                    let v218 = v216 == v217
-                    let v219 = v218 == False
-                    case v219 {
+                    let v215 = unicode_erlang_characters_to_binary([0])
+                    let v216 = delimited_21(v215, v214)
+                    let v217 = closure16(Nil)
+                    let v218 = unicode_erlang_characters_to_binary([0])
+                    let v219 = split_list_2(v218, v216)
+                    let #(v220, v221) = world_files_145(v148, v149, v150, v151, v154, v155, v156, v152, v153, v217, v219)
+                    let v222 = spiral_fs_write_file(v145, v220)
+                    let v223 = spiral_fs_coerce(v222)
+                    let v224 = atom.create(v20)
+                    let v225 = v223 == v224
+                    let v226 = v225 == False
+                    case v226 {
                         True -> panic as "file_system.write_all_text: the write failed"
                         False -> Nil
                     }
-                    let v220 = spiral_fs_write_file(v147, v214)
-                    let v221 = spiral_fs_coerce(v220)
-                    let v222 = atom.create(v20)
-                    let v223 = v221 == v222
-                    let v224 = v223 == False
-                    case v224 {
+                    let v227 = spiral_fs_write_file(v146, v221)
+                    let v228 = spiral_fs_coerce(v227)
+                    let v229 = atom.create(v20)
+                    let v230 = v228 == v229
+                    let v231 = v230 == False
+                    case v231 {
                         True -> panic as "file_system.write_all_text: the write failed"
                         False -> Nil
                     }
-                    let v225 = erlang_term_coerce(v138)
-                    let v227 = atom.create("filename")
-                    let v229 = atom.create("basename")
-                    let v230 = []
-                    let v231 = [v225, ..v230]
-                    let v232 = erlang_term_apply(v227, v229, v231)
-                    let v234 = atom.create("unicode")
-                    let v236 = atom.create("characters_to_binary")
-                    let v237 = []
-                    let v238 = [v232, ..v237]
-                    let v239 = erlang_term_apply(v234, v236, v238)
-                    let v240 = erlang_term_coerce(v239)
-                    let v241 = { "xsim.events " } <> { v240 }
-                    let v242 = { v241 } <> { " deliveries=" }
-                    let v243 = v211 == ""
-                    let v247 =
-                        case v243 {
-                            True -> Uh3Nil
-                            False -> {
-                                split_list_2("\n", v211)
-                            }
-                        }
-                    let v249 = method415(v247, Uh3Nil)
-                    let v251 = method20(v249, 0)
-                    let v252 = spiral_wrap_signed(v251 - 1, 32)
-                    let v253 = int.to_string(v252)
-                    let v254 = { v242 } <> { v253 }
-                    v254
+                    let v233 = method20(v214, 0)
+                    let v234 = erlang_term_coerce(v220)
+                    let v235 = atom.create(v12)
+                    let v237 = atom.create("byte_size")
+                    let v238 = []
+                    let v239 = [v234, ..v238]
+                    let v240 = erlang_term_apply(v235, v237, v239)
+                    let v241 = erlang_term_coerce(v240)
+                    let v242 = int.to_string(v233)
+                    let v243 = { " cells=" } <> { v242 }
+                    let v244 = { v243 } <> { " bytes=" }
+                    let v245 = int.to_string(v241)
+                    let v246 = { v244 } <> { v245 }
+                    let v247 = erlang_term_coerce(v144)
+                    let v249 = atom.create("filename")
+                    let v251 = atom.create("basename")
+                    let v252 = []
+                    let v253 = [v247, ..v252]
+                    let v254 = erlang_term_apply(v249, v251, v253)
+                    let v256 = atom.create("unicode")
+                    let v258 = atom.create("characters_to_binary")
+                    let v259 = []
+                    let v260 = [v254, ..v259]
+                    let v261 = erlang_term_apply(v256, v258, v260)
+                    let v262 = erlang_term_coerce(v261)
+                    let v263 = { "xsim.world " } <> { v262 }
+                    let v264 = { v263 } <> { v246 }
+                    v264
                 }
             }
-        let v259 = { v258 } <> { "\n" }
-        let v260 = erlang_term_coerce(v259)
-        let v262 = atom.create("io")
-        let v264 = atom.create("put_chars")
-        let v265 = []
-        let v266 = [v260, ..v265]
-        let _v267 = erlang_term_apply(v262, v264, v266)
-        let v268 = v258 == ""
-        let v272 =
-            case v268 {
+        let v269 = { v268 } <> { "\n" }
+        let v270 = erlang_term_coerce(v269)
+        let v272 = atom.create("io")
+        let v274 = atom.create("put_chars")
+        let v275 = []
+        let v276 = [v270, ..v275]
+        let _v277 = erlang_term_apply(v272, v274, v276)
+        let v278 = v268 == ""
+        let v282 =
+            case v278 {
                 True -> Uh3Nil
                 False -> {
-                    split_list_2("\n", v258)
+                    split_list_2("\n", v268)
                 }
             }
-        let v273 = method409()
-        let v274 = method410(v273, v272)
-        case v274 {
+        let v283 = method408()
+        let v284 = method409(v283, v282)
+        case v284 {
             True -> 1
             False -> 0
         }
     }
 }
 
-pub fn closure118(capt: Nil) -> fn(String) -> Us91 {
+pub fn closure124(capt: Nil) -> fn(String) -> Us93 {
     fn (v0) {
-        Us91None
+        Us93None
     }
 }
 
-pub fn closure117(capt: Nil) -> fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91 {
+pub fn closure123(capt: Nil) -> fn(#(String, String)) -> fn(String) -> Us93 {
     fn (dom) {
-        let #(_v0, _v1, _v2, _v3, _v4, _v5, _v6, _v7, _v8, _v9, _v10, _v11, _v12) = dom
-        closure118(Nil)
+        let #(_v0, _v1) = dom
+        closure124(Nil)
     }
 }
 
-pub fn closure121(capt: #(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String, String)) -> fn(String) -> Us92 {
-    fn (v14) {
-        let #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13) = capt
-        let v15 = v13 == "spi"
-        let v21 =
-            case v15 {
-                True -> Us91Some(v14, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12)
-                False -> {
-                    let v17 = v13 == "personas"
-                    case v17 {
-                        True -> Us91Some(v0, v1, v2, v3, v4, v5, v14, v7, v8, v9, v10, v11, v12)
-                        False -> Us91None
+pub fn closure127(capt: #(String, String, String)) -> fn(String) -> Us94 {
+    fn (v3) {
+        let #(v0, v1, v2) = capt
+        let v4 = v2 == "file"
+        case v4 {
+            True -> Us94Ok(v3, v1)
+            False -> {
+                let v6 = v2 == "out"
+                case v6 {
+                    True -> Us94Ok(v0, v3)
+                    False -> {
+                        let v8 = { "unknown option --" } <> { v2 }
+                        Us94Error(v8)
                     }
                 }
             }
-        let v22 = v13 == "out"
-        let v28 =
-            case v22 {
-                True -> Us91Some(v0, v14, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12)
-                False -> {
-                    let v24 = v13 == "expected"
-                    case v24 {
-                        True -> Us91Some(v0, v1, v14, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12)
-                        False -> Us91None
-                    }
-                }
-            }
-        let v43 =
-            case v21  {
-                Us91None -> v28
-                Us91Some(v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41) -> v21
-            }
-        let v44 = v13 == "user-id"
-        let v50 =
-            case v44 {
-                True -> Us91Some(v0, v1, v2, v3, v4, v5, v6, v7, v14, v9, v10, v11, v12)
-                False -> {
-                    let v46 = v13 == "username"
-                    case v46 {
-                        True -> Us91Some(v0, v1, v2, v3, v4, v5, v6, v7, v8, v14, v10, v11, v12)
-                        False -> Us91None
-                    }
-                }
-            }
-        let v51 = v13 == "base-time"
-        let v54 =
-            case v51 {
-                True -> Us91Some(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v14)
-                False -> Us91None
-            }
-        let v69 =
-            case v50  {
-                Us91None -> v54
-                Us91Some(v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67) -> v50
-            }
-        let v84 =
-            case v43  {
-                Us91None -> v69
-                Us91Some(v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82) -> v43
-            }
-        case v84  {
-            Us91None -> {
-                let v99 = count_of_text_10(v14)
-                case v99  {
-                    Us3None -> {
-                        let v154 = { "--" } <> { v13 }
-                        let v155 = { v154 } <> { " takes a whole number, got '" }
-                        let v156 = { v155 } <> { v14 }
-                        let v157 = { v156 } <> { "'" }
-                        Us92Error(v157)
-                    }
-                    Us3Some(v100) -> {
-                        let v101 = v13 == "cells"
-                        let v110 =
-                            case v101 {
-                                True -> Us91Some(v0, v1, v2, v100, v4, v5, v6, v7, v8, v9, v10, v11, v12)
-                                False -> {
-                                    let v103 = v13 == "seed"
-                                    case v103 {
-                                        True -> Us91Some(v0, v1, v2, v3, v100, v5, v6, v7, v8, v9, v10, v11, v12)
-                                        False -> {
-                                            let v105 = v13 == "edits"
-                                            case v105 {
-                                                True -> Us91Some(v0, v1, v2, v3, v4, v100, v6, v7, v8, v9, v10, v11, v12)
-                                                False -> Us91None
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        let v111 = v13 == "id-base"
-                        let v120 =
-                            case v111 {
-                                True -> Us91Some(v0, v1, v2, v3, v4, v5, v6, v100, v8, v9, v10, v11, v12)
-                                False -> {
-                                    let v113 = v13 == "lost"
-                                    case v113 {
-                                        True -> Us91Some(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v100, v11, v12)
-                                        False -> {
-                                            let v115 = v13 == "lost-cells"
-                                            case v115 {
-                                                True -> Us91Some(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v100, v12)
-                                                False -> Us91None
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        let v135 =
-                            case v110  {
-                                Us91None -> v120
-                                Us91Some(v121, v122, v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133) -> v110
-                            }
-                        case v135  {
-                            Us91None -> {
-                                let v150 = { "unknown option --" } <> { v13 }
-                                Us92Error(v150)
-                            }
-                            Us91Some(v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148) -> Us92Ok(v136, v137, v138, v139, v140, v141, v142, v143, v144, v145, v146, v147, v148)
-                        }
-                    }
-                }
-            }
-            Us91Some(v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97) -> Us92Ok(v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97)
         }
     }
 }
 
-pub fn closure120(capt: #(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92 {
-    fn (v13) {
-        let #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12) = capt
-        closure121(#(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13))
+pub fn closure126(capt: #(String, String)) -> fn(String) -> fn(String) -> Us94 {
+    fn (v2) {
+        let #(v0, v1) = capt
+        closure127(#(v0, v1, v2))
     }
 }
 
-pub fn closure119(capt: Nil) -> fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92 {
+pub fn closure125(capt: Nil) -> fn(#(String, String)) -> fn(String) -> fn(String) -> Us94 {
     fn (dom) {
-        let #(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12) = dom
-        closure120(#(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12))
+        let #(v0, v1) = dom
+        closure126(#(v0, v1))
     }
 }
 
-pub fn valued_then_418(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: String, v16: Uh3) -> Us92 {
-    case v16  {
-        Uh3Cons(v17, v18) -> {
-            let v19 = v1(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14))
-            let v21 = v15 |> string.starts_with("--")
-            let v28 =
-                case v21 {
+pub fn valued_then_421(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: String, v5: Uh3) -> Us94 {
+    case v5  {
+        Uh3Cons(v6, v7) -> {
+            let v8 = v1(#(v2, v3))
+            let v10 = v4 |> string.starts_with("--")
+            let v17 =
+                case v10 {
                     True -> {
-                        let v22 = spiral_string_length(v15)
-                        let v23 = spiral_wrap_signed(v22 - 2, 32)
-                        let v24 = spiral_wrap_signed(2 + v23, 32)
-                        let v25 = spiral_wrap_signed(v24 - 1, 32)
-                        spiral_string_slice(v15, 2, v25)
+                        let v11 = spiral_string_length(v4)
+                        let v12 = spiral_wrap_signed(v11 - 2, 32)
+                        let v13 = spiral_wrap_signed(2 + v12, 32)
+                        let v14 = spiral_wrap_signed(v13 - 1, 32)
+                        spiral_string_slice(v4, 2, v14)
                     }
                     False -> {
                         ""
                     }
                 }
-            let v29 = v19(v28)
-            let v30 = v29(v17)
-            continued_419(v0, v1, v30, v18)
+            let v18 = v8(v17)
+            let v19 = v18(v6)
+            continued_422(v0, v1, v19, v7)
         }
         Uh3Nil -> {
-            let v33 = v15 |> string.starts_with("--")
-            let v40 =
-                case v33 {
+            let v22 = v4 |> string.starts_with("--")
+            let v29 =
+                case v22 {
                     True -> {
-                        let v34 = spiral_string_length(v15)
-                        let v35 = spiral_wrap_signed(v34 - 2, 32)
-                        let v36 = spiral_wrap_signed(2 + v35, 32)
-                        let v37 = spiral_wrap_signed(v36 - 1, 32)
-                        spiral_string_slice(v15, 2, v37)
+                        let v23 = spiral_string_length(v4)
+                        let v24 = spiral_wrap_signed(v23 - 2, 32)
+                        let v25 = spiral_wrap_signed(2 + v24, 32)
+                        let v26 = spiral_wrap_signed(v25 - 1, 32)
+                        spiral_string_slice(v4, 2, v26)
                     }
                     False -> {
                         ""
                     }
                 }
-            let v41 = { "--" } <> { v40 }
-            let v42 = { v41 } <> { " needs a value" }
-            Us92Error(v42)
+            let v30 = { "--" } <> { v29 }
+            let v31 = { v30 } <> { " needs a value" }
+            Us94Error(v31)
         }
     }
 }
 
-pub fn arg_parsed_417(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: String, v16: Uh3) -> Us92 {
-    let v17 = v0(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14))
-    let v19 = v15 |> string.starts_with("--")
-    let v26 =
-        case v19 {
+pub fn arg_parsed_420(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: String, v5: Uh3) -> Us94 {
+    let v6 = v0(#(v2, v3))
+    let v8 = v4 |> string.starts_with("--")
+    let v15 =
+        case v8 {
             True -> {
-                let v20 = spiral_string_length(v15)
-                let v21 = spiral_wrap_signed(v20 - 2, 32)
-                let v22 = spiral_wrap_signed(2 + v21, 32)
-                let v23 = spiral_wrap_signed(v22 - 1, 32)
-                spiral_string_slice(v15, 2, v23)
+                let v9 = spiral_string_length(v4)
+                let v10 = spiral_wrap_signed(v9 - 2, 32)
+                let v11 = spiral_wrap_signed(2 + v10, 32)
+                let v12 = spiral_wrap_signed(v11 - 1, 32)
+                spiral_string_slice(v4, 2, v12)
             }
             False -> {
                 ""
             }
         }
-    let v27 = v17(v26)
-    case v27  {
-        Us91None -> valued_then_418(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16)
-        Us91Some(v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40) -> flags_parsed_416(v0, v1, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v16)
+    let v16 = v6(v15)
+    case v16  {
+        Us93None -> valued_then_421(v0, v1, v2, v3, v4, v5)
+        Us93Some(v17, v18) -> flags_parsed_419(v0, v1, v17, v18, v5)
     }
 }
 
-pub fn flags_parsed_416(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: Uh3) -> Us92 {
-    case v15  {
-        Uh3Cons(v17, v18) -> {
-            let v20 = v17 |> string.starts_with("--")
-            let v27 =
-                case v20 {
+pub fn flags_parsed_419(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: Uh3) -> Us94 {
+    case v4  {
+        Uh3Cons(v6, v7) -> {
+            let v9 = v6 |> string.starts_with("--")
+            let v16 =
+                case v9 {
                     True -> {
-                        let v21 = spiral_string_length(v17)
-                        let v22 = spiral_wrap_signed(v21 - 2, 32)
-                        let v23 = spiral_wrap_signed(2 + v22, 32)
-                        let v24 = spiral_wrap_signed(v23 - 1, 32)
-                        spiral_string_slice(v17, 2, v24)
+                        let v10 = spiral_string_length(v6)
+                        let v11 = spiral_wrap_signed(v10 - 2, 32)
+                        let v12 = spiral_wrap_signed(2 + v11, 32)
+                        let v13 = spiral_wrap_signed(v12 - 1, 32)
+                        spiral_string_slice(v6, 2, v13)
                     }
                     False -> {
                         ""
                     }
                 }
-            let v28 = v27 == ""
-            case v28 {
+            let v17 = v16 == ""
+            case v17 {
                 True -> {
-                    let v29 = { "unexpected argument '" } <> { v17 }
-                    let v30 = { v29 } <> { "'" }
-                    Us92Error(v30)
+                    let v18 = { "unexpected argument '" } <> { v6 }
+                    let v19 = { v18 } <> { "'" }
+                    Us94Error(v19)
                 }
-                False -> arg_parsed_417(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v17, v18)
+                False -> arg_parsed_420(v0, v1, v2, v3, v6, v7)
             }
         }
-        Uh3Nil -> Us92Ok(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
+        Uh3Nil -> Us94Ok(v2, v3)
     }
 }
 
-pub fn continued_419(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: Us92, v3: Uh3) -> Us92 {
+pub fn continued_422(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: Us94, v3: Uh3) -> Us94 {
     case v2  {
-        Us92Error(v18) -> Us92Error(v18)
-        Us92Ok(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16) -> flags_parsed_416(v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v3)
+        Us94Error(v7) -> Us94Error(v7)
+        Us94Ok(v4, v5) -> flags_parsed_419(v0, v1, v4, v5, v3)
+    }
+}
+
+pub fn with_blanks_426(v0: Int, v1: Uh3) -> Uh3 {
+    let v2 = v0 <= 0
+    case v2 {
+        True -> v1
+        False -> {
+            let v3 = spiral_wrap_signed(v0 - 1, 32)
+            let v5 = Uh3Cons("", v1)
+            with_blanks_426(v3, v5)
+        }
+    }
+}
+
+pub fn step_425(v0: Uh3, v1: Uh3, v2: Int, v3: Bool, v4: String) -> #(Uh3, Uh3, Int, Bool) {
+    let v5 = v4 == ""
+    let #(v46, v47, v48, v49) =
+        case v5 {
+            True -> {
+                let v6 = spiral_wrap_signed(v2 + 1, 32)
+                #(v0, v1, v6, v3)
+            }
+            False -> {
+                let v7 = v2 > 0
+                let v8 = v7 && v3
+                let v15 =
+                    case v8 {
+                        True -> {
+                            let v10 = v4 |> string.starts_with(" ")
+                            let v13 =
+                                case v10 {
+                                    True -> True
+                                    False -> {
+                                        v4 |> string.starts_with("\t")
+                                    }
+                                }
+                            v13 == False
+                        }
+                        False -> False
+                    }
+                let #(v42, v43, v44, v45) =
+                    case v15 {
+                        True -> {
+                            let v17 = method4(v1, Uh3Nil)
+                            let v19 = concat_balanced_22("\n", v17)
+                            let v20 = spiral_string_length(v19)
+                            let v21 = string.to_graphemes(v19)
+                            let v22 = v21 |> list.reverse
+                            let listm_fold = v22 |> list.fold (Uh3Nil, fn (acc, x) {
+                            let v24 = x
+                            let v25 = acc
+                            Uh3Cons(v24, v25)
+                            })
+                            let v27 = listm_fold
+                            let v29 = method4(v27, Uh3Nil)
+                            let v31 = blank_tail_length_162(v29, 0)
+                            let v32 = spiral_wrap_signed(v20 - v31, 32)
+                            let v33 = spiral_wrap_signed(v32 - 1, 32)
+                            let v34 = spiral_string_slice(v19, 0, v33)
+                            let v35 = spiral_wrap_signed(v2 - 1, 32)
+                            let v37 = with_blanks_426(v35, Uh3Nil)
+                            let v38 = Uh3Cons(v34, v0)
+                            let v39 = Uh3Cons(v4, v37)
+                            #(v38, v39, 0, True)
+                        }
+                        False -> {
+                            let v40 = with_blanks_426(v2, v1)
+                            let v41 = Uh3Cons(v4, v40)
+                            #(v0, v41, 0, True)
+                        }
+                    }
+                #(v42, v43, v44, v45)
+            }
+        }
+    #(v46, v47, v48, v49)
+}
+
+pub fn method424(v0: Uh3, v1: Uh3, v2: Uh3, v3: Int, v4: Bool) -> #(Uh3, Uh3, Int, Bool) {
+    let #(v19, v20, v21, v22) =
+        case v0  {
+            Uh3Cons(v5, v6) -> {
+                let #(v7, v8, v9, v10) = step_425(v1, v2, v3, v4, v5)
+                method424(v6, v7, v8, v9, v10)
+            }
+            _ -> {
+                let #(v15, v16, v17, v18) =
+                    case v0  {
+                        Uh3Nil -> #(v1, v2, v3, v4)
+                        _ -> panic as "spiral: union case ruled out by partial evaluation"
+                    }
+                #(v15, v16, v17, v18)
+            }
+        }
+    #(v19, v20, v21, v22)
+}
+
+pub fn file_cells_423(v0: String) -> Uh3 {
+    let v2 = "\n"
+    let v3 = v0 |> string.replace("\r\n", v2)
+    let v4 = v3 |> string.ends_with(v2)
+    let v9 =
+        case v4 {
+            True -> {
+                let v5 = spiral_string_length(v3)
+                let v6 = spiral_wrap_signed(v5 - 1, 32)
+                let v7 = spiral_wrap_signed(v6 - 1, 32)
+                spiral_string_slice(v3, 0, v7)
+            }
+            False -> v3
+        }
+    let v10 = v9 == ""
+    case v10 {
+        True -> Uh3Nil
+        False -> {
+            let v12 = split_list_2(v2, v9)
+            let #(v17, v18, v19, _v20) = method424(v12, Uh3Nil, Uh3Nil, 0, False)
+            let v21 = with_blanks_426(v19, v18)
+            let v23 = method4(v21, Uh3Nil)
+            let v24 = concat_balanced_22(v2, v23)
+            let v25 = spiral_string_length(v24)
+            let v26 = string.to_graphemes(v24)
+            let v27 = v26 |> list.reverse
+            let listm_fold = v27 |> list.fold (Uh3Nil, fn (acc, x) {
+            let v29 = x
+            let v30 = acc
+            Uh3Cons(v29, v30)
+            })
+            let v32 = listm_fold
+            let v34 = method4(v32, Uh3Nil)
+            let v36 = blank_tail_length_162(v34, 0)
+            let v37 = spiral_wrap_signed(v25 - v36, 32)
+            let v38 = spiral_wrap_signed(v37 - 1, 32)
+            let v39 = spiral_string_slice(v24, 0, v38)
+            let v41 = Uh3Cons(v39, Uh3Nil)
+            method4(v17, v41)
+        }
+    }
+}
+
+pub fn closure129(capt: #(Us79, Int)) -> fn(String) -> Uh3 {
+    fn (v2) {
+        let #(v0, v1) = capt
+        let v10 =
+            case v0  {
+                Us79OnBluesky(v6, v7) -> v2
+                Us79OnMastodon -> v2
+                Us79OnX -> {
+                    let v3 = closure94(Nil)
+                    let v4 = defused_dots_by_310(v3, v2)
+                    defused_entities_331(v4)
+                }
+            }
+        let v11 = int.to_string(v1)
+        let v12 = { "c" } <> { v11 }
+        let v17 =
+            case v0  {
+                Us79OnBluesky(v13, v14) -> 300
+                Us79OnMastodon -> 500
+                Us79OnX -> 280
+            }
+        split_cell_on_349(v0, v12, v17, v10)
+    }
+}
+
+pub fn closure128(capt: #(Us79)) -> fn(Int) -> fn(String) -> Uh3 {
+    fn (v1) {
+        let #(v0) = capt
+        closure129(#(v0, v1))
+    }
+}
+
+pub fn numbered_431(v0: String, v1: Int, v2: Int, v3: Uh3, v4: Uh3) -> Uh3 {
+    case v3  {
+        Uh3Cons(v7, v8) -> {
+            let v9 = spiral_wrap_signed(v2 + 1, 32)
+            let v10 = { v0 } <> { " " }
+            let v11 = int.to_string(v2)
+            let v12 = { v10 } <> { v11 }
+            let v13 = { v12 } <> { "/" }
+            let v14 = int.to_string(v1)
+            let v15 = { v13 } <> { v14 }
+            let v16 = { v15 } <> { "\n" }
+            let v17 = { v16 } <> { v7 }
+            let v18 = spiral_string_length(v17)
+            let v19 = string.to_graphemes(v17)
+            let v20 = v19 |> list.reverse
+            let listm_fold = v20 |> list.fold (Uh3Nil, fn (acc, x) {
+            let v22 = x
+            let v23 = acc
+            Uh3Cons(v22, v23)
+            })
+            let v25 = listm_fold
+            let v27 = method4(v25, Uh3Nil)
+            let v29 = blank_tail_length_162(v27, 0)
+            let v30 = spiral_wrap_signed(v18 - v29, 32)
+            let v31 = spiral_wrap_signed(v30 - 1, 32)
+            let v32 = spiral_string_slice(v17, 0, v31)
+            let v33 = Uh3Cons(v32, v4)
+            numbered_431(v0, v1, v9, v8, v33)
+        }
+        Uh3Nil -> {
+            method4(v4, Uh3Nil)
+        }
+    }
+}
+
+pub fn cell_posts_by_430(v0: fn(Int) -> fn(String) -> Uh3, v1: Int, v2: String) -> Uh3 {
+    let v3 = v0(v1)
+    let v4 = v3(v2)
+    let v8 =
+        case v4  {
+            Uh3Nil -> {
+                Uh3Cons("", Uh3Nil)
+            }
+            _ -> v4
+        }
+    let v9 = int.to_string(v1)
+    let v10 = { "c" } <> { v9 }
+    let v12 = method20(v8, 0)
+    numbered_431(v10, v12, 1, v8, Uh3Nil)
+}
+
+pub fn method432(v0: Uh8, v1: Uh8) -> Uh8 {
+    case v0  {
+        Uh8Cons(v2, v3) -> {
+            let v4 = Uh8Cons(v2, v1)
+            method432(v3, v4)
+        }
+        Uh8Nil -> v1
+    }
+}
+
+pub fn method433(v0: Uh8, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh8Cons(v2, v3) -> {
+            let v4 = method433(v3, v1)
+            method18(v2, v4)
+        }
+        Uh8Nil -> v1
+    }
+}
+
+pub fn thread_by_429(v0: fn(Int) -> fn(String) -> Uh3, v1: Int, v2: Uh3, v3: Uh8) -> Uh3 {
+    case v2  {
+        Uh3Cons(v8, v9) -> {
+            let v10 = spiral_wrap_signed(v1 + 1, 32)
+            let v11 = cell_posts_by_430(v0, v1, v8)
+            let v12 = Uh8Cons(v11, v3)
+            thread_by_429(v0, v10, v9, v12)
+        }
+        Uh3Nil -> {
+            let v5 = method432(v3, Uh8Nil)
+            method433(v5, Uh3Nil)
+        }
+    }
+}
+
+pub fn thread_on_428(v0: Us79, v1: Int, v2: Uh3, v3: Uh8) -> Uh3 {
+    let v4 = closure128(#(v0))
+    thread_by_429(v4, v1, v2, v3)
+}
+
+pub fn thread_of_427(v0: Int, v1: Uh3, v2: Uh8) -> Uh3 {
+    thread_on_428(Us79OnX, v0, v1, v2)
+}
+
+pub fn method434(v0: Uh3, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh3Cons(v2, v3) -> {
+            let v4 = method434(v3, v1)
+            let v5 = unicode_erlang_nfc(v2)
+            Uh3Cons(v5, v4)
+        }
+        Uh3Nil -> v1
+    }
+}
+
+pub fn method435(v0: Uh3, v1: Uh3) -> Uh3 {
+    case v0  {
+        Uh3Cons(v2, v3) -> {
+            let v4 = method435(v3, v1)
+            let v5 = erlang_term_coerce(v2)
+            let v7 = atom.create("json")
+            let v9 = atom.create("encode")
+            let v10 = []
+            let v11 = [v5, ..v10]
+            let v12 = erlang_term_apply(v7, v9, v11)
+            let v14 = atom.create("erlang")
+            let v16 = atom.create("iolist_to_binary")
+            let v17 = []
+            let v18 = [v12, ..v17]
+            let v19 = erlang_term_apply(v14, v16, v18)
+            let v20 = erlang_term_coerce(v19)
+            Uh3Cons(v20, v4)
+        }
+        Uh3Nil -> v1
     }
 }

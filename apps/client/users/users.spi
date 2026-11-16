@@ -1,4 +1,4 @@
-///- --package ..
+///- --package .
 :# users static =
     :< testing
 
@@ -113,13 +113,17 @@
 
 :== asked = string * string * string
 
+:~ named_of ((base, bearer, hs) : asked) : lookup_reply = named base bearer hs
+
+:~ by_ids_of ((base, bearer, ids) : asked) : listed = by_ids base bearer ids
+
+:~ followed_of ((base, bearer, id, cap) : string * string * string * i32) : listed = followed base bearer id cap
+
 := lookup_exports () : () =
-    export "xc_users_named" ((\ (base, bearer, hs) => named base bearer hs) : asked -> lookup_reply)
-    export "xc_users_by_ids" ((\ (base, bearer, ids) => by_ids base bearer ids) : asked -> listed)
+    export "xc_users_named" named_of
+    export "xc_users_by_ids" by_ids_of
 
 := main () : i32 =
-    export
-        "xc_users_followed"
-        ((\ (base, bearer, id, cap) => followed base bearer id cap) : string * string * string * i32 -> listed)
+    export "xc_users_followed" followed_of
     lookup_exports ()
     0i32

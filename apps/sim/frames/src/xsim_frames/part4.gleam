@@ -5,7 +5,8 @@ import gleam/pair
 import gleam/result
 import gleam/string
 import xsim_frames/types.{type Uh3, type Us2, type Uh7, type Uh8, type Uh9, type Uh10, type Uh11, type Uh12, type Uh13, type Uh14, type Uh15, Uh10Cons, Uh10Nil, Uh11Cons, Uh11Nil, Uh12Cons, Uh12Nil, Uh13Cons, Uh13Nil, Uh14Cons, Uh14Nil, Uh15Cons, Uh15Nil, Uh3Cons, Uh3Nil, Uh7Cons, Uh7Nil, Uh8Cons, Uh8Nil, Uh9Cons, Uh9Nil, Us14Breaker, Us14Editor, Us14Fickle, Us14Lurker, Us16Content, Us16Reaction, Us16Revision, Us17Posted, Us18Edited, Us19Liked, Us19Unliked, Us20None, Us20Some, Us2None, Us2Some}
-import xsim_frames/part1.{closure1, method18, spiral_string_length, spiral_string_slice, spiral_wrap_signed, spiral_wrap_unsigned}
+import xsim_frames/part1.{closure1, spiral_json_quote, spiral_string_length, spiral_string_slice, spiral_wrap_signed, spiral_wrap_unsigned}
+import xsim_frames/part2.{method18}
 import xsim_frames/part3.{blank_start_83, digits_start_84, method64, method65, method68, method73, method74, method75, method76, method77, method78, method79, picked_80, seeded_66, uniform_69}
 
 pub fn unpadded_85(v0: String) -> String {
@@ -892,4 +893,15 @@ pub fn method114(v0: Uh15, v1: Uh15) -> Uh15 {
         }
         Uh15Nil -> v1
     }
+}
+
+pub fn quoted_119(v0: String) -> String {
+    spiral_json_quote(v0)
+}
+
+pub fn field_118(v0: String, v1: String) -> String {
+    let v2 = quoted_119(v0)
+    let v3 = { v2 } <> { ":" }
+    let v4 = { v3 } <> { v1 }
+    v4
 }

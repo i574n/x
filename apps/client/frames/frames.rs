@@ -1,6 +1,16 @@
 #![allow(unused_mut, unused_variables, unused_imports, unused_parens, unused_braces, unused_assignments, dead_code, non_snake_case, non_camel_case_types, unreachable_code, while_true)]
 use std::cell::RefCell;
 use std::rc::Rc;
+fn string_concat(parts: &[&str]) -> Rc<str> {
+    let mut joined = Rc::<[u8]>::new_uninit_slice(parts.iter().map(|part| part.len()).sum());
+    let bytes = Rc::get_mut(&mut joined).unwrap().as_mut_ptr() as *mut u8;
+    let mut at = 0;
+    for part in parts {
+        unsafe { std::ptr::copy_nonoverlapping(part.as_ptr(), bytes.add(at), part.len()) };
+        at += part.len();
+    }
+    unsafe { Rc::from_raw(Rc::into_raw(joined.assume_init()) as *const str) }
+}
 #[derive(Clone)]
 enum UH0 {
     UH0_Nil,
@@ -15,45 +25,6 @@ enum UH1 {
 enum UH2 {
     UH2_Nil,
     UH2_Cons(i32, Rc<UH2>),
-}
-fn from_0(mut v0: serde_json::Value, mut v1: i32, mut v2: Rc<UH0>) -> Rc<UH0> {
-    loop {
-        let mut v3: bool = v1 < 0i32;
-        if v3 {
-            return v2;
-        } else {
-            let v4: i32 = v1.wrapping_sub(1i32);
-            let mut v5: usize = ((v1) as usize);
-            let v6: serde_json::Value = v0.get(v5).cloned().unwrap_or_default();
-            let v7: Rc<str> = Rc::<str>::from(v6.as_str().unwrap_or(""));
-            let v8: Rc<UH0> = Rc::new(UH0::UH0_Cons(v7, v2));
-            (v1, v2) = (v4, v8);
-            continue;
-        }
-    }
-}
-fn closure2(mut v0: Rc<str>, mut v1: i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>> {
-    Rc::new(move |mut v2: Rc<str>| -> Rc<UH0> {
-        let mut v3: Rc<str> = xc_posted::xc_posted_text(&*v0, &*v2);
-        let v4: Rc<str> = xc_chunks::xc_cell_chunks(&*v0, v1, &*v3);
-        let mut v5: serde_json::Value = serde_json::from_str::<serde_json::Value>(&*v4).unwrap_or_default();
-        let v6: usize = v5.as_array().map_or(0, Vec::len);
-        let v7: i32 = ((v6) as i32);
-        let v8: i32 = v7.wrapping_sub(1i32);
-        let v9: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
-        from_0(v5, v8, v9)
-    })
-}
-fn closure1(mut v0: Rc<str>) -> Rc<dyn Fn(i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>>> {
-    Rc::new(move |mut v1: i32| -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>> {
-        closure2(v0.clone(), v1)
-    })
-}
-fn closure3(mut v0: Rc<str>) -> Rc<dyn Fn(Rc<str>) -> i32> {
-    Rc::new(move |mut v1: Rc<str>| -> i32 {
-        let v2: i32 = xc_weights::xc_weight(&*v0, &*v1);
-        v2
-    })
 }
 fn method4(mut v0: Rc<UH0>, mut v1: Rc<UH0>) -> Rc<UH0> {
     match Rc::unwrap_or_clone(v0) {
@@ -129,7 +100,7 @@ fn method10(mut v0: Rc<Vec<char>>, mut v1: i32, mut v2: i32, mut v3: Rc<UH2>) ->
         }
     }
 }
-fn closure4() -> Rc<dyn Fn(i32) -> bool> {
+fn closure1() -> Rc<dyn Fn(i32) -> bool> {
     thread_local!{ static CLOSURE: Rc<dyn Fn(i32) -> bool> = Rc::new(move |mut v0: i32| -> bool {
         let v1: bool = v0 >= 9i32;
         let mut v3: bool = if v1 {
@@ -208,7 +179,7 @@ fn closure4() -> Rc<dyn Fn(i32) -> bool> {
     }); } CLOSURE.with(|closure| closure.clone())
 }
 fn method11() -> Rc<dyn Fn(i32) -> bool> {
-    closure4()
+    closure1()
 }
 fn method12(mut v0: Rc<dyn Fn(i32) -> bool>, mut v1: Rc<UH2>) -> bool {
     loop {
@@ -269,14 +240,9 @@ fn numbered_6(mut v0: Rc<str>, mut v1: i32, mut v2: i32, mut v3: Rc<UH0>, mut v4
                 let v7: Rc<str> = v7;
                 let v8: Rc<UH0> = v8;
                 let v9: i32 = v2.wrapping_add(1i32);
-                let v10: Rc<str> = Rc::<str>::from(format!("{}{}", v0.clone(), { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(" "); } LIT.with(|lit| lit.clone()) }));
                 let v11: Rc<str> = Rc::<str>::from((v2).to_string());
-                let v12: Rc<str> = Rc::<str>::from(format!("{}{}", v10, v11));
-                let v13: Rc<str> = Rc::<str>::from(format!("{}{}", v12, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("/"); } LIT.with(|lit| lit.clone()) }));
                 let v14: Rc<str> = Rc::<str>::from((v1).to_string());
-                let v15: Rc<str> = Rc::<str>::from(format!("{}{}", v13, v14));
-                let v16: Rc<str> = Rc::<str>::from(format!("{}{}", v15, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("\n"); } LIT.with(|lit| lit.clone()) }));
-                let v17: Rc<str> = Rc::<str>::from(format!("{}{}", v16, v7));
+                let v17: Rc<str> = string_concat(&[&*v0, " ", &*v11, "/", &*v14, "\n", &*v7]);
                 let v18: i32 = (v17.clone().len() as i32);
                 let v19: Rc<Vec<Rc<str>>> = Rc::new(unicode_segmentation::UnicodeSegmentation::graphemes(&*v17, true).map(Rc::<str>::from).collect());
                 let v20: Rc<Vec<Rc<str>>> = Rc::new((v19).as_ref().iter().rev().cloned().collect::<Vec<_>>());
@@ -307,8 +273,7 @@ fn numbered_6(mut v0: Rc<str>, mut v1: i32, mut v2: i32, mut v3: Rc<UH0>, mut v4
 fn method13(mut v0: Rc<UH0>, mut v1: i32) -> i32 {
     loop {
         match Rc::unwrap_or_clone(v0) {
-            UH0::UH0_Cons(v2, v3) => {
-                let v2: Rc<str> = v2;
+            UH0::UH0_Cons(_, v3) => {
                 let mut v3: Rc<UH0> = v3;
                 let v4: i32 = v1.wrapping_add(1i32);
                 (v0, v1) = (v3, v4);
@@ -334,7 +299,7 @@ fn cell_posts_by_5(mut v0: Rc<dyn Fn(i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>>>, mu
         }
     };
     let v9: Rc<str> = Rc::<str>::from((v1).to_string());
-    let v10: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("c"); } LIT.with(|lit| lit.clone()) }, v9));
+    let v10: Rc<str> = string_concat(&["c", &*v9]);
     let v11: i32 = 0i32;
     let v12: i32 = method13(v8.clone(), v11);
     let v13: i32 = 1i32;
@@ -423,22 +388,63 @@ fn framed_by_1(mut v0: Rc<dyn Fn(i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>>>, mut v1
     let v12: Rc<RefCell<Vec<Rc<str>>>> = Rc::new(RefCell::new((v11).as_ref().clone()));
     let v13: Rc<str> = { thread_local!{ static LIT: Rc<str> = Rc::<str>::from(","); } LIT.with(|lit| lit.clone()) };
     let v14: Rc<str> = Rc::<str>::from((*v12.borrow()).join(&*v13));
-    let v15: Rc<str> = Rc::<str>::from(format!("{}{}", { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("["); } LIT.with(|lit| lit.clone()) }, v14));
-    let v16: Rc<str> = Rc::<str>::from(format!("{}{}", v15, { thread_local!{ static LIT: Rc<str> = Rc::<str>::from("]"); } LIT.with(|lit| lit.clone()) }));
+    let v16: Rc<str> = string_concat(&["[", &*v14, "]"]);
     v16
 }
-fn closure0() -> Rc<dyn Fn(Rc<str>, Rc<str>) -> Rc<str>> {
-    thread_local!{ static CLOSURE: Rc<dyn Fn(Rc<str>, Rc<str>) -> Rc<str>> = Rc::new(move |mut v0: Rc<str>, mut v1: Rc<str>| -> Rc<str> {
-        let v2: Rc<dyn Fn(i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>>> = closure1(v0.clone());
-        let mut v3: Rc<dyn Fn(Rc<str>) -> i32> = closure3(v0);
-        let v4: Rc<str> = xc_cells::xc_file_cells(&*v1);
+fn from_17(mut v0: serde_json::Value, mut v1: i32, mut v2: Rc<UH0>) -> Rc<UH0> {
+    loop {
+        let mut v3: bool = v1 < 0i32;
+        if v3 {
+            return v2;
+        } else {
+            let v4: i32 = v1.wrapping_sub(1i32);
+            let mut v5: usize = ((v1) as usize);
+            let v6: serde_json::Value = v0.get(v5).cloned().unwrap_or_default();
+            let v7: Rc<str> = Rc::<str>::from(v6.as_str().unwrap_or(""));
+            let v8: Rc<UH0> = Rc::new(UH0::UH0_Cons(v7, v2));
+            (v1, v2) = (v4, v8);
+            continue;
+        }
+    }
+}
+fn closure3(mut v0: Rc<str>, mut v1: i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>> {
+    Rc::new(move |mut v2: Rc<str>| -> Rc<UH0> {
+        let mut v3: Rc<str> = xc_posted::xc_posted_text(&*v0, &*v2);
+        let v4: Rc<str> = xc_chunks::xc_cell_chunks(&*v0, v1, &*v3);
         let mut v5: serde_json::Value = serde_json::from_str::<serde_json::Value>(&*v4).unwrap_or_default();
         let v6: usize = v5.as_array().map_or(0, Vec::len);
         let v7: i32 = ((v6) as i32);
         let v8: i32 = v7.wrapping_sub(1i32);
         let v9: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
-        let v10: Rc<UH0> = from_0(v5, v8, v9);
-        framed_by_1(v2, v3, v10)
+        from_17(v5, v8, v9)
+    })
+}
+fn closure2(mut v0: Rc<str>) -> Rc<dyn Fn(i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>>> {
+    Rc::new(move |mut v1: i32| -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>> {
+        closure3(v0.clone(), v1)
+    })
+}
+fn closure4(mut v0: Rc<str>) -> Rc<dyn Fn(Rc<str>) -> i32> {
+    Rc::new(move |mut v1: Rc<str>| -> i32 {
+        let v2: i32 = xc_weights::xc_weight(&*v0, &*v1);
+        v2
+    })
+}
+fn frames_pair_0(mut v0: Rc<str>, mut v1: Rc<str>) -> Rc<str> {
+    let v2: Rc<dyn Fn(i32) -> Rc<dyn Fn(Rc<str>) -> Rc<UH0>>> = closure2(v1.clone());
+    let mut v3: Rc<dyn Fn(Rc<str>) -> i32> = closure4(v1);
+    let v4: Rc<str> = xc_cells::xc_file_cells(&*v0);
+    let mut v5: serde_json::Value = serde_json::from_str::<serde_json::Value>(&*v4).unwrap_or_default();
+    let v6: usize = v5.as_array().map_or(0, Vec::len);
+    let v7: i32 = ((v6) as i32);
+    let v8: i32 = v7.wrapping_sub(1i32);
+    let v9: Rc<UH0> = { thread_local!{ static CASE: Rc<UH0> = Rc::new(UH0::UH0_Nil); } CASE.with(|case| case.clone()) };
+    let v10: Rc<UH0> = from_17(v5, v8, v9);
+    framed_by_1(v2, v3, v10)
+}
+fn closure0() -> Rc<dyn Fn(Rc<str>, Rc<str>) -> Rc<str>> {
+    thread_local!{ static CLOSURE: Rc<dyn Fn(Rc<str>, Rc<str>) -> Rc<str>> = Rc::new(move |mut v0: Rc<str>, mut v1: Rc<str>| -> Rc<str> {
+        frames_pair_0(v1, v0)
     }); } CLOSURE.with(|closure| closure.clone())
 }
 pub fn xc_frames(v0: &str, v1: &str) -> Rc<str> {

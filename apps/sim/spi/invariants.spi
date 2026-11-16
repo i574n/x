@@ -12,11 +12,11 @@
 
 :== demand = { id : string; key : string }
 
-:== tally = { key : string; count : i32 }
+:== keyed_count = { key : string; count : i32 }
 
 :== snapshot =
-    { visible : list shown; wanted : list demand; starts : list tally; cancelled : list tally;
-        evicted : list tally; results : list string; evicting : bool }
+    { visible : list shown; wanted : list demand; starts : list keyed_count; cancelled : list keyed_count;
+        evicted : list keyed_count; results : list string; evicting : bool }
 
 :| rule =
     | SequentialEquivalence
@@ -110,13 +110,13 @@
 
 := withdrawn_hidden (s : snapshot) : verdict = s |> ids_where \ v => not (demanded s v)
 
-:= count_in (l : list tally) (key : string) : i32 =
-    l |> keep (\ (t : tally) => t::key = key) |> listm::fold (\ n (t : tally) => n + t::count) 0
+:= count_in (l : list keyed_count) (key : string) : i32 =
+    l |> keep (\ (t : keyed_count) => t::key = key) |> listm::fold (\ n (t : keyed_count) => n + t::count) 0
 
-:= live_compiles (s : snapshot) (t : tally) : i32 = t::count - count_in s::cancelled t::key - count_in s::evicted t::key
+:= live_compiles (s : snapshot) (t : keyed_count) : i32 = t::count - count_in s::cancelled t::key - count_in s::evicted t::key
 
 := one_compile (s : snapshot) : verdict =
-    s::starts |> keep (\ t => live_compiles s t > 1) |> each (\ (t : tally) => t::key) |> verdict_of
+    s::starts |> keep (\ t => live_compiles s t > 1) |> each (\ (t : keyed_count) => t::key) |> verdict_of
 
 := unwanted_freed (s : snapshot) : verdict =
     s::results |> keep (\ key => not (has (\ (d : demand) => d::key = key) s::wanted)) |> verdict_of
@@ -177,7 +177,7 @@
 
 := same_as_shown (id : string) : outcome = passed "a"
 
-:| tally_kind =
+:| count_kind =
     | Started
     | Cancelled
     | Evicted
@@ -191,9 +191,9 @@
 
 :| row_kind =
     | PlainRow : plain_kind
-    | TallyRow : tally_kind
+    | CountRow : count_kind
 
-:= tally_kind_of (text : string) : option tally_kind =
+:= count_kind_of (text : string) : option count_kind =
     ?= text ?|
     | "start" => Some Started
     | "cancelled" => Some Cancelled
@@ -210,9 +210,9 @@
     | _ => None
 
 := row_kind_of (text : string) : option row_kind =
-    ?= plain_kind_of text, tally_kind_of text ?|
+    ?= plain_kind_of text, count_kind_of text ?|
     | Some p, _ => Some (PlainRow p)
-    | None, Some t => Some (TallyRow t)
+    | None, Some t => Some (CountRow t)
     | None, None => None
 
 :== reading = { snap : snapshot; baselines : list (string * outcome); broken_ids : list string; strays : list string }
@@ -220,17 +220,17 @@
 := outcome_at (prefix : string) (l : fields) : outcome =
     { ok = count_at (prefix ++# "ok") l = 1; out = text_at (prefix ++# "out") l }
 
-:= tally_at (l : fields) : tally = { key = text_at "key" l; count = count_at "count" l }
+:= keyed_count_at (l : fields) : keyed_count = { key = text_at "key" l; count = count_at "count" l }
 
 := with_snap (r : reading) (f : snapshot -> snapshot) : reading = { r ?| snap = f r::snap }
 
 := add_visible (v : shown) (s : snapshot) : snapshot = { s ?| visible = listm::append s::visible [ v ] }
 
-:= add_start (t : tally) (s : snapshot) : snapshot = { s ?| starts = listm::append s::starts [ t ] }
+:= add_start (t : keyed_count) (s : snapshot) : snapshot = { s ?| starts = listm::append s::starts [ t ] }
 
-:= add_cancelled (t : tally) (s : snapshot) : snapshot = { s ?| cancelled = t :: s::cancelled }
+:= add_cancelled (t : keyed_count) (s : snapshot) : snapshot = { s ?| cancelled = t :: s::cancelled }
 
-:= add_evicted (t : tally) (s : snapshot) : snapshot = { s ?| evicted = t :: s::evicted }
+:= add_evicted (t : keyed_count) (s : snapshot) : snapshot = { s ?| evicted = t :: s::evicted }
 
 := add_wanted (d : demand) (s : snapshot) : snapshot = { s ?| wanted = d :: s::wanted }
 
@@ -247,8 +247,8 @@
     := v = shown_at l
     based (with_snap r (add_visible v)) l v
 
-:= tally_into (r : reading) (t : tally_kind) (l : fields) : reading =
-    := n = tally_at l
+:= count_into (r : reading) (t : count_kind) (l : fields) : reading =
+    := n = keyed_count_at l
     ?= t ?|
     | Started => with_snap r (add_start n)
     | Cancelled => with_snap r (add_cancelled n)
@@ -272,7 +272,7 @@
 := kind_row (r : reading) (k : row_kind) (l : fields) : reading =
     ?= k ?|
     | PlainRow p => plain_row r p l
-    | TallyRow t => tally_into r t l
+    | CountRow t => count_into r t l
 
 := row_of (r : reading) (kind : string) (l : fields) : reading =
     ?= row_kind_of kind ?|
@@ -356,7 +356,7 @@
     no_stale s |> verdict_text |> _assert_eq "FAIL[1,2]"
     withdrawn_hidden s |> verdict_text |> _assert_eq "FAIL[2]"
 
-:= k1_count (n : i32) : list tally = [ { key = "k1"; count = n } ]
+:= k1_count (n : i32) : list keyed_count = [ { key = "k1"; count = n } ]
 
 := restarted (cancelled : i32) (evicted : i32) : snapshot =
     := s = settled ()

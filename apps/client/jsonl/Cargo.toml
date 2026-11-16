@@ -14,4 +14,3 @@ path = "jsonl.rs"
 
 [dependencies]
 xc_select = { path = "../select" }
-serde_json = { workspace = true }
