@@ -11,7 +11,7 @@ Assert-SpiralBeside
 . (Join-Path $SpiralRoot 'lib/spiral/lib.ps1')
 Set-Location $PSScriptRoot
 
-$bundle = Join-Path $SpiralRoot 'apps/compiler/tmp'
+$bundle = Join-Path $SpiralRoot 'apps/compiler'
 $compiler = Ensure-SpiralCompiler
 $env:SPIRAL_COMPILER_PACKAGE_DIR = & { . (Join-Path $SpiralRoot 'apps/compiler/scripts/env.ps1'); Get-SpiralPackageDir }
 $env:SPIRAL_DOTNET = $compiler.Dotnet

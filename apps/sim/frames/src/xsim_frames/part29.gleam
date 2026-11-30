@@ -1,24 +1,377 @@
-import gleam/bit_array
 import gleam/dict
 import gleam/dynamic.{type Dynamic}
 import gleam/erlang/atom
 import gleam/int
-import gleam/option
-import gleam/pair
-import gleam/result
 import gleam/string
-import xsim_frames/types.{type Uh3, type Uh29, type Uh37, type Uh36, type Us112, type Us113, Uh29Cons, Uh29Nil, Uh37Cons, Uh37Nil, Uh3Cons, Uh3Nil, Us109None, Us109Some, Us110None, Us110Some, Us112Elsewhere, Us112Following, Us112Lookup, Us112SearchAll, Us112SearchRecent, Us112Single, Us112Timeline, Us112UsersBy, Us112UsersByIds, Us113Error, Us113Ok, Us2None, Us2Some, Us3None, Us3Some}
-import xsim_frames/part1.{closure1, count_of_text_10, erlang_term_apply, erlang_term_coerce, erlang_term_tuple, method4, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2}
-import xsim_frames/part11.{method299}
-import xsim_frames/part28.{cas_redirect_568, cas_table_557, cas_url_567}
+import xsim_frames/types.{type Uh3, type Us2, type Uh13, type Uh29, type Uh37, type Uh36, type Uh40, Uh29Cons, Uh29Nil, Uh37Cons, Uh37Nil, Uh3Cons, Uh3Nil, Uh40Nil, Uh45Text, Uh46Cons, Uh46Nil, Uh50Cons, Uh50Nil, Uh51Cons, Uh51Nil, Uh52Cons, Uh52Nil, Us105H1, Us106Heading, Us109None, Us109Some, Us110None, Us110Some, Us2None, Us2Some, Us3None, Us3Some}
+import xsim_frames/part1.{count_of_text_10, erlang_term_apply, erlang_term_coerce, erlang_term_tuple, method4, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2}
+import xsim_frames/part11.{items_from_300, method299}
+import xsim_frames/part24.{method462}
+import xsim_frames/part27.{element_515, escape_509, joined_524, markup_text_518, trusted_504}
+import xsim_frames/part28.{blocks_html_501, concat_548, method547, method553, method554}
+import xsim_frames/part3.{method56, method57}
 
-pub fn cas_or_local_556(_v0: String, _v1: String, _v2: dict.Dict(String, Dynamic), _v3: dict.Dict(String, Dynamic), _v4: Int, _v5: dict.Dict(String, Dynamic), _v6: String, _v7: Dynamic, _v8: Uh3, _v9: Dynamic, _v10: dict.Dict(String, Nil), _v11: Int, _v12: Uh36, v13: String, _v14: String, v15: String, v16: String) -> String {
+pub fn link_tail_555(v0: String, v1: String) -> String {
+    let v2 = v0 == "down"
+    let v5 =
+        case v2 {
+            True -> {
+                ""
+            }
+            False -> {
+                let v4 = { "&d=" } <> { v0 }
+                v4
+            }
+        }
+    let v6 = v1 == ""
+    let v9 =
+        case v6 {
+            True -> {
+                ""
+            }
+            False -> {
+                let v8 = { "&mix=" } <> { v1 }
+                v8
+            }
+        }
+    let v10 = { v5 } <> { v9 }
+    v10
+}
+
+pub fn next_link_552(v0: String, v1: Uh3, v2: Uh13, v3: String, v4: Uh40) -> String {
+    let v5 = ""
+    let v6 = method553(v1, v5)
+    let v7 = { "f=" } <> { v6 }
+    let v8 = { v7 } <> { "&c=" }
+    let v10 = method554(v2, Uh3Nil)
+    let v11 = method553(v10, v5)
+    let v12 = { v8 } <> { v11 }
+    case v4  {
+        Uh40Nil -> v5
+        _ -> {
+            let v13 = link_tail_555(v3, v0)
+            let v14 = { "\n<a class=\"more\" href=\"/timeline?" } <> { v12 }
+            let v15 = { v14 } <> { v13 }
+            let v16 = { v15 } <> { "\">next</a>" }
+            v16
+        }
+    }
+}
+
+pub fn page_html_500(v0: String, v1: Uh3, v2: String, v3: Uh13, v4: Uh40) -> String {
+    let v7 = Uh45Text("Following")
+    let v9 = Uh46Cons(v7, Uh46Nil)
+    let v10 = Us106Heading(Us105H1, v9)
+    let v12 = Uh50Cons(v10, Uh50Nil)
+    let v13 = blocks_html_501(v12)
+    let v17 = trusted_504("@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');@font-face{font-family:'XSans';src:url(/media/fonts/sans.woff2) format('woff2'),url(/media/fonts/sans.ttf) format('truetype');font-display:swap}body{background:#000;color:rgb(231,233,234);-webkit-font-smoothing:antialiased;font-family:'XSans','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:20px;max-width:600px;margin:0 auto;padding:0}img{max-width:100%;height:auto;border-radius:16px;margin:8px 0;display:block}article{border-bottom:1px solid rgb(47,51,54)}article:hover{background:rgba(255,255,255,.03)}.row{display:flex;gap:8px;padding:12px 16px}.avatar{width:40px;height:40px;border-radius:9999px;background:rgb(47,51,54);flex:0 0 40px;overflow:hidden}.avatar img{width:40px;height:40px;margin:0;border-radius:9999px;object-fit:cover}.content{flex:1 1 auto;min-width:0}article p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.content>p:first-child{color:rgb(113,118,123);font-size:15px;margin:0 0 4px}article strong{color:rgb(231,233,234);font-weight:700;font-size:15px}.actions{min-height:20px;margin:12px 0 0}p.counts{color:rgb(113,118,123);font-size:13px;line-height:20px;margin:0}blockquote.quoted{color:rgb(139,152,165);font-size:14px}.repost{opacity:.6;border-left:3px solid #999;padding-left:.6em}.quoted{border-left:3px solid #48c;margin:.3em 0 .3em .6em;padding-left:.6em}.nav{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);padding:10px 16px;border-bottom:1px solid rgb(47,51,54);font-size:14px}h1{font-size:20px;font-weight:800;padding:8px 16px;margin:0}a.dir{color:rgb(65,155,239);text-decoration:none;margin-right:1em}")
+    let v18 = element_515("style", Uh51Nil, v17)
+    let v20 = "class"
+    let v21 = "nav"
+    let v25 = "/timeline"
+    let v27 = Uh51Cons("action", v25, Uh51Nil)
+    let v28 = Uh51Cons("method", "get", v27)
+    let v29 = Uh51Cons(v20, v21, v28)
+    let v31 = "type"
+    let v36 = Uh51Cons("name", "from", Uh51Nil)
+    let v37 = Uh51Cons(v31, "date", v36)
+    let v39 = trusted_504("")
+    let v40 = element_515("input", v37, v39)
+    let v44 = Uh51Cons(v31, "submit", Uh51Nil)
+    let v46 = escape_509("Go to date")
+    let v47 = element_515("button", v44, v46)
+    let v48 = joined_524(v40, v47)
+    let v49 = element_515("form", v29, v48)
+    let v51 = Uh51Cons(v20, v21, Uh51Nil)
+    let v52 = "a"
+    let v53 = "dir"
+    let v54 = "href"
+    let v56 = Uh51Cons(v54, v25, Uh51Nil)
+    let v57 = Uh51Cons(v20, v53, v56)
+    let v59 = escape_509("Newest first")
+    let v60 = element_515(v52, v57, v59)
+    let v63 = Uh51Cons(v54, "/timeline?d=up", Uh51Nil)
+    let v64 = Uh51Cons(v20, v53, v63)
+    let v66 = escape_509("Oldest first")
+    let v67 = element_515(v52, v64, v66)
+    let v68 = joined_524(v60, v67)
+    let v69 = element_515(v21, v51, v68)
+    let v71 = method547(v4, Uh52Nil)
+    let v72 = Uh52Cons(v13, v71)
+    let v73 = Uh52Cons(v69, v72)
+    let v74 = Uh52Cons(v49, v73)
+    let v75 = Uh52Cons(v18, v74)
+    let v76 = concat_548(v75)
+    let v77 = markup_text_518(v76)
+    let v78 = next_link_552(v0, v1, v3, v2, v4)
+    let v79 = { v77 } <> { v78 }
+    let v80 = { v79 } <> { "\n<script>(function(){var busy=!1;function last(){var a=document.querySelectorAll('a.more');return a.length?a[a.length-1]:null}function more(){var a=last();if(!a||busy)return;busy=!0;fetch(a.getAttribute('href')).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');var fa=1;d.querySelectorAll('article.post').forEach(function(x){var y=document.importNode(x,!0);if(fa){y.dataset.c=a.getAttribute('href');fa=0}a.parentNode.insertBefore(y,a)});var n=d.querySelector('a.more');if(n){a.setAttribute('href',n.getAttribute('href'));busy=!1;check()}else a.remove()}).catch(function(){busy=!1})}var base=location.pathname+location.search;function track(){var q=document.querySelectorAll('article.post[data-c]'),c=base;for(var i=0;i<q.length;i++){if(q[i].getBoundingClientRect().top>80)break;c=q[i].dataset.c}if(c!==location.pathname+location.search)history.replaceState(null,'',c)}function check(){var a=last();if(a&&a.getBoundingClientRect().top<innerHeight*2)more()}addEventListener('scroll',function(){check();track()},{passive:!0});check()})()</script>" }
+    v80
+}
+
+pub fn method557(v0: String, v1: Uh3, v2: Uh3) -> Uh3 {
+    case v1  {
+        Uh3Cons(v3, v4) -> {
+            let v5 = method557(v0, v4, v2)
+            let v6 = v3 |> string.lowercase
+            let v7 = v6 |> string.starts_with(v0)
+            case v7 {
+                True -> Uh3Cons(v3, v5)
+                False -> v5
+            }
+        }
+        Uh3Nil -> v2
+    }
+}
+
+pub fn header_value_556(v0: String, v1: String) -> String {
+    let v2 = v0 |> string.lowercase
+    let v3 = { v2 } <> { ":" }
+    let v4 = v1 == ""
+    let v8 =
+        case v4 {
+            True -> Uh3Nil
+            False -> {
+                split_list_2("\r\n", v1)
+            }
+        }
+    let v10 = method557(v3, v8, Uh3Nil)
+    case v10  {
+        Uh3Cons(v11, v12) -> {
+            let v13 = spiral_string_length(v3)
+            let v14 = spiral_string_length(v11)
+            let v15 = spiral_wrap_signed(v14 - v13, 32)
+            let v16 = spiral_wrap_signed(v13 + v15, 32)
+            let v17 = spiral_wrap_signed(v16 - 1, 32)
+            let v18 = spiral_string_slice(v11, v13, v17)
+            let v19 = spiral_string_length(v18)
+            let v21 = method56(v18, v19, 0)
+            let v22 = spiral_wrap_signed(v19 - 1, 32)
+            let v23 = spiral_string_slice(v18, v21, v22)
+            let v24 = spiral_string_length(v23)
+            let v25 = method57(v23, v24)
+            spiral_string_slice(v23, 0, v25)
+        }
+        Uh3Nil -> {
+            ""
+        }
+    }
+}
+
+pub fn tx_561(v0: String) -> Dynamic {
+    erlang_term_coerce(v0)
+}
+
+pub fn cas_key_560(v0: String) -> Dynamic {
+    let v2 = atom.create("xsim_media_cas")
+    let v3 = erlang_term_coerce(v2)
+    let v4 = tx_561(v0)
+    let v5 = []
+    let v6 = [v4, ..v5]
+    let v7 = [v3, ..v6]
+    erlang_term_tuple(v7)
+}
+
+pub fn call_562(v0: String, v1: String, v2: Uh29) -> Dynamic {
+    let v3 = atom.create(v0)
+    let v4 = atom.create(v1)
+    let v5 = []
+    let v6 = method299(v2, v5)
+    erlang_term_apply(v3, v4, v6)
+}
+
+pub fn text_or_empty_564(v0: Us2) -> String {
+    case v0  {
+        Us2None -> {
+            ""
+        }
+        Us2Some(v1) -> v1
+    }
+}
+
+pub fn split_all_566(v0: String, v1: String) -> Dynamic {
+    let v4 = tx_561(v0)
+    let v5 = tx_561(v1)
+    let v7 = atom.create("global")
+    let v8 = erlang_term_coerce(v7)
+    let v9 = []
+    let v10 = [v8, ..v9]
+    let v11 = erlang_term_coerce(v10)
+    let v13 = Uh29Cons(v11, Uh29Nil)
+    let v14 = Uh29Cons(v5, v13)
+    let v15 = Uh29Cons(v4, v14)
+    call_562("binary", "split", v15)
+}
+
+pub fn cas_pair_568(v0: Dynamic) -> Uh29 {
+    let v4 = tx_561("\t")
+    let v6 = Uh29Cons(v4, Uh29Nil)
+    let v7 = Uh29Cons(v0, v6)
+    let v8 = call_562("binary", "split", v7)
+    let v10 = atom.create("erlang")
+    let v12 = atom.create("length")
+    let v13 = []
+    let v14 = [v8, ..v13]
+    let v15 = erlang_term_apply(v10, v12, v14)
+    let v16 = erlang_term_coerce(v15)
+    let v17 = v16 == 2
+    case v17 {
+        True -> {
+            let v18 = erlang_term_coerce(1)
+            let v19 = "lists"
+            let v20 = atom.create(v19)
+            let v21 = "nth"
+            let v22 = atom.create(v21)
+            let v23 = []
+            let v24 = [v8, ..v23]
+            let v25 = [v18, ..v24]
+            let v26 = erlang_term_apply(v20, v22, v25)
+            let v27 = erlang_term_coerce(2)
+            let v28 = atom.create(v19)
+            let v29 = atom.create(v21)
+            let v30 = []
+            let v31 = [v8, ..v30]
+            let v32 = [v27, ..v31]
+            let v33 = erlang_term_apply(v28, v29, v32)
+            let v34 = []
+            let v35 = [v33, ..v34]
+            let v36 = [v26, ..v35]
+            let v37 = erlang_term_tuple(v36)
+            Uh29Cons(v37, Uh29Nil)
+        }
+        False -> Uh29Nil
+    }
+}
+
+pub fn method567(v0: Uh29, v1: Uh29) -> Uh29 {
+    case v0  {
+        Uh29Cons(v2, v3) -> {
+            let v4 = method567(v3, v1)
+            let v5 = cas_pair_568(v2)
+            method462(v5, v4)
+        }
+        Uh29Nil -> v1
+    }
+}
+
+pub fn cas_table_of_565(v0: String) -> Dynamic {
+    let v2 = split_all_566(v0, "\n")
+    let v4 = atom.create("lists")
+    let v6 = atom.create("reverse")
+    let v7 = []
+    let v8 = [v2, ..v7]
+    let v9 = erlang_term_apply(v4, v6, v8)
+    let v11 = items_from_300(v9, Uh29Nil)
+    let v13 = method567(v11, Uh29Nil)
+    let v16 = []
+    let v17 = method299(v13, v16)
+    let v18 = erlang_term_coerce(v17)
+    let v20 = Uh29Cons(v18, Uh29Nil)
+    call_562("maps", "from_list", v20)
+}
+
+pub fn cas_load_563(v0: String) -> Dynamic {
+    let v1 = erlang_term_coerce(v0)
+    let v3 = atom.create("unicode")
+    let v5 = atom.create("characters_to_list")
+    let v6 = []
+    let v7 = [v1, ..v6]
+    let v8 = erlang_term_apply(v3, v5, v7)
+    let v10 = atom.create("file")
+    let v12 = atom.create("read_file")
+    let v13 = []
+    let v14 = [v8, ..v13]
+    let v15 = erlang_term_apply(v10, v12, v14)
+    let v16 = erlang_term_coerce(1)
+    let v17 = "erlang"
+    let v18 = atom.create(v17)
+    let v19 = "element"
+    let v20 = atom.create(v19)
+    let v21 = []
+    let v22 = [v15, ..v21]
+    let v23 = [v16, ..v22]
+    let v24 = erlang_term_apply(v18, v20, v23)
+    let v26 = atom.create("ok")
+    let v27 = erlang_term_coerce(v26)
+    let v28 = v24 == v27
+    let v39 =
+        case v28 {
+            True -> {
+                let v29 = erlang_term_coerce(2)
+                let v30 = atom.create(v17)
+                let v31 = atom.create(v19)
+                let v32 = []
+                let v33 = [v15, ..v32]
+                let v34 = [v29, ..v33]
+                let v35 = erlang_term_apply(v30, v31, v34)
+                let v36 = erlang_term_coerce(v35)
+                Us2Some(v36)
+            }
+            False -> Us2None
+        }
+    let v40 = text_or_empty_564(v39)
+    let v41 = cas_table_of_565(v40)
+    let v44 = cas_key_560(v0)
+    let v46 = Uh29Cons(v41, Uh29Nil)
+    let v47 = Uh29Cons(v44, v46)
+    let _v48 = call_562("persistent_term", "put", v47)
+    v41
+}
+
+pub fn cas_table_559(v0: String) -> Dynamic {
+    let v2 = atom.create("none")
+    let v3 = erlang_term_coerce(v2)
+    let v6 = cas_key_560(v0)
+    let v8 = Uh29Cons(v3, Uh29Nil)
+    let v9 = Uh29Cons(v6, v8)
+    let v10 = call_562("persistent_term", "get", v9)
+    let v11 = v10 == v3
+    case v11 {
+        True -> cas_load_563(v0)
+        False -> v10
+    }
+}
+
+pub fn cas_url_569(v0: Dynamic, v1: String) -> String {
+    let v4 = tx_561(v1)
+    let v6 = tx_561("")
+    let v8 = Uh29Cons(v6, Uh29Nil)
+    let v9 = Uh29Cons(v0, v8)
+    let v10 = Uh29Cons(v4, v9)
+    let v11 = call_562("maps", "get", v10)
+    erlang_term_coerce(v11)
+}
+
+pub fn cas_redirect_570(v0: String) -> String {
+    let v1 = { "\r\nLocation: " } <> { v0 }
+    let v2 = { v1 } <> { "\r\nCache-Control: public, max-age=86400" }
+    let v3 = int.to_string(302)
+    let v4 = { "HTTP/1.1 " } <> { v3 }
+    let v5 = { v4 } <> { " " }
+    let v6 = { v5 } <> { "Status" }
+    let v8 = erlang_term_coerce("")
+    let v10 = atom.create("erlang")
+    let v12 = atom.create("byte_size")
+    let v13 = []
+    let v14 = [v8, ..v13]
+    let v15 = erlang_term_apply(v10, v12, v14)
+    let v16 = erlang_term_coerce(v15)
+    let v17 = int.to_string(v16)
+    let v18 = { "\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " } <> { v17 }
+    let v19 = { v18 } <> { v2 }
+    let v20 = { v19 } <> { "\r\nConnection: close\r\n\r\n" }
+    let v21 = { v6 } <> { v20 }
+    let v22 = { v21 } <> { "" }
+    v22
+}
+
+pub fn cas_or_local_558(_v0: String, _v1: String, _v2: dict.Dict(String, Dynamic), _v3: dict.Dict(String, Dynamic), _v4: Int, _v5: dict.Dict(String, Dynamic), _v6: String, _v7: Dynamic, _v8: Uh3, _v9: Dynamic, _v10: dict.Dict(String, Nil), _v11: Int, _v12: Uh36, v13: String, _v14: String, v15: String, v16: String) -> String {
     let v17 = { v13 } <> { "-cas.tsv" }
-    let v18 = cas_table_557(v17)
-    let v19 = cas_url_567(v18, v15)
+    let v18 = cas_table_559(v17)
+    let v19 = cas_url_569(v18, v15)
     let v20 = v19 != ""
     case v20 {
-        True -> cas_redirect_568(v19)
+        True -> cas_redirect_570(v19)
         False -> {
             let v22 = v15 == ""
             let v26 =
@@ -536,20 +889,20 @@ pub fn cas_or_local_556(_v0: String, _v1: String, _v2: dict.Dict(String, Dynamic
     }
 }
 
-pub fn method574(v0: Uh37, v1: Uh37) -> Uh37 {
+pub fn method576(v0: Uh37, v1: Uh37) -> Uh37 {
     case v0  {
         Uh37Cons(v2, v3, v4) -> {
-            let v5 = method574(v4, v1)
+            let v5 = method576(v4, v1)
             Uh37Cons(v2, v3, v5)
         }
         Uh37Nil -> v1
     }
 }
 
-pub fn method575(v0: Uh37, v1: Uh29) -> Uh29 {
+pub fn method577(v0: Uh37, v1: Uh29) -> Uh29 {
     case v0  {
         Uh37Cons(v2, v3, v4) -> {
-            let v5 = method575(v4, v1)
+            let v5 = method577(v4, v1)
             let v6 = atom.create(v2)
             let v7 = erlang_term_coerce(v6)
             let v8 = []
@@ -559,389 +912,5 @@ pub fn method575(v0: Uh37, v1: Uh29) -> Uh29 {
             Uh29Cons(v11, v5)
         }
         Uh37Nil -> v1
-    }
-}
-
-pub fn log_row_573(v0: String, v1: String, v2: String, _v3: String, v4: String, v5: String) -> Dynamic {
-    let v6 = v0 == "POST"
-    let v7 = "\r\n\r\n"
-    let v8 = option.from_result(result.map(string.split_once(v4, v7), pair.first))
-    let v9 = closure1(Nil)
-    let v10 = v8 |> option.map(v9)
-    let v12 = v10 |> option.unwrap(Us2None)
-    let v16 =
-        case v12  {
-            Us2None -> -1
-            Us2Some(v13) -> {
-                bit_array.byte_size(bit_array.from_string(v13))
-            }
-        }
-    let v17 = spiral_wrap_signed(v16 + 4, 32)
-    let v18 = option.from_result(result.map(string.split_once(v4, v7), pair.first))
-    let v19 = v18 |> option.map(v9)
-    let v21 = v19 |> option.unwrap(Us2None)
-    let v25 =
-        case v21  {
-            Us2None -> -1
-            Us2Some(v22) -> {
-                bit_array.byte_size(bit_array.from_string(v22))
-            }
-        }
-    let v26 = v25 < 0
-    let v33 =
-        case v26 {
-            True -> {
-                ""
-            }
-            False -> {
-                let v28 = spiral_string_length(v4)
-                let v29 = spiral_wrap_signed(v28 - v17, 32)
-                let v30 = spiral_wrap_signed(v17 + v29, 32)
-                let v31 = spiral_wrap_signed(v30 - 1, 32)
-                spiral_string_slice(v4, v17, v31)
-            }
-        }
-    let v34 = erlang_term_coerce(v33)
-    let v39 =
-        case v6 {
-            True -> {
-                Uh37Cons("body", v34, Uh37Nil)
-            }
-            False -> Uh37Nil
-        }
-    let v40 = v5 != ""
-    let v41 = erlang_term_coerce(v40)
-    let v42 = v5 == ""
-    let v47 =
-        case v42 {
-            True -> {
-                let v44 = atom.create("null")
-                erlang_term_coerce(v44)
-            }
-            False -> {
-                erlang_term_coerce(v5)
-            }
-        }
-    let v48 = erlang_term_coerce(v0)
-    let v49 = erlang_term_coerce(v1)
-    let v50 = erlang_term_coerce(v2)
-    let v52 = method574(v39, Uh37Nil)
-    let v54 = method575(v52, Uh29Nil)
-    let v56 = atom.create("context")
-    let v57 = erlang_term_coerce(v56)
-    let v58 = []
-    let v59 = [v47, ..v58]
-    let v60 = [v57, ..v59]
-    let v61 = erlang_term_tuple(v60)
-    let v63 = atom.create("authorized")
-    let v64 = erlang_term_coerce(v63)
-    let v65 = []
-    let v66 = [v41, ..v65]
-    let v67 = [v64, ..v66]
-    let v68 = erlang_term_tuple(v67)
-    let v70 = atom.create("query")
-    let v71 = erlang_term_coerce(v70)
-    let v72 = []
-    let v73 = [v50, ..v72]
-    let v74 = [v71, ..v73]
-    let v75 = erlang_term_tuple(v74)
-    let v77 = atom.create("path")
-    let v78 = erlang_term_coerce(v77)
-    let v79 = []
-    let v80 = [v49, ..v79]
-    let v81 = [v78, ..v80]
-    let v82 = erlang_term_tuple(v81)
-    let v84 = atom.create("method")
-    let v85 = erlang_term_coerce(v84)
-    let v86 = []
-    let v87 = [v48, ..v86]
-    let v88 = [v85, ..v87]
-    let v89 = erlang_term_tuple(v88)
-    let v90 = []
-    let v91 = method299(v54, v90)
-    let v92 = [v61, ..v91]
-    let v93 = [v68, ..v92]
-    let v94 = [v75, ..v93]
-    let v95 = [v82, ..v94]
-    let v96 = [v89, ..v95]
-    let v97 = erlang_term_coerce(v96)
-    let v99 = atom.create("maps")
-    let v101 = atom.create("from_list")
-    let v102 = []
-    let v103 = [v97, ..v102]
-    erlang_term_apply(v99, v101, v103)
-}
-
-pub fn logged_572(v0: String, v1: String, v2: String, v3: String, v4: String, v5: String, v6: String) -> Nil {
-    let v7 = log_row_573(v1, v2, v3, v4, v5, v6)
-    let v9 = atom.create("json")
-    let v11 = atom.create("encode")
-    let v12 = []
-    let v13 = [v7, ..v12]
-    let v14 = erlang_term_apply(v9, v11, v13)
-    let v16 = atom.create("erlang")
-    let v18 = atom.create("iolist_to_binary")
-    let v19 = []
-    let v20 = [v14, ..v19]
-    let v21 = erlang_term_apply(v16, v18, v20)
-    let v22 = erlang_term_coerce(v21)
-    let v23 = { v22 } <> { "\n" }
-    let v24 = erlang_term_coerce(v0)
-    let v25 = erlang_term_coerce(v23)
-    let v27 = atom.create("append")
-    let v28 = erlang_term_coerce(v27)
-    let v29 = []
-    let v30 = [v28, ..v29]
-    let v31 = erlang_term_coerce(v30)
-    let v33 = atom.create("file")
-    let v35 = atom.create("write_file")
-    let v36 = []
-    let v37 = [v31, ..v36]
-    let v38 = [v25, ..v37]
-    let v39 = [v24, ..v38]
-    let v40 = erlang_term_apply(v33, v35, v39)
-    let v42 = atom.create("ok")
-    let v43 = erlang_term_coerce(v42)
-    let _v44 = v40 == v43
-    Nil
-}
-
-pub fn ok_c153(capt: Nil) -> fn(Dynamic) -> Us113 {
-    fn (v0) {
-        Us113Ok(v0)
-    }
-}
-
-pub fn method579() -> fn(Dynamic) -> Us113 {
-    ok_c153(Nil)
-}
-
-pub fn error_c154(capt: Nil) -> fn(Nil) -> Us113 {
-    fn (dom) {
-        Us113Error
-    }
-}
-
-pub fn method580() -> fn(Nil) -> Us113 {
-    error_c154(Nil)
-}
-
-pub fn route_of_578(_v0: String, _v1: String, _v2: dict.Dict(String, Dynamic), v3: dict.Dict(String, Dynamic), _v4: Int, _v5: dict.Dict(String, Dynamic), _v6: String, _v7: Dynamic, _v8: Uh3, _v9: Dynamic, _v10: dict.Dict(String, Nil), _v11: Int, _v12: Uh36, _v13: String, _v14: String, v15: String) -> Us112 {
-    let v16 = v15 == ""
-    let v20 =
-        case v16 {
-            True -> Uh3Nil
-            False -> {
-                split_list_2("/", v15)
-            }
-        }
-    case v20  {
-        Uh3Cons(v21, v22) -> {
-            let v23 = "" == v21
-            case v23 {
-                True -> {
-                    case v22  {
-                        Uh3Cons(v24, v25) -> {
-                            let v26 = "2" == v24
-                            case v26 {
-                                True -> {
-                                    case v25  {
-                                        Uh3Cons(v27, v28) -> {
-                                            let v29 = "users" == v27
-                                            case v29 {
-                                                True -> {
-                                                    case v28  {
-                                                        Uh3Cons(v30, v31) -> {
-                                                            let v32 = "by" == v30
-                                                            case v32 {
-                                                                True -> {
-                                                                    case v31  {
-                                                                        Uh3Cons(v34, v35) -> {
-                                                                            case v35  {
-                                                                                Uh3Nil -> {
-                                                                                    let v36 = dict.has_key(v3, v30)
-                                                                                    let v37 = v36 == False
-                                                                                    case v37 {
-                                                                                        True -> Us112Elsewhere
-                                                                                        False -> {
-                                                                                            let v39 = v34 == "following"
-                                                                                            case v39 {
-                                                                                                True -> {
-                                                                                                    let v40 = dict.get(v3, v30)
-                                                                                                    let v41 = method579()
-                                                                                                    let v42 = method580()
-                                                                                                    let v43 = case v40 { Ok(x) -> v41(x) Error(x) -> v42(x) }
-                                                                                                    let v48 =
-                                                                                                        case v43  {
-                                                                                                            Us113Error -> Us110None
-                                                                                                            Us113Ok(v44) -> Us110Some(v44)
-                                                                                                        }
-                                                                                                    let v52 =
-                                                                                                        case v48  {
-                                                                                                            Us110None -> panic as "dict.present: the key is not in the dict"
-                                                                                                            Us110Some(v49) -> v49
-                                                                                                        }
-                                                                                                    Us112Following(v52)
-                                                                                                }
-                                                                                                False -> {
-                                                                                                    let v54 = v34 == "tweets"
-                                                                                                    case v54 {
-                                                                                                        True -> {
-                                                                                                            let v55 = dict.get(v3, v30)
-                                                                                                            let v56 = method579()
-                                                                                                            let v57 = method580()
-                                                                                                            let v58 = case v55 { Ok(x) -> v56(x) Error(x) -> v57(x) }
-                                                                                                            let v63 =
-                                                                                                                case v58  {
-                                                                                                                    Us113Error -> Us110None
-                                                                                                                    Us113Ok(v59) -> Us110Some(v59)
-                                                                                                                }
-                                                                                                            let v67 =
-                                                                                                                case v63  {
-                                                                                                                    Us110None -> panic as "dict.present: the key is not in the dict"
-                                                                                                                    Us110Some(v64) -> v64
-                                                                                                                }
-                                                                                                            Us112Timeline(v67)
-                                                                                                        }
-                                                                                                        False -> Us112Elsewhere
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                                _ -> Us112Elsewhere
-                                                                            }
-                                                                        }
-                                                                        Uh3Nil -> Us112UsersBy
-                                                                    }
-                                                                }
-                                                                False -> {
-                                                                    case v31  {
-                                                                        Uh3Cons(v77, v78) -> {
-                                                                            case v78  {
-                                                                                Uh3Nil -> {
-                                                                                    let v79 = dict.has_key(v3, v30)
-                                                                                    let v80 = v79 == False
-                                                                                    case v80 {
-                                                                                        True -> Us112Elsewhere
-                                                                                        False -> {
-                                                                                            let v82 = v77 == "following"
-                                                                                            case v82 {
-                                                                                                True -> {
-                                                                                                    let v83 = dict.get(v3, v30)
-                                                                                                    let v84 = method579()
-                                                                                                    let v85 = method580()
-                                                                                                    let v86 = case v83 { Ok(x) -> v84(x) Error(x) -> v85(x) }
-                                                                                                    let v91 =
-                                                                                                        case v86  {
-                                                                                                            Us113Error -> Us110None
-                                                                                                            Us113Ok(v87) -> Us110Some(v87)
-                                                                                                        }
-                                                                                                    let v95 =
-                                                                                                        case v91  {
-                                                                                                            Us110None -> panic as "dict.present: the key is not in the dict"
-                                                                                                            Us110Some(v92) -> v92
-                                                                                                        }
-                                                                                                    Us112Following(v95)
-                                                                                                }
-                                                                                                False -> {
-                                                                                                    let v97 = v77 == "tweets"
-                                                                                                    case v97 {
-                                                                                                        True -> {
-                                                                                                            let v98 = dict.get(v3, v30)
-                                                                                                            let v99 = method579()
-                                                                                                            let v100 = method580()
-                                                                                                            let v101 = case v98 { Ok(x) -> v99(x) Error(x) -> v100(x) }
-                                                                                                            let v106 =
-                                                                                                                case v101  {
-                                                                                                                    Us113Error -> Us110None
-                                                                                                                    Us113Ok(v102) -> Us110Some(v102)
-                                                                                                                }
-                                                                                                            let v110 =
-                                                                                                                case v106  {
-                                                                                                                    Us110None -> panic as "dict.present: the key is not in the dict"
-                                                                                                                    Us110Some(v107) -> v107
-                                                                                                                }
-                                                                                                            Us112Timeline(v110)
-                                                                                                        }
-                                                                                                        False -> Us112Elsewhere
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                                _ -> Us112Elsewhere
-                                                                            }
-                                                                        }
-                                                                        _ -> Us112Elsewhere
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                        Uh3Nil -> Us112UsersByIds
-                                                    }
-                                                }
-                                                False -> {
-                                                    let v124 = "tweets" == v27
-                                                    case v124 {
-                                                        True -> {
-                                                            case v28  {
-                                                                Uh3Cons(v126, v127) -> {
-                                                                    case v127  {
-                                                                        Uh3Nil -> Us112Single(v126)
-                                                                        _ -> {
-                                                                            let v129 = "search" == v126
-                                                                            case v129 {
-                                                                                True -> {
-                                                                                    case v127  {
-                                                                                        Uh3Cons(v130, v131) -> {
-                                                                                            case v131  {
-                                                                                                Uh3Nil -> {
-                                                                                                    let v132 = v130 == "recent"
-                                                                                                    case v132 {
-                                                                                                        True -> Us112SearchRecent
-                                                                                                        False -> {
-                                                                                                            let v134 = v130 == "all"
-                                                                                                            case v134 {
-                                                                                                                True -> Us112SearchAll
-                                                                                                                False -> Us112Elsewhere
-                                                                                                            }
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                                _ -> Us112Elsewhere
-                                                                                            }
-                                                                                        }
-                                                                                        _ -> panic as "spiral: union case ruled out by partial evaluation"
-                                                                                    }
-                                                                                }
-                                                                                False -> Us112Elsewhere
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                                Uh3Nil -> Us112Lookup
-                                                            }
-                                                        }
-                                                        False -> Us112Elsewhere
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        _ -> Us112Elsewhere
-                                    }
-                                }
-                                False -> Us112Elsewhere
-                            }
-                        }
-                        _ -> Us112Elsewhere
-                    }
-                }
-                False -> Us112Elsewhere
-            }
-        }
-        _ -> Us112Elsewhere
     }
 }

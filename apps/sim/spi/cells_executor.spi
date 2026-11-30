@@ -334,7 +334,7 @@
     ? file_system::file_exists spir ?> file_system::read_all_text spir |: ""
 
 := parsed_text (text : string) (spir : string) : term =
-    erlang_term::apply "Elixir.Spiral.Cells.Document" "parse_spi" [ erlang_term::of text; erlang_term::of spir ]
+    erlang_term::apply "Elixir.Spiral.Cells.Domain" "parse_spi_doc" [ erlang_term::of text; erlang_term::of spir ]
 
 := parsed_spi (spi : string) : term = parsed_text (file_system::read_all_text spi) (real_spir spi)
 

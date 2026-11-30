@@ -10,7 +10,7 @@ if ($Compiler) {
     . (Join-Path $PSScriptRoot 'common.ps1')
     Assert-SpiralBeside
     $Compiler = (Resolve-Path $Compiler).Path
-    $bundle = Join-Path $SpiralRoot 'apps/compiler/tmp'
+    $bundle = Join-Path $SpiralRoot 'apps/compiler'
     $toolchain = & { . (Join-Path $SpiralRoot 'apps/compiler/scripts/env.ps1'); [pscustomobject]@{ PackageDir = Get-SpiralPackageDir; Dotnet = Resolve-SpiralDotnet } }
     $env:SPIRAL_COMPILER_PACKAGE_DIR = $toolchain.PackageDir
     $candidates = Get-XTargetDir 'gate-candidate'

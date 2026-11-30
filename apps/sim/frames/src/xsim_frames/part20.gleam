@@ -10,8 +10,8 @@ import xsim_frames/part13.{closure94}
 import xsim_frames/part14.{defused_dots_by_310, defused_entities_331}
 import xsim_frames/part15.{method369, method370, split_cell_on_349}
 import xsim_frames/part17.{method395, method399, method400}
-import xsim_frames/part18.{method408, method409}
-import xsim_frames/part19.{closure117, closure119, flags_parsed_415}
+import xsim_frames/part18.{method409, method410}
+import xsim_frames/part19.{closure117, closure119, flags_parsed_416}
 import xsim_frames/part2.{concat_balanced_22, delimited_21, method18, method20, taken_31}
 import xsim_frames/part5.{closure16}
 import xsim_frames/part6.{blank_tail_length_162}
@@ -123,7 +123,7 @@ pub fn closure116(capt: Nil) -> fn(String) -> Int {
         let v97 = closure117(Nil)
         let v98 = closure119(Nil)
         let v99 = ""
-        let v109 = flags_parsed_415(v97, v98, v99, v99, v99, -1, 1, 0, v99, 3000000, "500", "spiralposts", 0, 0, "2026-10-18T08:00:00Z", v96)
+        let v109 = flags_parsed_416(v97, v98, v99, v99, v99, -1, 1, 0, v99, 3000000, "500", "spiralposts", 0, 0, "2026-10-18T08:00:00Z", v96)
         let v143 =
             case v109  {
                 Us92Ok(v110, v111, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122) -> {
@@ -211,8 +211,8 @@ pub fn closure116(capt: Nil) -> fn(String) -> Int {
                         }
                     let v174 = erlang_term_coerce(v173)
                     let v175 = erlang_term_coerce(v99)
-                    let v177 = atom.create("Elixir.Spiral.Cells.Document")
-                    let v179 = atom.create("parse_spi")
+                    let v177 = atom.create("Elixir.Spiral.Cells.Domain")
+                    let v179 = atom.create("parse_spi_doc")
                     let v180 = []
                     let v181 = [v175, ..v180]
                     let v182 = [v174, ..v181]
@@ -314,8 +314,8 @@ pub fn closure116(capt: Nil) -> fn(String) -> Int {
                     split_list_2("\n", v268)
                 }
             }
-        let v283 = method408()
-        let v284 = method409(v283, v282)
+        let v283 = method409()
+        let v284 = method410(v283, v282)
         case v284 {
             True -> 1
             False -> 0
@@ -370,7 +370,7 @@ pub fn closure125(capt: Nil) -> fn(#(String, String)) -> fn(String) -> fn(String
     }
 }
 
-pub fn valued_then_421(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: String, v5: Uh3) -> Us94 {
+pub fn valued_then_422(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: String, v5: Uh3) -> Us94 {
     case v5  {
         Uh3Cons(v6, v7) -> {
             let v8 = v1(#(v2, v3))
@@ -390,7 +390,7 @@ pub fn valued_then_421(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#
                 }
             let v18 = v8(v17)
             let v19 = v18(v6)
-            continued_422(v0, v1, v19, v7)
+            continued_423(v0, v1, v19, v7)
         }
         Uh3Nil -> {
             let v22 = v4 |> string.starts_with("--")
@@ -414,7 +414,7 @@ pub fn valued_then_421(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#
     }
 }
 
-pub fn arg_parsed_420(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: String, v5: Uh3) -> Us94 {
+pub fn arg_parsed_421(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: String, v5: Uh3) -> Us94 {
     let v6 = v0(#(v2, v3))
     let v8 = v4 |> string.starts_with("--")
     let v15 =
@@ -432,12 +432,12 @@ pub fn arg_parsed_420(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(
         }
     let v16 = v6(v15)
     case v16  {
-        Us93None -> valued_then_421(v0, v1, v2, v3, v4, v5)
-        Us93Some(v17, v18) -> flags_parsed_419(v0, v1, v17, v18, v5)
+        Us93None -> valued_then_422(v0, v1, v2, v3, v4, v5)
+        Us93Some(v17, v18) -> flags_parsed_420(v0, v1, v17, v18, v5)
     }
 }
 
-pub fn flags_parsed_419(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: Uh3) -> Us94 {
+pub fn flags_parsed_420(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: String, v3: String, v4: Uh3) -> Us94 {
     case v4  {
         Uh3Cons(v6, v7) -> {
             let v9 = v6 |> string.starts_with("--")
@@ -461,33 +461,33 @@ pub fn flags_parsed_419(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(
                     let v19 = { v18 } <> { "'" }
                     Us94Error(v19)
                 }
-                False -> arg_parsed_420(v0, v1, v2, v3, v6, v7)
+                False -> arg_parsed_421(v0, v1, v2, v3, v6, v7)
             }
         }
         Uh3Nil -> Us94Ok(v2, v3)
     }
 }
 
-pub fn continued_422(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: Us94, v3: Uh3) -> Us94 {
+pub fn continued_423(v0: fn(#(String, String)) -> fn(String) -> Us93, v1: fn(#(String, String)) -> fn(String) -> fn(String) -> Us94, v2: Us94, v3: Uh3) -> Us94 {
     case v2  {
         Us94Error(v7) -> Us94Error(v7)
-        Us94Ok(v4, v5) -> flags_parsed_419(v0, v1, v4, v5, v3)
+        Us94Ok(v4, v5) -> flags_parsed_420(v0, v1, v4, v5, v3)
     }
 }
 
-pub fn with_blanks_426(v0: Int, v1: Uh3) -> Uh3 {
+pub fn with_blanks_427(v0: Int, v1: Uh3) -> Uh3 {
     let v2 = v0 <= 0
     case v2 {
         True -> v1
         False -> {
             let v3 = spiral_wrap_signed(v0 - 1, 32)
             let v5 = Uh3Cons("", v1)
-            with_blanks_426(v3, v5)
+            with_blanks_427(v3, v5)
         }
     }
 }
 
-pub fn step_425(v0: Uh3, v1: Uh3, v2: Int, v3: Bool, v4: String) -> #(Uh3, Uh3, Int, Bool) {
+pub fn step_426(v0: Uh3, v1: Uh3, v2: Int, v3: Bool, v4: String) -> #(Uh3, Uh3, Int, Bool) {
     let v5 = v4 == ""
     let #(v46, v47, v48, v49) =
         case v5 {
@@ -533,13 +533,13 @@ pub fn step_425(v0: Uh3, v1: Uh3, v2: Int, v3: Bool, v4: String) -> #(Uh3, Uh3, 
                             let v33 = spiral_wrap_signed(v32 - 1, 32)
                             let v34 = spiral_string_slice(v19, 0, v33)
                             let v35 = spiral_wrap_signed(v2 - 1, 32)
-                            let v37 = with_blanks_426(v35, Uh3Nil)
+                            let v37 = with_blanks_427(v35, Uh3Nil)
                             let v38 = Uh3Cons(v34, v0)
                             let v39 = Uh3Cons(v4, v37)
                             #(v38, v39, 0, True)
                         }
                         False -> {
-                            let v40 = with_blanks_426(v2, v1)
+                            let v40 = with_blanks_427(v2, v1)
                             let v41 = Uh3Cons(v4, v40)
                             #(v0, v41, 0, True)
                         }
@@ -550,12 +550,12 @@ pub fn step_425(v0: Uh3, v1: Uh3, v2: Int, v3: Bool, v4: String) -> #(Uh3, Uh3, 
     #(v46, v47, v48, v49)
 }
 
-pub fn method424(v0: Uh3, v1: Uh3, v2: Uh3, v3: Int, v4: Bool) -> #(Uh3, Uh3, Int, Bool) {
+pub fn method425(v0: Uh3, v1: Uh3, v2: Uh3, v3: Int, v4: Bool) -> #(Uh3, Uh3, Int, Bool) {
     let #(v19, v20, v21, v22) =
         case v0  {
             Uh3Cons(v5, v6) -> {
-                let #(v7, v8, v9, v10) = step_425(v1, v2, v3, v4, v5)
-                method424(v6, v7, v8, v9, v10)
+                let #(v7, v8, v9, v10) = step_426(v1, v2, v3, v4, v5)
+                method425(v6, v7, v8, v9, v10)
             }
             _ -> {
                 let #(v15, v16, v17, v18) =
@@ -569,7 +569,7 @@ pub fn method424(v0: Uh3, v1: Uh3, v2: Uh3, v3: Int, v4: Bool) -> #(Uh3, Uh3, In
     #(v19, v20, v21, v22)
 }
 
-pub fn file_cells_423(v0: String) -> Uh3 {
+pub fn file_cells_424(v0: String) -> Uh3 {
     let v2 = "\n"
     let v3 = v0 |> string.replace("\r\n", v2)
     let v4 = v3 |> string.ends_with(v2)
@@ -588,8 +588,8 @@ pub fn file_cells_423(v0: String) -> Uh3 {
         True -> Uh3Nil
         False -> {
             let v12 = split_list_2(v2, v9)
-            let #(v17, v18, v19, _v20) = method424(v12, Uh3Nil, Uh3Nil, 0, False)
-            let v21 = with_blanks_426(v19, v18)
+            let #(v17, v18, v19, _v20) = method425(v12, Uh3Nil, Uh3Nil, 0, False)
+            let v21 = with_blanks_427(v19, v18)
             let v23 = method4(v21, Uh3Nil)
             let v24 = concat_balanced_22(v2, v23)
             let v25 = spiral_string_length(v24)
@@ -644,7 +644,7 @@ pub fn closure128(capt: #(Us79)) -> fn(Int) -> fn(String) -> Uh3 {
     }
 }
 
-pub fn numbered_431(v0: String, v1: Int, v2: Int, v3: Uh3, v4: Uh3) -> Uh3 {
+pub fn numbered_432(v0: String, v1: Int, v2: Int, v3: Uh3, v4: Uh3) -> Uh3 {
     case v3  {
         Uh3Cons(v7, v8) -> {
             let v9 = spiral_wrap_signed(v2 + 1, 32)
@@ -671,7 +671,7 @@ pub fn numbered_431(v0: String, v1: Int, v2: Int, v3: Uh3, v4: Uh3) -> Uh3 {
             let v31 = spiral_wrap_signed(v30 - 1, 32)
             let v32 = spiral_string_slice(v17, 0, v31)
             let v33 = Uh3Cons(v32, v4)
-            numbered_431(v0, v1, v9, v8, v33)
+            numbered_432(v0, v1, v9, v8, v33)
         }
         Uh3Nil -> {
             method4(v4, Uh3Nil)
@@ -679,7 +679,7 @@ pub fn numbered_431(v0: String, v1: Int, v2: Int, v3: Uh3, v4: Uh3) -> Uh3 {
     }
 }
 
-pub fn cell_posts_by_430(v0: fn(Int) -> fn(String) -> Uh3, v1: Int, v2: String) -> Uh3 {
+pub fn cell_posts_by_431(v0: fn(Int) -> fn(String) -> Uh3, v1: Int, v2: String) -> Uh3 {
     let v3 = v0(v1)
     let v4 = v3(v2)
     let v8 =
@@ -692,57 +692,57 @@ pub fn cell_posts_by_430(v0: fn(Int) -> fn(String) -> Uh3, v1: Int, v2: String) 
     let v9 = int.to_string(v1)
     let v10 = { "c" } <> { v9 }
     let v12 = method20(v8, 0)
-    numbered_431(v10, v12, 1, v8, Uh3Nil)
+    numbered_432(v10, v12, 1, v8, Uh3Nil)
 }
 
-pub fn method432(v0: Uh8, v1: Uh8) -> Uh8 {
+pub fn method433(v0: Uh8, v1: Uh8) -> Uh8 {
     case v0  {
         Uh8Cons(v2, v3) -> {
             let v4 = Uh8Cons(v2, v1)
-            method432(v3, v4)
+            method433(v3, v4)
         }
         Uh8Nil -> v1
     }
 }
 
-pub fn method433(v0: Uh8, v1: Uh3) -> Uh3 {
+pub fn method434(v0: Uh8, v1: Uh3) -> Uh3 {
     case v0  {
         Uh8Cons(v2, v3) -> {
-            let v4 = method433(v3, v1)
+            let v4 = method434(v3, v1)
             method18(v2, v4)
         }
         Uh8Nil -> v1
     }
 }
 
-pub fn thread_by_429(v0: fn(Int) -> fn(String) -> Uh3, v1: Int, v2: Uh3, v3: Uh8) -> Uh3 {
+pub fn thread_by_430(v0: fn(Int) -> fn(String) -> Uh3, v1: Int, v2: Uh3, v3: Uh8) -> Uh3 {
     case v2  {
         Uh3Cons(v8, v9) -> {
             let v10 = spiral_wrap_signed(v1 + 1, 32)
-            let v11 = cell_posts_by_430(v0, v1, v8)
+            let v11 = cell_posts_by_431(v0, v1, v8)
             let v12 = Uh8Cons(v11, v3)
-            thread_by_429(v0, v10, v9, v12)
+            thread_by_430(v0, v10, v9, v12)
         }
         Uh3Nil -> {
-            let v5 = method432(v3, Uh8Nil)
-            method433(v5, Uh3Nil)
+            let v5 = method433(v3, Uh8Nil)
+            method434(v5, Uh3Nil)
         }
     }
 }
 
-pub fn thread_on_428(v0: Us79, v1: Int, v2: Uh3, v3: Uh8) -> Uh3 {
+pub fn thread_on_429(v0: Us79, v1: Int, v2: Uh3, v3: Uh8) -> Uh3 {
     let v4 = closure128(#(v0))
-    thread_by_429(v4, v1, v2, v3)
+    thread_by_430(v4, v1, v2, v3)
 }
 
-pub fn thread_of_427(v0: Int, v1: Uh3, v2: Uh8) -> Uh3 {
-    thread_on_428(Us79OnX, v0, v1, v2)
+pub fn thread_of_428(v0: Int, v1: Uh3, v2: Uh8) -> Uh3 {
+    thread_on_429(Us79OnX, v0, v1, v2)
 }
 
-pub fn method434(v0: Uh3, v1: Uh3) -> Uh3 {
+pub fn method435(v0: Uh3, v1: Uh3) -> Uh3 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method434(v3, v1)
+            let v4 = method435(v3, v1)
             let v5 = unicode_erlang_nfc(v2)
             Uh3Cons(v5, v4)
         }
@@ -750,10 +750,10 @@ pub fn method434(v0: Uh3, v1: Uh3) -> Uh3 {
     }
 }
 
-pub fn method435(v0: Uh3, v1: Uh3) -> Uh3 {
+pub fn method436(v0: Uh3, v1: Uh3) -> Uh3 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method435(v3, v1)
+            let v4 = method436(v3, v1)
             let v5 = erlang_term_coerce(v2)
             let v7 = atom.create("json")
             let v9 = atom.create("encode")

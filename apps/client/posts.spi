@@ -407,10 +407,10 @@
 :~ selected (s : selection) (l : list entry) : list entry =
     l |> newest_first |> per_author s::per_author |> take_first s::limit
 
-:= utc_minute (at : string) : string =
-    ? sm'::length at < 16i32
+:= utc_clock (at : string) : string =
+    ? sm'::length at < 19i32
     ?> at
-    |: sm'::substring 0i32 10i32 at ++# " " ++# sm'::substring 11i32 5i32 at
+    |: sm'::substring 0i32 10i32 at ++# " " ++# sm'::substring 11i32 8i32 at
 
 :~ quantity (n : string) (one : string) (many : string) : string = n ++# " " ++# (? n = "1" ?> one |: many)
 
@@ -419,8 +419,8 @@
     := reposts = quantity e::repost_count "repost" "reposts"
     "  [" ++# replies ++# ", " ++# reposts ++# ", " ++# quantity e::like_count "like" "likes" ++# "]"
 
-:~ render_post (minute : string -> string) (e : entry) : string =
-    minute e::created_at ++# "  @" ++# e::username ++# "  " ++# e::text ++# metrics_text e
+:~ render_post (clock : string -> string) (e : entry) : string =
+    clock e::created_at ++# "  @" ++# e::username ++# "  " ++# e::text ++# metrics_text e
 
 :~ indent (level : i32) : string =
     listm::fold (\ s _ => s ++# "  ") "" (listm::init level id)
@@ -435,7 +435,7 @@
 := missing_ref (level : i32) (r : reference) : string =
     indent level ++# "> " ++# ref_label r::kind ++# " a post not loaded (" ++# post_text r::id ++# ")"
 
-:== view_options = { depth : i32; hints : bool; minute : string -> string }
+:== view_options = { depth : i32; hints : bool; clock : string -> string }
 
 := hints_of (o : view_options) (level : i32) (e : entry) : list string =
     ? o::hints ?> hint_lines (level + 1) e |: []
@@ -463,13 +463,13 @@
     | _ => None
 
 := repost_line (o : view_options) (p : entry) (q : entry) : string =
-    := head = o::minute p::created_at ++# "  @" ++# p::username ++# "  reposted @" ++# q::username
+    := head = o::clock p::created_at ++# "  @" ++# p::username ++# "  reposted @" ++# q::username
     head ++# ": " ++# q::text ++# metrics_text q
 
 :~ entry_lines (pl : list entry) (o : view_options) (e : entry) : list string =
     ?= original_of pl o e ?|
     | Some q => repost_line o e q :: post_lines pl o 0 q
-    | None => render_post o::minute e :: post_lines pl o 0 e
+    | None => render_post o::clock e :: post_lines pl o 0 e
 
 := at (id : string) (who : string) (stamp : string) : post =
     heap { id = post_id id; author_id = user_id ("u" ++# who); author_username = who; created_at = stamp;
@@ -490,11 +490,11 @@
 
 := entries_of (pl : pool) : list entry = pl::posts |> each (entry_of pl)
 
-:= rendered (p : post) : string = render_post utc_minute (lone p)
+:= rendered (p : post) : string = render_post utc_clock (lone p)
 
 := quiet (line : string) : string = line ++# "  [0 replies, 0 reposts, 0 likes]"
 
-:= plain_view (depth : i32) : view_options = { depth hints = !-; minute = utc_minute }
+:= plain_view (depth : i32) : view_options = { depth hints = !-; clock = utc_clock }
 
 := lines_of (pl : pool) (depth : i32) (p : post) : string =
     entry_lines (entries_of pl) (plain_view depth) (entry_of pl p) |> sm'::concat_list "|"

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 Assert-SpiralBeside
 . (Join-Path $SpiralRoot 'scripts/core.ps1')
-$bundle = Join-Path $SpiralRoot 'apps/compiler/tmp'
+$bundle = Join-Path $SpiralRoot 'apps/compiler'
 $toolchain = & {
     . (Join-Path $SpiralRoot 'apps/compiler/scripts/env.ps1')
     [pscustomobject]@{ PackageDir = Get-SpiralPackageDir; Dotnet = Resolve-SpiralDotnet; Dll = Get-SpiralCompilerDll 'single-flight' }

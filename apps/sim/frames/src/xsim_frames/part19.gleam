@@ -7,7 +7,7 @@ import xsim_frames/part1.{count_of_text_10, erlang_term_apply, erlang_term_coerc
 import xsim_frames/part11.{items_from_300}
 import xsim_frames/part15.{method369, method370}
 import xsim_frames/part17.{method395, method399, method400}
-import xsim_frames/part18.{closure111, method408, method409}
+import xsim_frames/part18.{closure111, method409, method410}
 import xsim_frames/part2.{delimited_21, method20, taken_31}
 import xsim_frames/part5.{closure16}
 import xsim_frames/part8.{scenario_final_227, scenario_stream_226}
@@ -226,7 +226,7 @@ pub fn closure113(capt: Nil) -> fn(#(String, Int, Int, Int, Int, String, Int, Bo
     }
 }
 
-pub fn valued_then_412(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: String, v13: Uh3) -> Us88 {
+pub fn valued_then_413(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: String, v13: Uh3) -> Us88 {
     case v13  {
         Uh3Cons(v14, v15) -> {
             let v16 = v1(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11))
@@ -246,7 +246,7 @@ pub fn valued_then_412(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, S
                 }
             let v26 = v16(v25)
             let v27 = v26(v14)
-            continued_413(v0, v1, v27, v15)
+            continued_414(v0, v1, v27, v15)
         }
         Uh3Nil -> {
             let v30 = v12 |> string.starts_with("--")
@@ -270,7 +270,7 @@ pub fn valued_then_412(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, S
     }
 }
 
-pub fn arg_parsed_411(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: String, v13: Uh3) -> Us88 {
+pub fn arg_parsed_412(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: String, v13: Uh3) -> Us88 {
     let v14 = v0(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11))
     let v16 = v12 |> string.starts_with("--")
     let v23 =
@@ -288,12 +288,12 @@ pub fn arg_parsed_411(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, St
         }
     let v24 = v14(v23)
     case v24  {
-        Us87None -> valued_then_412(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13)
-        Us87Some(v25, v26, v27, v28, v29, v30, v31, v32, v33, v34) -> flags_parsed_410(v0, v1, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v13)
+        Us87None -> valued_then_413(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13)
+        Us87Some(v25, v26, v27, v28, v29, v30, v31, v32, v33, v34) -> flags_parsed_411(v0, v1, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v13)
     }
 }
 
-pub fn flags_parsed_410(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: Uh3) -> Us88 {
+pub fn flags_parsed_411(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: String, v3: Int, v4: Int, v5: Int, v6: Int, v7: String, v8: Int, v9: Bool, v10: String, v11: String, v12: Uh3) -> Us88 {
     case v12  {
         Uh3Cons(v14, v15) -> {
             let v17 = v14 |> string.starts_with("--")
@@ -317,24 +317,24 @@ pub fn flags_parsed_410(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, 
                     let v27 = { v26 } <> { "'" }
                     Us88Error(v27)
                 }
-                False -> arg_parsed_411(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v14, v15)
+                False -> arg_parsed_412(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v14, v15)
             }
         }
         Uh3Nil -> Us88Ok(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11)
     }
 }
 
-pub fn continued_413(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: Us88, v3: Uh3) -> Us88 {
+pub fn continued_414(v0: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> Us87, v1: fn(#(String, Int, Int, Int, Int, String, Int, Bool, String, String)) -> fn(String) -> fn(String) -> Us88, v2: Us88, v3: Uh3) -> Us88 {
     case v2  {
         Us88Error(v15) -> Us88Error(v15)
-        Us88Ok(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13) -> flags_parsed_410(v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v3)
+        Us88Ok(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13) -> flags_parsed_411(v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v3)
     }
 }
 
-pub fn method414(v0: Uh3, v1: Uh3) -> Uh3 {
+pub fn method415(v0: Uh3, v1: Uh3) -> Uh3 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method414(v3, v1)
+            let v4 = method415(v3, v1)
             let v5 = v2 != ""
             case v5 {
                 True -> Uh3Cons(v2, v4)
@@ -450,7 +450,7 @@ pub fn closure110(capt: Nil) -> fn(String) -> Int {
         let v97 = closure111(Nil)
         let v98 = closure113(Nil)
         let v99 = ""
-        let v106 = flags_parsed_410(v97, v98, v99, -1, 1, 3, 1, v99, 200, False, v99, v99, v96)
+        let v106 = flags_parsed_411(v97, v98, v99, -1, 1, 3, 1, v99, 200, False, v99, v99, v96)
         let v137 =
             case v106  {
                 Us88Ok(v107, v108, v109, v110, v111, v112, v113, v114, v115, v116) -> {
@@ -538,8 +538,8 @@ pub fn closure110(capt: Nil) -> fn(String) -> Int {
                         }
                     let v165 = erlang_term_coerce(v164)
                     let v166 = erlang_term_coerce(v99)
-                    let v168 = atom.create("Elixir.Spiral.Cells.Document")
-                    let v170 = atom.create("parse_spi")
+                    let v168 = atom.create("Elixir.Spiral.Cells.Domain")
+                    let v170 = atom.create("parse_spi_doc")
                     let v171 = []
                     let v172 = [v166, ..v171]
                     let v173 = [v165, ..v172]
@@ -621,7 +621,7 @@ pub fn closure110(capt: Nil) -> fn(String) -> Int {
                                 split_list_2("\n", v211)
                             }
                         }
-                    let v249 = method414(v247, Uh3Nil)
+                    let v249 = method415(v247, Uh3Nil)
                     let v251 = method20(v249, 0)
                     let v252 = spiral_wrap_signed(v251 - 1, 32)
                     let v253 = int.to_string(v252)
@@ -644,8 +644,8 @@ pub fn closure110(capt: Nil) -> fn(String) -> Int {
                     split_list_2("\n", v258)
                 }
             }
-        let v273 = method408()
-        let v274 = method409(v273, v272)
+        let v273 = method409()
+        let v274 = method410(v273, v272)
         case v274 {
             True -> 1
             False -> 0
@@ -808,7 +808,7 @@ pub fn closure119(capt: Nil) -> fn(#(String, String, String, Int, Int, Int, Stri
     }
 }
 
-pub fn valued_then_417(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: String, v16: Uh3) -> Us92 {
+pub fn valued_then_418(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: String, v16: Uh3) -> Us92 {
     case v16  {
         Uh3Cons(v17, v18) -> {
             let v19 = v1(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14))
@@ -828,7 +828,7 @@ pub fn valued_then_417(v0: fn(#(String, String, String, Int, Int, Int, String, I
                 }
             let v29 = v19(v28)
             let v30 = v29(v17)
-            continued_418(v0, v1, v30, v18)
+            continued_419(v0, v1, v30, v18)
         }
         Uh3Nil -> {
             let v33 = v15 |> string.starts_with("--")
@@ -852,7 +852,7 @@ pub fn valued_then_417(v0: fn(#(String, String, String, Int, Int, Int, String, I
     }
 }
 
-pub fn arg_parsed_416(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: String, v16: Uh3) -> Us92 {
+pub fn arg_parsed_417(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: String, v16: Uh3) -> Us92 {
     let v17 = v0(#(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14))
     let v19 = v15 |> string.starts_with("--")
     let v26 =
@@ -870,12 +870,12 @@ pub fn arg_parsed_416(v0: fn(#(String, String, String, Int, Int, Int, String, In
         }
     let v27 = v17(v26)
     case v27  {
-        Us91None -> valued_then_417(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16)
-        Us91Some(v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40) -> flags_parsed_415(v0, v1, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v16)
+        Us91None -> valued_then_418(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16)
+        Us91Some(v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40) -> flags_parsed_416(v0, v1, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v16)
     }
 }
 
-pub fn flags_parsed_415(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: Uh3) -> Us92 {
+pub fn flags_parsed_416(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: String, v3: String, v4: String, v5: Int, v6: Int, v7: Int, v8: String, v9: Int, v10: String, v11: String, v12: Int, v13: Int, v14: String, v15: Uh3) -> Us92 {
     case v15  {
         Uh3Cons(v17, v18) -> {
             let v20 = v17 |> string.starts_with("--")
@@ -899,16 +899,16 @@ pub fn flags_parsed_415(v0: fn(#(String, String, String, Int, Int, Int, String, 
                     let v30 = { v29 } <> { "'" }
                     Us92Error(v30)
                 }
-                False -> arg_parsed_416(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v17, v18)
+                False -> arg_parsed_417(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v17, v18)
             }
         }
         Uh3Nil -> Us92Ok(v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14)
     }
 }
 
-pub fn continued_418(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: Us92, v3: Uh3) -> Us92 {
+pub fn continued_419(v0: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> Us91, v1: fn(#(String, String, String, Int, Int, Int, String, Int, String, String, Int, Int, String)) -> fn(String) -> fn(String) -> Us92, v2: Us92, v3: Uh3) -> Us92 {
     case v2  {
         Us92Error(v18) -> Us92Error(v18)
-        Us92Ok(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16) -> flags_parsed_415(v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v3)
+        Us92Ok(v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16) -> flags_parsed_416(v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v3)
     }
 }

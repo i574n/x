@@ -50,7 +50,7 @@
 := no_meta () : post_meta = meta_of 0i32 0i32
 
 :== labeled =
-    { entry : posts::entry; kind : post_kind; media : list media_item; quote_media : list media_item; meta : post_meta }
+    { entry : posts::entry; kind : post_kind; media : list media_item; quote_media : list media_item; meta : post_meta; avatar : string }
 
 := original () : post_kind = Original
 
@@ -61,9 +61,13 @@
 := quote_of (author : string) (text : string) : post_kind = QuoteOf (author, text)
 
 := labeled_of (entry : posts::entry) (kind : post_kind) (media : list media_item) (qm : list media_item) : labeled =
-    { entry; kind; media; quote_media = qm; meta = no_meta () }
+    { entry; kind; media; quote_media = qm; meta = no_meta (); avatar = "" }
 
 := with_meta (meta : post_meta) (l : labeled) : labeled = { l ?| meta }
+
+:= with_avatar (avatar : string) (l : labeled) : labeled = { l ?| avatar }
+
+:= is_repost (k : post_kind) : bool = ?= k ?| RepostOf _ => !+ | _ => !-
 
 := kind_class (k : post_kind) : string =
     ?= k ?| Original => "post" | ReplyTo _ => "post reply" | RepostOf _ => "post repost" | QuoteOf _ => "post quote"
@@ -86,15 +90,18 @@
 := img_markup (m : media_item) : markup =
     element "img" [ ("loading", "lazy"); ("src", media_src m::path); ("alt", m::alt) ] (trusted "")
 
-:= video_markup (m : media_item) : markup =
-    := attrs =
-        [ ("class", "vid"); ("muted", ""); ("loop", ""); ("playsinline", ""); ("preload", "metadata");
-            ("controls", ""); ("src", media_src m::path) ]
-    element "video" attrs (trusted "")
+:= pictures (items : list media_item) : list media_item =
+    listm::foldBack (\ (m : media_item) (acc : list media_item) => ? m::kind = "photo" ?> m :: acc |: acc) items []
 
-:= media_markup (m : media_item) : markup = ? m::kind = "video" ?> video_markup m |: img_markup m
+:= has_video (items : list media_item) : bool = listm::fold (\ (seen : bool) (m : media_item) => seen || m::kind <> "photo") !- items
 
-:= media_block (items : list media_item) : markup = concat (listm::map media_markup items)
+:= retweet_text (l : labeled) : bool = sm'::starts_with "RT @" l::entry::text
+
+:= own_upload (l : labeled) : bool = not (retweet_text l || has_video l::media)
+
+:= own_media (l : labeled) : list media_item = ?= l::kind ?| RepostOf _ => [] | _ => ? own_upload l ?> pictures l::media |: []
+
+:= media_block (items : list media_item) : markup = concat (listm::map img_markup items)
 
 := counts_text (m : post_meta) : string =
     sm'::obj_to_string m::likes ++# " likes · " ++# sm'::obj_to_string m::replies ++# " replies"
@@ -119,12 +126,10 @@
     |> sm'::replace "&#39;" "'"
     |> sm'::replace "&amp;" "&"
 
-:= quoted_block (a : string) (quoted : string) (qmedia : list media_item) : markup =
-    := line = Paragraph [ Text ("@" ++# a ++# ": " ++# decode_entities quoted) ]
-    element "blockquote" [ ("class", "quoted") ] (joined (blocks_html [ line ]) (media_block qmedia))
+:= quoted_block (a : string) (quoted : string) : markup =
+    element "blockquote" [ ("class", "quoted") ] (blocks_html [ Paragraph [ Text ("@" ++# a ++# ": " ++# decode_entities quoted) ] ])
 
-:= quoted_markup (k : post_kind) (qmedia : list media_item) : markup =
-    ?= k ?| QuoteOf (a, quoted) => quoted_block a quoted qmedia | _ => trusted ""
+:= quoted_markup (k : post_kind) : markup = ?= k ?| QuoteOf (a, quoted) => quoted_block a quoted | _ => trusted ""
 
 := pt_months () : string = "janfevmarabrmaijunjulagosetoutnovdez"
 
@@ -139,29 +144,71 @@
     ?> s
     |: sm'::obj_to_string day ++# " de " ++# sm'::substring (3i32 * (month - 1i32)) 3i32 (pt_months ())
 
-:= short_date (s : string) : string =
-    ? iso_shaped s ?> month_day s (two_digits (sm'::substring 5i32 2i32 s)) (two_digits (sm'::substring 8i32 2i32 s)) |: s
+:= offset_hours () : i32 = -4i32
 
-:= head_line (e : posts::entry) : block =
-    Paragraph [ Strong [ Text ("@" ++# e::username) ]; Text (" · " ++# short_date e::created_at) ]
+:= has_clock (s : string) : bool = sm'::length s >= 19i32 && sm'::substring 10i32 1i32 s = "T"
 
-:= entry_head (l : labeled) : markup = blocks_html (head_line l::entry :: label_blocks l::kind)
+:= utc_stamp (s : string) : bool = has_clock s && sm'::ends_with "Z" s
+
+:= clock_part (s : string) : string = ? has_clock s ?> ", " ++# sm'::substring 11i32 8i32 s |: ""
+
+:= leap (y : i32) : bool = (y % 4i32 = 0i32 && y % 100i32 <> 0i32) || y % 400i32 = 0i32
+
+:= days_in (m : i32) (y : i32) : i32 =
+    ? m = 2i32 ?> (? leap y ?> 29i32 |: 28i32) |? m = 4i32 || m = 6i32 || m = 9i32 || m = 11i32 ?> 30i32 |: 31i32
+
+:= year_of (s : string) : i32 = two_digits (sm'::substring 0i32 2i32 s) * 100i32 + two_digits (sm'::substring 2i32 2i32 s)
+
+:= day_before (y : i32) (m : i32) (d : i32) : i32 * i32 * i32 =
+    ? d > 1i32 ?> (y, m, d - 1i32) |? m > 1i32 ?> (y, m - 1i32, days_in (m - 1i32) y) |: (y - 1i32, 12i32, 31i32)
+
+:= pad2 (n : i32) : string = ? n < 10i32 ?> "0" ++# sm'::obj_to_string n |: sm'::obj_to_string n
+
+:= local_text (s : string) (y : i32) (m : i32) (d : i32) (h : i32) : string =
+    month_day s m d ++# " de " ++# sm'::obj_to_string y ++# ", " ++# pad2 h ++# sm'::substring 13i32 6i32 s
+
+:= previous_day_text (s : string) (y : i32) (m : i32) (d : i32) (h : i32) : string =
+    ?= day_before y m d ?| (y2, m2, d2) => local_text s y2 m2 d2 (h + 24i32)
+
+:= part_at (s : string) (at : i32) : i32 = two_digits (sm'::substring at 2i32 s)
+
+:= local_date (s : string) : string =
+    := y = year_of s
+    := m = part_at s 5i32
+    := d = part_at s 8i32
+    := h = part_at s 11i32 + offset_hours ()
+    ? h >= 0i32 ?> local_text s y m d h |: previous_day_text s y m d h
+
+:= utc_date (s : string) : string =
+    := day = ? iso_shaped s ?> month_day s (two_digits (sm'::substring 5i32 2i32 s)) (two_digits (sm'::substring 8i32 2i32 s)) |: s
+    ? day = s ?> s |: day ++# " de " ++# sm'::substring 0i32 4i32 s ++# clock_part s
+
+:= full_date (s : string) : string = ? iso_shaped s && utc_stamp s ?> local_date s |: utc_date s
+
+:= stamp_markup (s : string) : markup = element "time" [ ("datetime", s) ] (escape (full_date s))
+
+:= head_line (e : posts::entry) : markup =
+    element "p" [] (concat [ element "strong" [] (escape ("@" ++# e::username)); trusted " · "; stamp_markup e::created_at ])
+
+:= entry_head (l : labeled) : markup = joined (head_line l::entry) (blocks_html (label_blocks l::kind))
 
 := entry_tail (l : labeled) : list markup =
-    [ counts_markup l::meta; lang_badge l::meta; quoted_markup l::kind l::quote_media ]
+    [ counts_markup l::meta; lang_badge l::meta; quoted_markup l::kind ]
 
 := entry_parts (l : labeled) : list markup =
     entry_head l
     :: blocks_html [ Paragraph [ Text (decode_entities l::entry::text) ] ]
-    :: media_block l::media
+    :: media_block (own_media l)
     :: entry_tail l
 
-:= avatar_div () : markup = element "div" [ ("class", "avatar") ] (trusted "")
+:= avatar_img (src : string) : markup = element "img" [ ("loading", "lazy"); ("src", src); ("alt", "") ] (trusted "")
+
+:= avatar_div (l : labeled) : markup = element "div" [ ("class", "avatar") ] (? l::avatar = "" ?> trusted "" |: avatar_img l::avatar)
 
 := content_div (l : labeled) : markup = element "div" [ ("class", "content") ] (concat (entry_parts l))
 
 := labeled_markup (l : labeled) : markup =
-    element "article" [ ("class", kind_class l::kind) ] (element "div" [ ("class", "row") ] (joined (avatar_div ()) (
+    element "article" [ ("class", kind_class l::kind) ] (element "div" [ ("class", "row") ] (joined (avatar_div l) (
         content_div l)))
 
 := body_css () : string =
@@ -172,16 +219,19 @@
     "font-size:15px;line-height:20px;max-width:600px;margin:0 auto;padding:0}"
 
 := media_css () : string =
-    "img,video{max-width:100%;height:auto;border-radius:16px;margin:8px 0;display:block}"
-    ++# "video.vid{width:100%;max-height:600px;background:#000;object-fit:contain}"
+    "img{max-width:100%;height:auto;border-radius:16px;margin:8px 0;display:block}"
 
 := article_css () : string =
     "article{border-bottom:1px solid rgb(47,51,54)}"
     ++# "article:hover{background:rgba(255,255,255,.03)}"
     ++# ".row{display:flex;gap:8px;padding:12px 16px}"
 
+:= avatar_css () : string =
+    ".avatar{width:40px;height:40px;border-radius:9999px;background:rgb(47,51,54);flex:0 0 40px;overflow:hidden}"
+    ++# ".avatar img{width:40px;height:40px;margin:0;border-radius:9999px;object-fit:cover}"
+
 := layout_css () : string =
-    ".avatar{width:40px;height:40px;border-radius:9999px;background:rgb(47,51,54);flex:0 0 40px}"
+    avatar_css ()
     ++# ".content{flex:1 1 auto;min-width:0}"
     ++# "article p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}"
 
@@ -232,24 +282,6 @@
 
 := page_style () : markup = element "style" [] (trusted (style_text ()))
 
-:= ap_init () : string =
-    "(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;"
-
-:= ap_toggle () : string =
-    "if(e.isIntersecting&&e.intersectionRatio>=.5){v.play().catch(function(){})}else{v.pause()}})},{threshold:[0,.5"
-    ^^ ",1]});"
-
-:= ap_scan () : string =
-    "function scan(){document.querySelectorAll('video.vid').forEach(function(v){if(!v.dataset.io){v.dataset.io='1';"
-    ^^ "io.observe(v)}})}scan();"
-
-:= ap_watch () : string =
-    "new MutationObserver(scan).observe(document.body,{childList:!0,subtree:!0})})()"
-
-:= autoplay_js () : string = ap_init () ++# ap_toggle () ++# ap_scan () ++# ap_watch ()
-
-:= autoplay_script () : markup = element "script" [] (trusted (autoplay_js ()))
-
 := date_input () : markup = element "input" [ ("type", "date"); ("name", "from") ] (trusted "")
 
 := date_submit () : markup = element "button" [ ("type", "submit") ] (escape "Go to date")
@@ -269,7 +301,7 @@
         (joined (dir_link "/timeline" "Newest first") (dir_link "/timeline?d=up" "Oldest first"))
 
 := page_tail (items : list labeled) : list markup =
-    listm::append (listm::map labeled_markup items) [ autoplay_script () ]
+    listm::map labeled_markup items
 
 := page_parts (title : string) (items : list labeled) : list markup =
     := heading = blocks_html [ Heading (H1, [ Text title ]) ]
@@ -281,9 +313,92 @@
 
 := labeled_html (title : string) (items : list labeled) : string = concat (page_parts title items) |> markup_text
 
+:== account_choice = { id : string; name : string; on : bool }
+
+:= account_choice_of (id : string) (name : string) (on : bool) : account_choice = { id = id; name = name; on = on }
+
+:= box_attrs (c : account_choice) : list (string * string) =
+    listm::append
+        [ ("type", "checkbox"); ("name", "accounts"); ("value", c::id) ]
+        (? c::on ?> [ ("checked", "checked") ] |: [])
+
+:= account_box (c : account_choice) : markup =
+    element "label" [ ("class", "account") ] (joined (element "input" (box_attrs c) (trusted "")) (escape c::name))
+
+:= account_submit () : markup = element "button" [ ("type", "submit") ] (escape "Show")
+
+:= account_form (cs : list account_choice) : markup =
+    element
+        "form"
+        [ ("class", "nav accounts"); ("method", "get"); ("action", "/timeline") ]
+        (concat (listm::append (listm::map account_box cs) [ account_submit () ]))
+
+:= account_filter (cs : list account_choice) : markup = ? listm::length cs < 2 ?> trusted "" |: account_form cs
+
+:= on_ids (cs : list account_choice) : list string =
+    listm::foldBack (\ (c : account_choice) (acc : list string) => ? c::on ?> c::id :: acc |: acc) cs []
+
+:= kept_ids (cs : list account_choice) : list string =
+    ? (listm::length (on_ids cs) : i32) = (listm::length cs : i32) ?> [] |: on_ids cs
+
+:= kept_query (cs : list account_choice) : string =
+    ?= kept_ids cs ?| [] => "" | ids => "accounts=" ++# sm'::concat_list "." ids
+
+:= hidden_account (id : string) : markup =
+    element "input" [ ("type", "hidden"); ("name", "accounts"); ("value", id) ] (trusted "")
+
+:= nav_from_kept (cs : list account_choice) : markup =
+    element
+        "form"
+        [ ("class", "nav"); ("method", "get"); ("action", "/timeline") ]
+        (concat (date_input () :: date_submit () :: listm::map hidden_account (kept_ids cs)))
+
+:= dir_hrefs (q : string) : string * string =
+    ? q = "" ?> ("/timeline", "/timeline?d=up") |: ("/timeline?" ++# q, "/timeline?d=up&" ++# q)
+
+:= nav_dir_kept (cs : list account_choice) : markup =
+    := newest, oldest = dir_hrefs (kept_query cs)
+    element "nav" [ ("class", "nav") ] (joined (dir_link newest "Newest first") (dir_link oldest "Oldest first"))
+
+:= with_filters (cs : list account_choice) (parts : list markup) : list markup =
+    ?= parts ?|
+    | style :: _ :: _ :: rest => style :: nav_from_kept cs :: nav_dir_kept cs :: account_filter cs :: rest
+    | other => other
+
+:= filtered_html (title : string) (cs : list account_choice) (items : list labeled) : string =
+    concat (with_filters cs (page_parts title items)) |> markup_text
+
 := stamp (second : string) : string = "2026-11-03T10:00:0" ++# second ++# "Z"
 
 := shown (html : string) (texts : list string) : list bool = listm::map (\ s => sm'::contains s html) texts
+
+:= two_choices () : list account_choice = [ account_choice_of "1" "a" !+; account_choice_of "2" "b<c" !- ]
+
+///> rust
+:# the_account_filter_checks_only_the_chosen_accounts =
+    shown (filtered_html "t" (two_choices ()) []) [ "value=\"1\" checked=\"checked\">"; "value=\"2\">" ]
+    |> _assert_eq [ !+; !+ ]
+
+///> rust
+:# the_account_filter_escapes_names_and_submits_to_the_timeline =
+    shown (filtered_html "t" (two_choices ()) []) [ "</input>b&lt;c"; "action=\"/timeline\"" ] |> _assert_eq [ !+; !+ ]
+
+///> rust
+:# a_partial_pick_rides_the_date_form_and_the_direction_links =
+    shown (filtered_html "t" (two_choices ()) []) [
+        "type=\"hidden\" name=\"accounts\" value=\"1\""
+        "d=up&amp;accounts=1\""
+    ]
+    |> _assert_eq [ !+; !+ ]
+
+///> rust
+:# a_full_pick_keeps_the_plain_links =
+    := all = [ account_choice_of "1" "a" !+; account_choice_of "2" "b" !+ ]
+    shown (filtered_html "t" all []) [ "type=\"hidden\""; "href=\"/timeline?d=up\"" ] |> _assert_eq [ !-; !+ ]
+
+///> rust
+:# one_account_shows_no_account_filter =
+    shown (filtered_html "t" [ account_choice_of "1" "a" !+ ] []) [ "name=\"accounts\"" ] |> _assert_eq [ !- ]
 
 ///> rust
 :# a_page_shows_each_entry_by_line_and_rule =
@@ -325,9 +440,25 @@
     shown (one_of (reply_to "dsymetweets")) [ "class=\"post reply\""; "Reply to" ] |> _assert_eq [ !+; !- ]
 
 ///> rust
-:# dates_read_like_the_reference_and_odd_ones_stay_raw =
-    (short_date (stamp "0"), short_date "2026-01-05T00:00:00Z", short_date "yesterday", short_date "2026-13-01")
-    |> _assert_eq ("3 de nov", "5 de jan", "yesterday", "2026-13-01")
+:# dates_show_day_month_year_and_the_local_clock =
+    (full_date (stamp "7"), full_date "2026-01-05") |> _assert_eq ("3 de nov de 2026, 06:00:07", "5 de jan de 2026")
+
+///> rust
+:# odd_dates_stay_raw =
+    (full_date "yesterday", full_date "2026-13-01") |> _assert_eq ("yesterday", "2026-13-01")
+
+///> rust
+:# an_early_utc_hour_rolls_back_to_the_previous_local_day_month_and_year =
+    (full_date "2026-03-01T02:10:00.123Z", full_date "2027-01-01T03:59:59Z")
+    |> _assert_eq ("28 de fev de 2026, 22:10:00", "31 de dez de 2026, 23:59:59")
+
+///> rust
+:# a_leap_year_rollback_lands_on_february_29 =
+    full_date "2024-03-01T00:00:00Z" |> _assert_eq "29 de fev de 2024, 20:00:00"
+
+///> rust
+:# a_post_head_carries_its_machine_stamp_in_a_time_element =
+    shown (one_of (original ())) [ "<time datetime=\"2026-11-03T10:00:0"; "de 2026, 06:00:0" ] |> _assert_eq [ !+; !+ ]
 
 ///> rust
 :# a_post_row_is_one_head_line_and_no_rule =
@@ -340,14 +471,26 @@
 := media_sample (items : list media_item) : string =
     labeled_html "t" [ labeled_of (sample_entry "fc1943s" (stamp "0") "hello") (original ()) items [] ]
 
+:= pic (name : string) (alt : string) : media_item = media_item_of ("accounts/fc1943s/media/" ++# name) "photo" alt
+
+:= clip (name : string) : media_item = media_item_of ("accounts/fc1943s/media/" ++# name) "video" ""
+
 := quote_sample (qm : list media_item) : string =
     labeled_html "t" [ labeled_of (sample_entry "fc1943s" (stamp "0") "hi") (quote_of "m" "q") [] qm ]
 
 ///> rust
-:# a_quoted_post_renders_its_media =
+:# a_quoted_post_keeps_its_text_but_not_the_quoted_authors_media =
     shown (quote_sample [ media_item_of "accounts/fc1943s/media/9_0.jpg" "photo" "qpic" ])
-        [ "<blockquote class=\"quoted\">"; "<img"; "src=\"/media/accounts/fc1943s/media/9_0.jpg\"" ]
-    |> _assert_eq [ !+; !+; !+ ]
+        [ "<blockquote class=\"quoted\">"; "@m: q"; "<img" ]
+    |> _assert_eq [ !+; !+; !- ]
+
+:= repost_sample (items : list media_item) : string =
+    labeled_html "t" [ labeled_of (sample_entry "fc1943s" (stamp "0") "rt") (repost_of "m") items [] ]
+
+///> rust
+:# a_repost_shows_none_of_the_reposted_authors_pictures =
+    shown (repost_sample [ media_item_of "accounts/fc1943s/media/8_0.jpg" "photo" "theirs" ]) [ "<img" ]
+    |> _assert_eq [ !- ]
 
 := lazy_img_parts () : list string =
     [ "<img"; "src=\"/media/accounts/fc1943s/media/1_0.jpg\""; "alt=\"a cat\""; "loading=\"lazy\"" ]
@@ -358,10 +501,26 @@
     |> _assert_eq [ !+; !+; !+; !+ ]
 
 ///> rust
-:# a_video_renders_a_controls_tag =
-    shown (media_sample [ media_item_of "accounts/fc1943s/media/2_0.mp4" "video" "" ])
-        [ "<video"; "src=\"/media/accounts/fc1943s/media/2_0.mp4\""; "controls" ]
-    |> _assert_eq [ !+; !+; !+ ]
+:# a_video_is_not_rendered =
+    shown (media_sample [ media_item_of "accounts/fc1943s/media/2_0.mp4" "video" "" ]) [ "<video"; "2_0.mp4" ]
+    |> _assert_eq [ !-; !- ]
+
+///> rust
+:# a_post_mixing_a_picture_and_a_video_shows_neither =
+    shown (media_sample [ pic "3_0.jpg" "a"; clip "3_1.mp4" ]) [ "3_0.jpg"; "3_1.mp4" ]
+    |> _assert_eq [ !-; !- ]
+
+:= rt_text_sample () : string =
+    labeled_html "t" [ labeled_of (sample_entry "fc1943s" (stamp "0") "RT @someone: look") (original ()) [ media_item_of "accounts/fc1943s/media/4_0.jpg" "photo" "" ] [] ]
+
+///> rust
+:# a_retweet_stored_as_a_plain_post_shows_no_pictures =
+    shown (rt_text_sample ()) [ "4_0.jpg" ] |> _assert_eq [ !- ]
+
+///> rust
+:# a_post_with_several_own_pictures_shows_them_all =
+    shown (media_sample [ pic "5_0.jpg" "a"; pic "5_1.jpg" "b" ]) [ "5_0.jpg"; "5_1.jpg" ]
+    |> _assert_eq [ !+; !+ ]
 
 := meta_sample (m : post_meta) : string =
     labeled_html "t" [ with_meta m (labeled_of (sample_entry "fc1943s" (stamp "0") "hi") (original ()) [] []) ]
@@ -387,20 +546,25 @@
 :# english_lang_renders_no_badge =
     shown (meta_sample (with_lang "en" (meta_of 0i32 0i32))) [ "class=\"lang\"" ] |> _assert_eq [ !- ]
 
-///> rust -d serde_json
-:# a_video_carries_autoplay_attributes =
-    shown (media_sample [ media_item_of "accounts/fc1943s/media/2_0.mp4" "video" "" ])
-        [ "<video"; "class=\"vid\""; "muted"; "loop"; "playsinline" ]
-    |> _assert_eq [ !+; !+; !+; !+; !+ ]
-
 := plain_page () : string = labeled_html "t" [ labeled_of (sample_entry "a" (stamp "0") "hi") (original ()) [] [] ]
 
 ///> rust -d serde_json
-:# the_page_emits_the_autoplay_script =
-    shown (plain_page ()) [ "<script>"; "IntersectionObserver"; "video.vid" ]
-    |> _assert_eq [ !+; !+; !+ ]
+:# the_page_carries_no_video_autoplay_script =
+    shown (plain_page ()) [ "IntersectionObserver"; "video.vid" ]
+    |> _assert_eq [ !-; !- ]
 
 ///> rust -d serde_json
 :# the_page_shows_date_and_direction_nav =
     shown (plain_page ()) [ "type=\"date\""; "name=\"from\""; "/timeline?d=up"; "Oldest first" ]
     |> _assert_eq [ !+; !+; !+; !+ ]
+
+:= avatar_page () : string =
+    labeled_html "t" [ with_avatar "/media/avatars/1.jpg" (labeled_of (sample_entry "a" (stamp "0") "hi") (original ()) [] []) ]
+
+///> rust
+:# an_avatar_renders_inside_the_gutter =
+    shown (avatar_page ()) [ "<div class=\"avatar\"><img"; "src=\"/media/avatars/1.jpg\"" ] |> _assert_eq [ !+; !+ ]
+
+///> rust
+:# no_avatar_keeps_the_empty_placeholder =
+    shown (plain_page ()) [ "<div class=\"avatar\"></div>"; "/media/avatars/" ] |> _assert_eq [ !+; !- ]

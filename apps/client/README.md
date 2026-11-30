@@ -885,7 +885,7 @@ over 1,000 lines. A crate that would exceed that is split by hand into sibling c
 `api` classifies X replies for every crate that fetches, `chain` reads a thread's pages from `thread`, `cells` and
 `preview` sit beside `frames`, `select` orders entries for `view` and `jsonl`, `timeline` parses what `args` hands it,
 and `resume` plans what `write` posts. The build also runs Cells' generic budget check
-(`mix spiral.cell_budget --check` through `Assert-CellBudget` in `scripts/common.ps1`) and requires 0 findings, so every
+(the Rust `cell-budget --check` binary from `spiral/apps/cells/budget`, through `Assert-CellBudget` in `scripts/common.ps1`) and requires 0 findings, so every
 top-level definition fits one 280-weight cell. Crates exchange strings, numbers and tuples:
 
 | Crate | Entry | Role |

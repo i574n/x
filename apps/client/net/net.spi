@@ -129,11 +129,11 @@
 
 := zoned_in (z : jiff_zone) (x : jiff_instant) : jiff_zoned = $'!x.to_zoned(!z)'
 
-:= minute_text (z : jiff_zoned) : string = $'Rc::<str>::from(!z.strftime("%Y-%m-%d %H:%M").to_string())'
+:= clock_text (z : jiff_zoned) : string = $'Rc::<str>::from(!z.strftime("%Y-%m-%d %H:%M:%S").to_string())'
 
-:= local_minute (stamp : string) : string =
+:= local_clock (stamp : string) : string =
     := t = instant_of stamp
-    ? instant_found t ?> instant_value t |> zoned_in (system_zone ()) |> minute_text |: stamp
+    ? instant_found t ?> instant_value t |> zoned_in (system_zone ()) |> clock_text |: stamp
 
 :! civil_day = $'Option<jiff::civil::Date>'
 
@@ -164,7 +164,7 @@
     ? day_found d ?> day_value d |> midnight_of |: ""
 
 := local_exports () : () =
-    export "xc_local_minute" ((\ s => local_minute s) : string -> string)
+    export "xc_local_clock" ((\ s => local_clock s) : string -> string)
     export "xc_local_midnight" ((\ d => local_midnight d) : string -> string)
 
 := count_exports () : () = export "xc_requests" requests_made
@@ -187,7 +187,7 @@
 ///> rust -d jiff=0.2.38
 :# unreadable_times_pass_through =
     := ~stamp = "not a time"
-    local_minute stamp |> _assert_eq "not a time"
+    local_clock stamp |> _assert_eq "not a time"
     local_midnight "2026-13-40" |> _assert_eq ""
 
 := wire_exports () : () =

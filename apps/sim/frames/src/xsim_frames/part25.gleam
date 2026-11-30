@@ -8,10 +8,10 @@ import gleam/string
 import xsim_frames/types.{type Uh3, type Uh13, type Uh37, type Uh36, type Uh39, Uh13Cons, Uh13Nil, Uh36Cons, Uh36Nil, Uh37Cons, Uh37Nil, Uh39Cons, Uh39Nil, Uh3Cons, Uh3Nil, Us2None, Us2Some, Us3None, Us3Some, Us99Byte, Us99Point}
 import xsim_frames/part1.{closure1, count_of_text_10, erlang_term_apply, erlang_term_coerce, spiral_string_length, spiral_string_slice, spiral_wrap_signed, split_list_2, unicode_erlang_characters_to_binary}
 import xsim_frames/part2.{concat_balanced_22}
-import xsim_frames/part24.{method466}
+import xsim_frames/part24.{method467}
 import xsim_frames/part9.{method259}
 
-pub fn url_units_465(v0: Uh13, v1: Uh39) -> Uh39 {
+pub fn url_units_466(v0: Uh13, v1: Uh39) -> Uh39 {
     case v0  {
         Uh13Cons(v2, v3) -> {
             let v4 = v2 == 43
@@ -19,7 +19,7 @@ pub fn url_units_465(v0: Uh13, v1: Uh39) -> Uh39 {
                 True -> {
                     let v6 = Us99Point(32)
                     let v7 = Uh39Cons(v6, v1)
-                    url_units_465(v3, v7)
+                    url_units_466(v3, v7)
                 }
                 False -> {
                     case v3  {
@@ -227,38 +227,38 @@ pub fn url_units_465(v0: Uh13, v1: Uh39) -> Uh39 {
                                             let v79 = spiral_wrap_signed(v63 + v78, 32)
                                             let v80 = Us99Byte(v79)
                                             let v81 = Uh39Cons(v80, v1)
-                                            url_units_465(v12, v81)
+                                            url_units_466(v12, v81)
                                         }
                                         False -> {
                                             let v83 = Us99Point(v2)
                                             let v84 = Uh39Cons(v83, v1)
-                                            url_units_465(v3, v84)
+                                            url_units_466(v3, v84)
                                         }
                                     }
                                 }
                                 _ -> {
                                     let v87 = Us99Point(v2)
                                     let v88 = Uh39Cons(v87, v1)
-                                    url_units_465(v3, v88)
+                                    url_units_466(v3, v88)
                                 }
                             }
                         }
                         _ -> {
                             let v91 = Us99Point(v2)
                             let v92 = Uh39Cons(v91, v1)
-                            url_units_465(v3, v92)
+                            url_units_466(v3, v92)
                         }
                     }
                 }
             }
         }
         Uh13Nil -> {
-            method466(v1, Uh39Nil)
+            method467(v1, Uh39Nil)
         }
     }
 }
 
-pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
+pub fn points_of_468(v0: Uh39, v1: Uh13) -> Uh13 {
     case v0  {
         Uh39Cons(v2, v3) -> {
             case v2  {
@@ -267,7 +267,7 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
                     case v8 {
                         True -> {
                             let v9 = Uh13Cons(v7, v1)
-                            points_of_467(v3, v9)
+                            points_of_468(v3, v9)
                         }
                         False -> {
                             case v3  {
@@ -333,7 +333,7 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
                                             let v33 = spiral_wrap_signed(v32 * 64, 32)
                                             let v34 = spiral_wrap_signed(v33 + v31, 32)
                                             let v35 = Uh13Cons(v34, v1)
-                                            points_of_467(v12, v35)
+                                            points_of_468(v12, v35)
                                         }
                                         False -> {
                                             case v12  {
@@ -448,7 +448,7 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
                                                             let v77 = spiral_wrap_signed(v75 + v76, 32)
                                                             let v78 = spiral_wrap_signed(v77 + v73, 32)
                                                             let v79 = Uh13Cons(v78, v1)
-                                                            points_of_467(v38, v79)
+                                                            points_of_468(v38, v79)
                                                         }
                                                         False -> {
                                                             case v38  {
@@ -605,17 +605,17 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
                                                                             let v137 = spiral_wrap_signed(v135 + v136, 32)
                                                                             let v138 = spiral_wrap_signed(v137 + v131, 32)
                                                                             let v139 = Uh13Cons(v138, v1)
-                                                                            points_of_467(v82, v139)
+                                                                            points_of_468(v82, v139)
                                                                         }
                                                                         False -> {
                                                                             let v142 = Uh13Cons(65533, v1)
-                                                                            points_of_467(v3, v142)
+                                                                            points_of_468(v3, v142)
                                                                         }
                                                                     }
                                                                 }
                                                                 _ -> {
                                                                     let v146 = Uh13Cons(65533, v1)
-                                                                    points_of_467(v3, v146)
+                                                                    points_of_468(v3, v146)
                                                                 }
                                                             }
                                                         }
@@ -623,7 +623,7 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
                                                 }
                                                 _ -> {
                                                     let v151 = Uh13Cons(65533, v1)
-                                                    points_of_467(v3, v151)
+                                                    points_of_468(v3, v151)
                                                 }
                                             }
                                         }
@@ -631,7 +631,7 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
                                 }
                                 _ -> {
                                     let v156 = Uh13Cons(65533, v1)
-                                    points_of_467(v3, v156)
+                                    points_of_468(v3, v156)
                                 }
                             }
                         }
@@ -639,7 +639,7 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
                 }
                 Us99Point(v4) -> {
                     let v5 = Uh13Cons(v4, v1)
-                    points_of_467(v3, v5)
+                    points_of_468(v3, v5)
                 }
             }
         }
@@ -649,10 +649,10 @@ pub fn points_of_467(v0: Uh39, v1: Uh13) -> Uh13 {
     }
 }
 
-pub fn method468(v0: Uh13, v1: Uh3) -> Uh3 {
+pub fn method469(v0: Uh13, v1: Uh3) -> Uh3 {
     case v0  {
         Uh13Cons(v2, v3) -> {
-            let v4 = method468(v3, v1)
+            let v4 = method469(v3, v1)
             let v5 = v2 >= 0
             let v7 =
                 case v5 {
@@ -689,7 +689,7 @@ pub fn method468(v0: Uh13, v1: Uh3) -> Uh3 {
     }
 }
 
-pub fn first_value_464(v0: String, v1: Uh3) -> String {
+pub fn first_value_465(v0: String, v1: Uh3) -> String {
     case v1  {
         Uh3Cons(v2, v3) -> {
             let v5 = option.from_result(result.map(string.split_once(v2, "="), pair.first))
@@ -735,9 +735,9 @@ pub fn first_value_464(v0: String, v1: Uh3) -> String {
                         Uh13Cons(v32, v33)
                         })
                         let v35 = listm_fold
-                        let v37 = url_units_465(v35, Uh39Nil)
-                        let v39 = points_of_467(v37, Uh13Nil)
-                        let v41 = method468(v39, Uh3Nil)
+                        let v37 = url_units_466(v35, Uh39Nil)
+                        let v39 = points_of_468(v37, Uh13Nil)
+                        let v41 = method469(v39, Uh3Nil)
                         let v43 = concat_balanced_22("", v41)
                         v43 == v0
                     }
@@ -755,16 +755,16 @@ pub fn first_value_464(v0: String, v1: Uh3) -> String {
                         Uh13Cons(v50, v51)
                         })
                         let v53 = listm_fold
-                        let v55 = url_units_465(v53, Uh39Nil)
-                        let v57 = points_of_467(v55, Uh13Nil)
-                        let v59 = method468(v57, Uh3Nil)
+                        let v55 = url_units_466(v53, Uh39Nil)
+                        let v57 = points_of_468(v55, Uh13Nil)
+                        let v59 = method469(v57, Uh3Nil)
                         let v61 = concat_balanced_22("", v59)
                         Us2Some(v61)
                     }
                     False -> Us2None
                 }
             case v64  {
-                Us2None -> first_value_464(v0, v3)
+                Us2None -> first_value_465(v0, v3)
                 Us2Some(v65) -> v65
             }
         }
@@ -774,10 +774,10 @@ pub fn first_value_464(v0: String, v1: Uh3) -> String {
     }
 }
 
-pub fn method469(v0: Uh3, v1: Uh3) -> Uh3 {
+pub fn method470(v0: Uh3, v1: Uh3) -> Uh3 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method469(v3, v1)
+            let v4 = method470(v3, v1)
             let v5 = v2 != ""
             case v5 {
                 True -> Uh3Cons(v2, v4)
@@ -788,7 +788,7 @@ pub fn method469(v0: Uh3, v1: Uh3) -> Uh3 {
     }
 }
 
-pub fn mix_of_470(v0: String) -> String {
+pub fn mix_of_471(v0: String) -> String {
     let v2 = v0 == ""
     let v6 =
         case v2 {
@@ -797,7 +797,7 @@ pub fn mix_of_470(v0: String) -> String {
                 split_list_2("&", v0)
             }
         }
-    let v7 = first_value_464("mix", v6)
+    let v7 = first_value_465("mix", v6)
     let v8 = v7 == ""
     let v10 =
         case v8 {
@@ -814,7 +814,7 @@ pub fn mix_of_470(v0: String) -> String {
                 split_list_2(".", v10)
             }
         }
-    let v17 = method469(v15, Uh3Nil)
+    let v17 = method470(v15, Uh3Nil)
     case v17  {
         Uh3Cons(v18, v19) -> v18
         Uh3Nil -> {
@@ -823,10 +823,10 @@ pub fn mix_of_470(v0: String) -> String {
     }
 }
 
-pub fn method471(v0: Uh3, v1: Uh13) -> Uh13 {
+pub fn method472(v0: Uh3, v1: Uh13) -> Uh13 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method471(v3, v1)
+            let v4 = method472(v3, v1)
             let v5 = count_of_text_10(v2)
             let v8 =
                 case v5  {
@@ -839,12 +839,12 @@ pub fn method471(v0: Uh3, v1: Uh13) -> Uh13 {
     }
 }
 
-pub fn method472(v0: Uh3, v1: Uh3) -> Bool {
+pub fn method473(v0: Uh3, v1: Uh3) -> Bool {
     case v1,v0  {
         Uh3Cons(v2, v3),Uh3Cons(v4, v5) -> {
             let v6 = v2 == v4
             case v6 {
-                True -> method472(v5, v3)
+                True -> method473(v5, v3)
                 False -> False
             }
         }
@@ -853,7 +853,7 @@ pub fn method472(v0: Uh3, v1: Uh3) -> Bool {
     }
 }
 
-pub fn method474(v0: String, v1: Uh37, v2: Int) -> Int {
+pub fn method475(v0: String, v1: Uh37, v2: Int) -> Int {
     case v1  {
         Uh37Cons(v3, v4, v5) -> {
             let v7 = erlang_term_coerce("")
@@ -884,52 +884,52 @@ pub fn method474(v0: String, v1: Uh37, v2: Int) -> Int {
                     }
                     False -> v2
                 }
-            method474(v0, v5, v34)
+            method475(v0, v5, v34)
         }
         Uh37Nil -> v2
     }
 }
 
-pub fn method473(v0: String, v1: Uh36, v2: Uh13) -> Uh13 {
+pub fn method474(v0: String, v1: Uh36, v2: Uh13) -> Uh13 {
     case v1  {
         Uh36Cons(v3, v4) -> {
-            let v5 = method473(v0, v4, v2)
-            let v7 = method474(v0, v3, 0)
+            let v5 = method474(v0, v4, v2)
+            let v7 = method475(v0, v3, 0)
             Uh13Cons(v7, v5)
         }
         Uh36Nil -> v2
     }
 }
 
-pub fn method477(v0: Uh37, v1: Uh37) -> Uh37 {
+pub fn method478(v0: Uh37, v1: Uh37) -> Uh37 {
     case v0  {
         Uh37Cons(v2, v3, v4) -> {
             let v5 = Uh37Cons(v2, v3, v1)
-            method477(v4, v5)
+            method478(v4, v5)
         }
         Uh37Nil -> v1
     }
 }
 
-pub fn method476(v0: Uh36, v1: Uh36) -> Uh36 {
+pub fn method477(v0: Uh36, v1: Uh36) -> Uh36 {
     case v0  {
         Uh36Cons(v2, v3) -> {
-            let v4 = method476(v3, v1)
-            let v6 = method477(v2, Uh37Nil)
+            let v4 = method477(v3, v1)
+            let v6 = method478(v2, Uh37Nil)
             Uh36Cons(v6, v4)
         }
         Uh36Nil -> v1
     }
 }
 
-pub fn dropped_480(v0: Int, v1: Uh37) -> Uh37 {
+pub fn dropped_481(v0: Int, v1: Uh37) -> Uh37 {
     case v1  {
         Uh37Cons(v2, v3, v4) -> {
             let v5 = v0 > 0
             case v5 {
                 True -> {
                     let v6 = spiral_wrap_signed(v0 - 1, 32)
-                    dropped_480(v6, v4)
+                    dropped_481(v6, v4)
                 }
                 False -> v1
             }

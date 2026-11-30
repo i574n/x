@@ -54,7 +54,6 @@ pub fn spiral_json_quote(s: String) -> String {
   q <> string.concat(list.map(string.to_utf_codepoints(s), spiral_json_escape)) <> q
 }
 
-
 @external(erlang, "gleam_stdlib", "identity") pub fn erlang_term_coerce(value: a) -> b
 
 @external(erlang, "erlang", "apply") pub fn erlang_term_apply(m: atom.Atom, f: atom.Atom, args: List(Dynamic)) -> Dynamic

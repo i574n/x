@@ -8,13 +8,13 @@ import xsim_frames/part1.{erlang_term_apply, erlang_term_coerce, erlang_term_tup
 import xsim_frames/part11.{items_from_300, method298, method299}
 import xsim_frames/part15.{method369, method370}
 import xsim_frames/part17.{method395, method399, method400}
-import xsim_frames/part18.{method408, method409}
+import xsim_frames/part18.{method409, method410}
 import xsim_frames/part2.{delimited_21, method18, method20, taken_31}
 import xsim_frames/part22.{closure137, closure139}
 import xsim_frames/part3.{method77}
 import xsim_frames/part9.{method257, method258}
 
-pub fn valued_then_445(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: String, v3: Int, v4: String, v5: Uh3) -> Us98 {
+pub fn valued_then_446(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: String, v3: Int, v4: String, v5: Uh3) -> Us98 {
     case v5  {
         Uh3Cons(v6, v7) -> {
             let v8 = v1(#(v2, v3))
@@ -34,7 +34,7 @@ pub fn valued_then_445(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(St
                 }
             let v18 = v8(v17)
             let v19 = v18(v6)
-            continued_446(v0, v1, v19, v7)
+            continued_447(v0, v1, v19, v7)
         }
         Uh3Nil -> {
             let v22 = v4 |> string.starts_with("--")
@@ -58,7 +58,7 @@ pub fn valued_then_445(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(St
     }
 }
 
-pub fn arg_parsed_444(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: String, v3: Int, v4: String, v5: Uh3) -> Us98 {
+pub fn arg_parsed_445(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: String, v3: Int, v4: String, v5: Uh3) -> Us98 {
     let v6 = v0(#(v2, v3))
     let v8 = v4 |> string.starts_with("--")
     let v15 =
@@ -76,12 +76,12 @@ pub fn arg_parsed_444(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(Str
         }
     let v16 = v6(v15)
     case v16  {
-        Us97None -> valued_then_445(v0, v1, v2, v3, v4, v5)
-        Us97Some(v17, v18) -> flags_parsed_443(v0, v1, v17, v18, v5)
+        Us97None -> valued_then_446(v0, v1, v2, v3, v4, v5)
+        Us97Some(v17, v18) -> flags_parsed_444(v0, v1, v17, v18, v5)
     }
 }
 
-pub fn flags_parsed_443(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: String, v3: Int, v4: Uh3) -> Us98 {
+pub fn flags_parsed_444(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: String, v3: Int, v4: Uh3) -> Us98 {
     case v4  {
         Uh3Cons(v6, v7) -> {
             let v9 = v6 |> string.starts_with("--")
@@ -105,24 +105,24 @@ pub fn flags_parsed_443(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(S
                     let v19 = { v18 } <> { "'" }
                     Us98Error(v19)
                 }
-                False -> arg_parsed_444(v0, v1, v2, v3, v6, v7)
+                False -> arg_parsed_445(v0, v1, v2, v3, v6, v7)
             }
         }
         Uh3Nil -> Us98Ok(v2, v3)
     }
 }
 
-pub fn continued_446(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: Us98, v3: Uh3) -> Us98 {
+pub fn continued_447(v0: fn(#(String, Int)) -> fn(String) -> Us97, v1: fn(#(String, Int)) -> fn(String) -> fn(String) -> Us98, v2: Us98, v3: Uh3) -> Us98 {
     case v2  {
         Us98Error(v7) -> Us98Error(v7)
-        Us98Ok(v4, v5) -> flags_parsed_443(v0, v1, v4, v5, v3)
+        Us98Ok(v4, v5) -> flags_parsed_444(v0, v1, v4, v5, v3)
     }
 }
 
-pub fn method447(v0: Dynamic, v1: Dynamic, v2: Uh13, v3: Uh13) -> Uh13 {
+pub fn method448(v0: Dynamic, v1: Dynamic, v2: Uh13, v3: Uh13) -> Uh13 {
     case v2  {
         Uh13Cons(v4, v5) -> {
-            let v6 = method447(v0, v1, v5, v3)
+            let v6 = method448(v0, v1, v5, v3)
             let v7 = []
             let v8 = erlang_term_coerce(v7)
             let v9 = "maps"
@@ -201,10 +201,10 @@ pub fn method447(v0: Dynamic, v1: Dynamic, v2: Uh13, v3: Uh13) -> Uh13 {
     }
 }
 
-pub fn method448(v0: Dynamic, v1: Dynamic, v2: Uh13, v3: Uh3) -> Uh3 {
+pub fn method449(v0: Dynamic, v1: Dynamic, v2: Uh13, v3: Uh3) -> Uh3 {
     case v2  {
         Uh13Cons(v4, v5) -> {
-            let v6 = method448(v0, v1, v5, v3)
+            let v6 = method449(v0, v1, v5, v3)
             let v7 = int.to_string(v4)
             let v8 = { "XDIFF cell " } <> { v7 }
             let v9 = { v8 } <> { "\n  a=" }
@@ -426,7 +426,7 @@ pub fn closure136(capt: Nil) -> fn(String) -> Int {
         let v97 = closure137(Nil)
         let v98 = closure139(Nil)
         let v99 = ""
-        let v101 = flags_parsed_443(v97, v98, v99, 5, v96)
+        let v101 = flags_parsed_444(v97, v98, v99, 5, v96)
         let v108 =
             case v101  {
                 Us98Ok(v102, v103) -> {
@@ -467,8 +467,8 @@ pub fn closure136(capt: Nil) -> fn(String) -> Int {
                         }
                     let v128 = erlang_term_coerce(v127)
                     let v129 = erlang_term_coerce(v99)
-                    let v131 = atom.create("Elixir.Spiral.Cells.Document")
-                    let v133 = atom.create("parse_spi")
+                    let v131 = atom.create("Elixir.Spiral.Cells.Domain")
+                    let v133 = atom.create("parse_spi_doc")
                     let v134 = []
                     let v135 = [v129, ..v134]
                     let v136 = [v128, ..v135]
@@ -789,8 +789,8 @@ pub fn closure136(capt: Nil) -> fn(String) -> Int {
                     let v455 = erlang_term_coerce(v454)
                     let v456 = { v415 } <> { v455 }
                     let v458 = method77(v316, 0)
-                    let v460 = method447(v246, v314, v458, Uh13Nil)
-                    let v462 = method448(v246, v314, v460, Uh3Nil)
+                    let v460 = method448(v246, v314, v458, Uh13Nil)
+                    let v462 = method449(v246, v314, v460, Uh3Nil)
                     let v463 = atom.create(v319)
                     let v464 = erlang_term_coerce(v463)
                     let v465 = "outputs"
@@ -852,8 +852,8 @@ pub fn closure136(capt: Nil) -> fn(String) -> Int {
                     split_list_2("\n", v505)
                 }
             }
-        let v520 = method408()
-        let v521 = method409(v520, v519)
+        let v520 = method409()
+        let v521 = method410(v520, v519)
         case v521 {
             True -> 1
             False -> 0

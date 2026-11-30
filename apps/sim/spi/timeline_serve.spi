@@ -112,10 +112,20 @@
     := base = timeline_page::meta_of (int_field "favorite_count" p) (int_field "conversation_count" p)
     timeline_page::with_lang (field_text "lang" p) base
 
-:= entry_of ((username, s) : shown_item) : labeled =
-    ?= s ?| ShownPost p =>
-        := base = timeline_page::labeled_of (plain_of username p) (kind_of p) (media_of p) (quote_media_of p)
-        timeline_page::with_meta (post_meta_of p) base
+:= own_avatar (p : erlang_term::term) : string =
+    := id = field_text "author_id" p
+    ? id <> "" && field_text "author_avatar" p <> "" ?> "/media/avatars/" ++# id ++# ".jpg" |: ""
+
+:= avatar_of (p : erlang_term::term) (k : kind) : string = ? timeline_page::is_repost k ?> "" |: own_avatar p
+
+:= base_entry (username : string) (p : erlang_term::term) (k : kind) : labeled =
+    timeline_page::labeled_of (plain_of username p) k (media_of p) (quote_media_of p)
+
+:= post_entry (username : string) (p : erlang_term::term) : labeled =
+    := k = kind_of p
+    timeline_page::with_avatar (avatar_of p k) (timeline_page::with_meta (post_meta_of p) (base_entry username p k))
+
+:= entry_of ((username, s) : shown_item) : labeled = ?= s ?| ShownPost p => post_entry username p
 
 := kept (acc : list (shown_item)) (i : feed_item) : list (shown_item) =
     ?= surviving i ?| Some s => s :: acc | None => acc
@@ -287,11 +297,14 @@
 :~ link_tail (dir : string) (mix : string) : string =
     (? dir = "down" ?> "" |: "&d=" ++# dir) ++# (? mix = "" ?> "" |: "&mix=" ++# mix)
 
-:~ next_link (mix : string) (ids : list string) (next : list i32) (dir : string) (entries : list labeled) : string =
+:~ next_link
+    (mix : string) (extra : string) (ids : list string) (next : list i32) (dir : string) (entries : list labeled)
+    : string
+    =
     := c = cursor_query { feeds = ids; offsets = next }
-    ?= entries ?| [] => "" | _ => more_anchor c (link_tail dir mix)
+    ?= entries ?| [] => "" | _ => more_anchor c (link_tail dir mix ++# extra)
 
-:= fgs_link (mix : string) ((shown, offsets) : page) : string = next_link mix [ "f"; "g"; "s" ] offsets "down" shown
+:= fgs_link (mix : string) ((shown, offsets) : page) : string = next_link mix "" [ "f"; "g"; "s" ] offsets "down" shown
 
 ///> gleam
 :# a_round_mix_next_link_keeps_the_mix =
@@ -348,8 +361,53 @@
     ++# scroll_track_apply ()
     ++# scroll_watch ()
 
-:~ page_html (mix : string) (ids : list string) (dir : string) ((entries, next) : page) : string =
-    timeline_page::labeled_html "Following" entries ++# next_link mix ids next dir entries ++# scroll_script ()
+:== choice = timeline_page::account_choice
+
+:~ page_html
+    (cs : list choice) (extra : string) (mix : string) (ids : list string) (dir : string) ((entries, next) : page)
+    : string
+    =
+    timeline_page::filtered_html "Following" cs entries
+    ++# next_link mix extra ids next dir entries
+    ++# scroll_script ()
+
+:== some_accounts = { first : string; rest : list string }
+
+:| account_pick = | AllAccounts | OnlyAccounts : some_accounts
+
+:= account_value (kv : string) : list string = pieces "." (sm'::substring 9 (sm'::length kv - 9) kv)
+
+:= account_values (query : string) : list string =
+    pieces "&" query
+    |> keep (\ kv => sm'::starts_with "accounts=" kv)
+    |> each account_value
+    |> listm::concat
+    |> keep \ s => s <> ""
+
+:= pick_of (query : string) : account_pick =
+    ?= account_values query ?| [] => AllAccounts | a :: rest => OnlyAccounts { first = a; rest = rest }
+
+:= picked (p : account_pick) (id : string) : bool =
+    ?= p ?| AllAccounts => !+ | OnlyAccounts s => s::first = id || has (\ x => x = id) s::rest
+
+:= accounts_tail (p : account_pick) : string =
+    ?= p ?| AllAccounts => "" | OnlyAccounts s => "&accounts=" ++# dotted (s::first :: s::rest)
+
+:= keep_pair
+    (p : account_pick) (i : string) (f : list feed_item) ((ri, rf) : list string * fstack)
+    : list string * fstack
+    =
+    ? picked p i ?> (i :: ri, f :: rf) |: (ri, rf)
+
+:~ ^ chosen (p : account_pick) (ids : list string) (fs : fstack) : list string * fstack =
+    ?= ids ?| [] => ([], []) | i :: irest => chosen_feed p i irest fs
+
+:& :~ chosen_feed (p : account_pick) (i : string) (irest : list string) (fs : fstack) : list string * fstack =
+    ?= fs ?| [] => ([], []) | f :: frest => keep_pair p i f (chosen p irest frest)
+
+:= choice_of (p : account_pick) (us : list erlang_term::term) (u : erlang_term::term) : choice =
+    := id = sim_serve::id_text (sim_serve::field "id" u)
+    timeline_page::account_choice_of id (label_of us u) (picked p id)
 
 := post_stamp ((_, p) : feed_item) : string = field_text "created_at" p
 
@@ -368,11 +426,18 @@
     := from = from_of query
     ?= c::offsets ?| [] => ? from = "" || dir = "up" ?> c |: seek_from c from feeds | _ => c
 
+:= picked_feeds (w : sim_serve::api_world) (p : account_pick) : list string * fstack =
+    chosen p (cursor_ids (following w)) w::feeds
+
+:= choices_of (w : sim_serve::api_world) (p : account_pick) : list choice =
+    := us = following w
+    us |> each (choice_of p us)
+
 := feed_page (w : sim_serve::api_world) (query : string) : string =
-    := ids = cursor_ids (following w)
-    := dir = dir_of query
-    := mix = mix_of query
-    page_dir mix dir w::feeds (seeded dir ids query w::feeds) 50 |> page_html mix ids dir
+    := p = pick_of query
+    := ids, feeds = picked_feeds w p
+    := dir, mix = dir_of query, mix_of query
+    page_dir mix dir feeds (seeded dir ids query feeds) 50 |> page_html (choices_of w p) (accounts_tail p) mix ids dir
 
 := feed_reply (w : sim_serve::api_world) (r : sim_serve::request) : string =
     erlang_http_server::response_text 200 "text/html; charset=utf-8" (feed_page w r::query)
@@ -418,7 +483,9 @@
 
 :~ cas_pair (line : tm) : list tm =
     := p = call "binary" "split" [ line; tx "\t" ]
-    ? erlang_term::count_of p = 2i32 ?> [ erlang_term::tuple [ erlang_term::item_at 0i32 p; erlang_term::item_at 1i32 p ] ] |: []
+    ? erlang_term::count_of p = 2i32
+    ?> [ erlang_term::tuple [ erlang_term::item_at 0i32 p; erlang_term::item_at 1i32 p ] ]
+    |: []
 
 :~ split_all (s : string) (sep : string) : tm =
     call "binary" "split" [ tx s; tx sep; erlang_term::list_term [ erlang_term::atom "global" ] ]
@@ -579,6 +646,32 @@
 :# a_cursor_resumes_only_for_the_same_accounts =
     := same, other = resumed_cursor [ "1"; "2" ] "f=1.2&c=4.5", resumed_cursor [ "1"; "2" ] "f=1.3&c=4.5"
     (same::offsets, other::feeds, other::offsets) |> _assert_eq ([ 4i32; 5i32 ], [ "1"; "2" ], [])
+
+:= sf_pick () : list string * fstack = chosen (pick_of "accounts=s.f") [ "f"; "g"; "s" ] (three_feeds ())
+
+///> gleam
+:# an_absent_accounts_query_picks_every_account =
+    (picked (pick_of "d=up") "1", accounts_tail (pick_of "")) |> _assert_eq (!+, "")
+
+///> gleam
+:# repeated_and_dotted_accounts_pick_only_those =
+    := p = pick_of "accounts=1&d=up&accounts=3.4"
+    ([ "1"; "2"; "3"; "4" ] |> each (picked p), accounts_tail p) |> _assert_eq ([ !+; !-; !+; !+ ], "&accounts=1.3.4")
+
+///> gleam
+:# a_filtered_pick_keeps_the_chosen_feeds_in_account_order =
+    := ids, fs = sf_pick ()
+    (ids, listm::length fs) |> _assert_eq ([ "f"; "s" ], 2)
+
+///> gleam
+:# a_filtered_page_merges_only_the_chosen_feeds =
+    := ids, fs = sf_pick ()
+    page_of fs { feeds = ids; offsets = [] } 4i32 |> texts |> _assert_eq ([ "t9"; "t8"; "t7"; "t1" ], [ 3i32; 1i32 ])
+
+///> gleam
+:# a_filtered_next_link_keeps_the_accounts =
+    := shown, offsets = page_of (three_feeds ()) (fgs ()) 1i32
+    sm'::contains "&accounts=g\">" (next_link "" "&accounts=g" [ "f"; "g"; "s" ] offsets "down" shown) |> _assert_eq !+
 
 := sample_world () : sim_serve::api_world = with_feeds (sim_serve::two_reposters ())
 

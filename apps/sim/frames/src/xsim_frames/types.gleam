@@ -776,7 +776,7 @@ pub type Uh42 {
 
 pub type Uh40 {
     Uh40Nil
-    Uh40Cons(Heap0, Us101, Uh42, Uh42, Int, Int, String, Uh40)
+    Uh40Cons(Heap0, Us101, Uh42, Uh42, Int, Int, String, String, Uh40)
 }
 
 pub type Us102 {

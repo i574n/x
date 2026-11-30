@@ -23,24 +23,18 @@ function Get-XCiZigPin {
     if ($ci -match 'setup-zig@\S+\s+with:(?:\s+(?!version:)[\w-]+:[^\r\n]*)*\s+version:\s*"?([^"\s]+)"?') { $Matches[1] }
 }
 
+function Get-CellBudgetBin([Parameter(Mandatory)] [string] $Label) {
+    $exe = $IsWindows ? 'cell-budget.exe' : 'cell-budget'
+    $found = @($env:CELL_BUDGET_BIN, (Join-Path $CellsRoot "budget/target/release/$exe")) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+    if (!$found) { throw "CELL-BUDGET $Label / the cell-budget binary is missing: set CELL_BUDGET_BIN, or build it in $CellsRoot/budget (SpiralCompiler --backend Rust cell_budget_cli.spi cell_budget_cli.rs, then cargo build --release)" }
+    $found
+}
+
 function Assert-CellBudget([Parameter(Mandatory)] [string] $Path, [Parameter(Mandatory)] [string] $Label) {
     $target = (Resolve-Path $Path).Path
-    $scoopErlang = Join-Path $HOME 'scoop/apps/erlang/current/bin'
-    $savedPath, $savedBuild = $env:PATH, $env:MIX_BUILD_PATH
-    if (Test-Path $scoopErlang) { $env:PATH = "$scoopErlang$([IO.Path]::PathSeparator)$env:PATH" }
-    $env:MIX_BUILD_PATH = Get-XTargetDir 'sim-cells'
-    $guard = $null
-    if ($IsWindows) { . (Join-Path $CellsRoot 'spi/erl_memory_limit.ps1'); $guard = Start-ErlMemoryLimit }
-    Push-Location $CellsRoot
-    try {
-        $deps = @(mix deps.get 2>&1 | ForEach-Object { "$_" })
-        if ($LASTEXITCODE) { $deps | Select-Object -Last 10 | Write-Host; throw "CELL-BUDGET $Label / mix deps.get failed in $CellsRoot" }
-        $report = @(mix spiral.cell_budget --check $target 2>&1 | ForEach-Object { "$_" })
-        $code = $LASTEXITCODE
-    } finally {
-        Pop-Location; $env:PATH, $env:MIX_BUILD_PATH = $savedPath, $savedBuild
-        if ($guard) { $guard.Stop() }
-    }
+    $bin = Get-CellBudgetBin $Label
+    $report = @(& $bin --check $target 2>&1 | ForEach-Object { "$_" })
+    $code = $LASTEXITCODE
     $report | ForEach-Object { "$Label / $_" } | Write-Host
     $counted = $report | Select-String -Pattern 'cell-budget report: (\d+) finding' | Select-Object -Last 1
     if (!$counted) { throw "CELL-BUDGET $Label / no report line from Cells' cell-budget check (exit $code)" }

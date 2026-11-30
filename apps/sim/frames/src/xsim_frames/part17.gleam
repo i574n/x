@@ -383,8 +383,8 @@ pub fn method397(v0: Int, v1: Uh3, v2: Uh8) -> Uh8 {
                 }
             let v51 = erlang_term_coerce(v22)
             let v52 = erlang_term_coerce(v50)
-            let v54 = atom.create("Elixir.Spiral.Cells.Document")
-            let v56 = atom.create("parse_spi")
+            let v54 = atom.create("Elixir.Spiral.Cells.Domain")
+            let v56 = atom.create("parse_spi_doc")
             let v57 = []
             let v58 = [v52, ..v57]
             let v59 = [v51, ..v58]
@@ -423,8 +423,12 @@ pub fn method397(v0: Int, v1: Uh3, v2: Uh8) -> Uh8 {
     }
 }
 
-pub fn get_environment_variable_403(v0: String) -> String {
+pub fn gleam_environment_variable_404(v0: String) -> String {
     v0 |> envoy.get |> result.unwrap("")
+}
+
+pub fn get_environment_variable_403(v0: String) -> String {
+    gleam_environment_variable_404(v0)
 }
 
 pub fn session_402() -> Us84 {
@@ -704,10 +708,10 @@ pub fn session_402() -> Us84 {
     }
 }
 
-pub fn method405(v0: Uh3, v1: Uh3) -> Uh3 {
+pub fn method406(v0: Uh3, v1: Uh3) -> Uh3 {
     case v0  {
         Uh3Cons(v2, v3) -> {
-            let v4 = method405(v3, v1)
+            let v4 = method406(v3, v1)
             let v6 = v2 |> string.starts_with("XSIM seed=")
             case v6 {
                 True -> Uh3Cons(v2, v4)

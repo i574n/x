@@ -2,9 +2,9 @@ import gleam/dynamic.{type Dynamic}
 import gleam/erlang/atom
 import xsim_frames/types.{type Uh13, type Uh29, type Uh37, type Uh36, type Uh42, type Us102, type Us103, type Uh43, Uh13Cons, Uh13Nil, Uh29Cons, Uh29Nil, Uh36Cons, Uh36Nil, Uh37Cons, Uh37Nil, Uh42Cons, Uh43Cons, Uh43Nil, Uh44ShownPost, Us102None, Us102Some, Us103None, Us103Some, Us104None, Us104Some}
 import xsim_frames/part1.{erlang_term_apply, erlang_term_coerce, spiral_string_length, spiral_string_slice, spiral_wrap_signed}
-import xsim_frames/part25.{dropped_480, method477}
+import xsim_frames/part25.{dropped_481, method478}
 
-pub fn resumed_from_479(v0: Uh36, v1: Uh13) -> Uh36 {
+pub fn resumed_from_480(v0: Uh36, v1: Uh13) -> Uh36 {
     case v0  {
         Uh36Cons(v3, v4) -> {
             let v8 =
@@ -12,50 +12,50 @@ pub fn resumed_from_479(v0: Uh36, v1: Uh13) -> Uh36 {
                     Uh13Cons(v5, v6) -> v5
                     Uh13Nil -> 0
                 }
-            let v9 = dropped_480(v8, v3)
+            let v9 = dropped_481(v8, v3)
             let v14 =
                 case v1  {
                     Uh13Cons(v10, v11) -> v11
                     Uh13Nil -> Uh13Nil
                 }
-            let v15 = resumed_from_479(v4, v14)
+            let v15 = resumed_from_480(v4, v14)
             Uh36Cons(v9, v15)
         }
         Uh36Nil -> Uh36Nil
     }
 }
 
-pub fn has_posts_484(v0: Uh37) -> Bool {
+pub fn has_posts_485(v0: Uh37) -> Bool {
     case v0  {
         Uh37Cons(v1, v2, v3) -> True
         Uh37Nil -> False
     }
 }
 
-pub fn all_empty_483(v0: Uh36) -> Bool {
+pub fn all_empty_484(v0: Uh36) -> Bool {
     case v0  {
         Uh36Cons(v1, v2) -> {
-            let v3 = has_posts_484(v1)
+            let v3 = has_posts_485(v1)
             case v3 {
                 True -> False
-                False -> all_empty_483(v2)
+                False -> all_empty_484(v2)
             }
         }
         Uh36Nil -> True
     }
 }
 
-pub fn method487(v0: Uh36, v1: Int) -> Int {
+pub fn method488(v0: Uh36, v1: Int) -> Int {
     case v0  {
         Uh36Cons(v2, v3) -> {
             let v4 = spiral_wrap_signed(v1 + 1, 32)
-            method487(v3, v4)
+            method488(v3, v4)
         }
         Uh36Nil -> v1
     }
 }
 
-pub fn feed_at_488(v0: Uh36, v1: Int) -> Uh37 {
+pub fn feed_at_489(v0: Uh36, v1: Int) -> Uh37 {
     case v0  {
         Uh36Cons(v2, v3) -> {
             let v4 = v1 == 0
@@ -63,7 +63,7 @@ pub fn feed_at_488(v0: Uh36, v1: Int) -> Uh37 {
                 True -> v2
                 False -> {
                     let v5 = spiral_wrap_signed(v1 - 1, 32)
-                    feed_at_488(v3, v5)
+                    feed_at_489(v3, v5)
                 }
             }
         }
@@ -71,7 +71,7 @@ pub fn feed_at_488(v0: Uh36, v1: Int) -> Uh37 {
     }
 }
 
-pub fn popped_489(v0: Uh36, v1: Int) -> Uh36 {
+pub fn popped_490(v0: Uh36, v1: Int) -> Uh36 {
     case v0  {
         Uh36Cons(v3, v4) -> {
             let v5 = v1 == 0
@@ -86,7 +86,7 @@ pub fn popped_489(v0: Uh36, v1: Int) -> Uh36 {
                 }
                 False -> {
                     let v13 = spiral_wrap_signed(v1 - 1, 32)
-                    let v14 = popped_489(v4, v13)
+                    let v14 = popped_490(v4, v13)
                     Uh36Cons(v3, v14)
                 }
             }
@@ -95,13 +95,13 @@ pub fn popped_489(v0: Uh36, v1: Int) -> Uh36 {
     }
 }
 
-pub fn take_at_486(v0: Uh36, v1: Int) -> #(Us102, Int) {
-    let v3 = method487(v0, 0)
+pub fn take_at_487(v0: Uh36, v1: Int) -> #(Us102, Int) {
+    let v3 = method488(v0, 0)
     let v4 = v1 % v3
-    let v5 = feed_at_488(v0, v4)
+    let v5 = feed_at_489(v0, v4)
     case v5  {
         Uh37Cons(v6, v7, v8) -> {
-            let v9 = popped_489(v0, v4)
+            let v9 = popped_490(v0, v4)
             let v10 = spiral_wrap_signed(v4 + 1, 32)
             let v11 = Us102Some(v6, v7, v9)
             #(v11, v10)
@@ -113,8 +113,8 @@ pub fn take_at_486(v0: Uh36, v1: Int) -> #(Us102, Int) {
     }
 }
 
-pub fn round_step_485(v0: Uh36, v1: Int, v2: Uh37) -> #(Uh36, Int, Uh37, Int) {
-    let #(v3, v4) = take_at_486(v0, v1)
+pub fn round_step_486(v0: Uh36, v1: Int, v2: Uh37) -> #(Uh36, Int, Uh37, Int) {
+    let #(v3, v4) = take_at_487(v0, v1)
     case v3  {
         Us102None -> #(v0, v4, v2, 0)
         Us102Some(v5, v6, v7) -> {
@@ -124,28 +124,28 @@ pub fn round_step_485(v0: Uh36, v1: Int, v2: Uh37) -> #(Uh36, Int, Uh37, Int) {
     }
 }
 
-pub fn round_from_482(v0: Int, v1: Uh36, v2: Int, v3: Uh37) -> #(Uh37, Uh36) {
+pub fn round_from_483(v0: Int, v1: Uh36, v2: Int, v3: Uh37) -> #(Uh37, Uh36) {
     let v4 = v0 <= 0
     let v6 =
         case v4 {
             True -> True
-            False -> all_empty_483(v1)
+            False -> all_empty_484(v1)
         }
     case v6 {
         True -> {
-            let v8 = method477(v3, Uh37Nil)
+            let v8 = method478(v3, Uh37Nil)
             #(v8, v1)
         }
         False -> {
-            let #(v9, v10, v11, v12) = round_step_485(v1, v2, v3)
+            let #(v9, v10, v11, v12) = round_step_486(v1, v2, v3)
             let v13 = spiral_wrap_signed(v0 - v12, 32)
-            round_from_482(v13, v9, v10, v11)
+            round_from_483(v13, v9, v10, v11)
         }
     }
 }
 
-pub fn round_page_481(v0: Int, v1: Uh36) -> #(Uh37, Uh36) {
-    let #(v4, v5) = round_from_482(v0, v1, 0, Uh37Nil)
+pub fn round_page_482(v0: Int, v1: Uh36) -> #(Uh37, Uh36) {
+    let #(v4, v5) = round_from_483(v0, v1, 0, Uh37Nil)
     #(v4, v5)
 }
 
@@ -495,7 +495,7 @@ pub fn closure150(capt: Nil) -> fn(#(String, Dynamic)) -> fn(#(String, Dynamic))
     }
 }
 
-pub fn best_from_491(v0: fn(#(String, Dynamic)) -> fn(#(String, Dynamic)) -> Bool, v1: Uh36, v2: Int, v3: Us103) -> Us103 {
+pub fn best_from_492(v0: fn(#(String, Dynamic)) -> fn(#(String, Dynamic)) -> Bool, v1: Uh36, v2: Int, v3: Us103) -> Us103 {
     case v1  {
         Uh36Cons(v4, v5) -> {
             let v6 = spiral_wrap_signed(v2 + 1, 32)
@@ -517,18 +517,18 @@ pub fn best_from_491(v0: fn(#(String, Dynamic)) -> fn(#(String, Dynamic)) -> Boo
                     }
                     Uh37Nil -> v3
                 }
-            best_from_491(v0, v5, v6, v22)
+            best_from_492(v0, v5, v6, v22)
         }
         Uh36Nil -> v3
     }
 }
 
-pub fn page_from_490(v0: fn(#(String, Dynamic)) -> fn(#(String, Dynamic)) -> Bool, v1: Int, v2: Uh36) -> #(Uh37, Uh36) {
+pub fn page_from_491(v0: fn(#(String, Dynamic)) -> fn(#(String, Dynamic)) -> Bool, v1: Int, v2: Uh36) -> #(Uh37, Uh36) {
     let v3 = v1 > 0
     let v8 =
         case v3 {
             True -> {
-                best_from_491(v0, v2, 0, Us103None)
+                best_from_492(v0, v2, 0, Us103None)
             }
             False -> Us103None
         }
@@ -538,19 +538,19 @@ pub fn page_from_490(v0: fn(#(String, Dynamic)) -> fn(#(String, Dynamic)) -> Boo
         }
         Us103Some(v9, v10, v11) -> {
             let v12 = spiral_wrap_signed(v1 - 1, 32)
-            let v13 = popped_489(v2, v9)
-            let #(v14, v15) = page_from_490(v0, v12, v13)
+            let v13 = popped_490(v2, v9)
+            let #(v14, v15) = page_from_491(v0, v12, v13)
             let v16 = Uh37Cons(v10, v11, v14)
             #(v16, v15)
         }
     }
 }
 
-pub fn merged_from_478(v0: String, v1: String, v2: Uh36, v3: Uh13, v4: Int) -> #(Uh37, Uh36) {
-    let v5 = resumed_from_479(v2, v3)
+pub fn merged_from_479(v0: String, v1: String, v2: Uh36, v3: Uh13, v4: Int) -> #(Uh37, Uh36) {
+    let v5 = resumed_from_480(v2, v3)
     let v6 = v0 == "round"
     case v6 {
-        True -> round_page_481(v4, v5)
+        True -> round_page_482(v4, v5)
         False -> {
             let v9 = v1 == "up"
             let v12 =
@@ -558,13 +558,13 @@ pub fn merged_from_478(v0: String, v1: String, v2: Uh36, v3: Uh13, v4: Int) -> #
                     True -> closure148(Nil)
                     False -> closure150(Nil)
                 }
-            let #(v13, v14) = page_from_490(v12, v4, v5)
+            let #(v13, v14) = page_from_491(v12, v4, v5)
             #(v13, v14)
         }
     }
 }
 
-pub fn method492(v0: Uh37, v1: Uh43) -> Uh43 {
+pub fn method493(v0: Uh37, v1: Uh43) -> Uh43 {
     case v0  {
         Uh37Cons(v2, v3, v4) -> {
             let v6 = erlang_term_coerce("")
@@ -594,26 +594,26 @@ pub fn method492(v0: Uh37, v1: Uh43) -> Uh43 {
                     Us104None -> v1
                     Us104Some(v28, v29) -> Uh43Cons(v28, v29, v1)
                 }
-            method492(v4, v32)
+            method493(v4, v32)
         }
         Uh37Nil -> v1
     }
 }
 
-pub fn method493(v0: Uh43, v1: Uh43) -> Uh43 {
+pub fn method494(v0: Uh43, v1: Uh43) -> Uh43 {
     case v0  {
         Uh43Cons(v2, v3, v4) -> {
             let v5 = Uh43Cons(v2, v3, v1)
-            method493(v4, v5)
+            method494(v4, v5)
         }
         Uh43Nil -> v1
     }
 }
 
-pub fn method495(v0: Uh29, v1: Uh29) -> Uh29 {
+pub fn method496(v0: Uh29, v1: Uh29) -> Uh29 {
     case v0  {
         Uh29Cons(v2, v3) -> {
-            let v4 = method495(v3, v1)
+            let v4 = method496(v3, v1)
             let v6 = atom.create("erlang")
             let v8 = atom.create("is_map")
             let v9 = []
@@ -629,10 +629,10 @@ pub fn method495(v0: Uh29, v1: Uh29) -> Uh29 {
     }
 }
 
-pub fn method496(v0: Uh29, v1: Uh42) -> Uh42 {
+pub fn method497(v0: Uh29, v1: Uh42) -> Uh42 {
     case v0  {
         Uh29Cons(v2, v3) -> {
-            let v4 = method496(v3, v1)
+            let v4 = method497(v3, v1)
             let v5 = ""
             let v6 = erlang_term_coerce(v5)
             let v8 = erlang_term_coerce("path")

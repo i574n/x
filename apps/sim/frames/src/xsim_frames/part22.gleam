@@ -7,9 +7,9 @@ import xsim_frames/part1.{count_of_text_10, erlang_term_apply, erlang_term_coerc
 import xsim_frames/part11.{items_from_300}
 import xsim_frames/part15.{method369, method370}
 import xsim_frames/part17.{method395, method399, method400}
-import xsim_frames/part18.{method408, method409}
+import xsim_frames/part18.{method409, method410}
 import xsim_frames/part2.{delimited_21, method20}
-import xsim_frames/part21.{closure131, closure133, flags_parsed_436, method440, paired_rows_442}
+import xsim_frames/part21.{closure131, closure133, flags_parsed_437, method441, paired_rows_443}
 import xsim_frames/part9.{method257, method258}
 
 pub fn closure130(capt: Nil) -> fn(String) -> Int {
@@ -117,7 +117,7 @@ pub fn closure130(capt: Nil) -> fn(String) -> Int {
         let v97 = closure131(Nil)
         let v98 = closure133(Nil)
         let v99 = ""
-        let v100 = flags_parsed_436(v97, v98, v99, v99, v99, v96)
+        let v100 = flags_parsed_437(v97, v98, v99, v99, v99, v96)
         let v122 =
             case v100  {
                 Us96Ok(v101, v102, v103) -> {
@@ -278,9 +278,9 @@ pub fn closure130(capt: Nil) -> fn(String) -> Int {
                     let v218 = "\n"
                     let v219 = erlang_term_coerce(v217)
                     let v220 = erlang_term_coerce(v99)
-                    let v221 = "Elixir.Spiral.Cells.Document"
+                    let v221 = "Elixir.Spiral.Cells.Domain"
                     let v222 = atom.create(v221)
-                    let v223 = "parse_spi"
+                    let v223 = "parse_spi_doc"
                     let v224 = atom.create(v223)
                     let v225 = []
                     let v226 = [v220, ..v225]
@@ -560,7 +560,7 @@ pub fn closure130(capt: Nil) -> fn(String) -> Int {
                     let v501 = [v497, ..v500]
                     let v502 = erlang_term_apply(v498, v499, v501)
                     let v504 = items_from_300(v502, Uh29Nil)
-                    let v506 = method440(v504, Uh3Nil)
+                    let v506 = method441(v504, Uh3Nil)
                     let v507 = erlang_term_coerce(v217)
                     let v508 = erlang_term_coerce(v99)
                     let v509 = atom.create(v221)
@@ -728,7 +728,7 @@ pub fn closure130(capt: Nil) -> fn(String) -> Int {
                     let v668 = [v664, ..v667]
                     let v669 = erlang_term_apply(v665, v666, v668)
                     let v671 = items_from_300(v669, Uh29Nil)
-                    let v673 = method440(v671, Uh3Nil)
+                    let v673 = method441(v671, Uh3Nil)
                     let v674 = erlang_term_coerce(v217)
                     let v675 = erlang_term_coerce(v99)
                     let v676 = atom.create(v221)
@@ -847,7 +847,7 @@ pub fn closure130(capt: Nil) -> fn(String) -> Int {
                         }
                     let v759 = { v755 } <> { v758 }
                     let v760 = { v735 } <> { v759 }
-                    let v761 = paired_rows_442(v506, v673)
+                    let v761 = paired_rows_443(v506, v673)
                     let v762 = Uh3Cons(v760, v761)
                     delimited_21(v218, v762)
                 }
@@ -867,8 +867,8 @@ pub fn closure130(capt: Nil) -> fn(String) -> Int {
                     split_list_2("\n", v767)
                 }
             }
-        let v782 = method408()
-        let v783 = method409(v782, v781)
+        let v782 = method409()
+        let v783 = method410(v782, v781)
         case v783 {
             True -> 1
             False -> 0

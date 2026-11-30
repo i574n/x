@@ -1,21 +1,21 @@
 import gleam/erlang/atom
 import gleam/string
-import xsim_frames/types.{type Uh3, type Uh13, type Uh37, type Uh36, type Heap0, type Uh40, type Uh43, type Us105, type Uh46, type Uh45, type Uh47, type Us107, type Uh48, type Uh49, type Us106, type Uh50, type Us108, type Uh51, Heap0, Uh13Cons, Uh13Nil, Uh29Nil, Uh36Cons, Uh36Nil, Uh37Cons, Uh37Nil, Uh3Cons, Uh3Nil, Uh40Cons, Uh40Nil, Uh41Nil, Uh42Nil, Uh43Cons, Uh43Nil, Uh44ShownPost, Uh45AutoLink, Uh45Code, Uh45Image, Uh45Link, Uh45LinkedImage, Uh45Strong, Uh45Text, Uh46Cons, Uh46Nil, Uh47Cons, Uh47Nil, Uh48Cons, Uh48Nil, Uh49Cons, Uh49Nil, Uh50Cons, Uh50Nil, Uh51Cons, Uh51Nil, Us101Original, Us101QuoteOf, Us101ReplyTo, Us101RepostOf, Us105H1, Us105H2, Us105H3, Us105H4, Us105H5, Us105H6, Us106Bullets, Us106CodeBlock, Us106Heading, Us106Numbered, Us106Paragraph, Us106Rule, Us106Table, Us107AlignCenter, Us107AlignLeft, Us107AlignNone, Us107AlignRight, Us108Markup, Us3None, Us3Some}
+import xsim_frames/types.{type Uh3, type Uh13, type Uh37, type Uh36, type Heap0, type Uh40, type Uh43, type Us105, type Uh46, type Uh45, type Uh47, type Us107, type Uh48, type Uh49, type Us108, type Uh51, Heap0, Uh13Cons, Uh13Nil, Uh29Nil, Uh36Cons, Uh36Nil, Uh37Cons, Uh37Nil, Uh3Cons, Uh3Nil, Uh40Cons, Uh40Nil, Uh41Nil, Uh42Nil, Uh43Cons, Uh43Nil, Uh44ShownPost, Uh45AutoLink, Uh45Code, Uh45Image, Uh45Link, Uh45LinkedImage, Uh45Strong, Uh45Text, Uh46Cons, Uh46Nil, Uh47Cons, Uh47Nil, Uh48Cons, Uh48Nil, Uh49Cons, Uh49Nil, Uh51Cons, Uh51Nil, Us101Original, Us101QuoteOf, Us101ReplyTo, Us101RepostOf, Us105H1, Us105H2, Us105H3, Us105H4, Us105H5, Us105H6, Us107AlignCenter, Us107AlignLeft, Us107AlignNone, Us107AlignRight, Us108Markup, Us3None, Us3Some}
 import xsim_frames/part1.{count_of_text_10, erlang_term_apply, erlang_term_coerce, spiral_array_from_list, spiral_array_get, spiral_string_index, spiral_string_length, spiral_string_slice, spiral_wrap_signed}
 import xsim_frames/part11.{items_from_300}
-import xsim_frames/part25.{method476}
-import xsim_frames/part26.{merged_from_478, method492, method493, method495, method496}
+import xsim_frames/part25.{method477}
+import xsim_frames/part26.{merged_from_479, method493, method494, method496, method497}
 
-pub fn method494(v0: Uh43, v1: Uh40) -> Uh40 {
+pub fn method495(v0: Uh43, v1: Uh40) -> Uh40 {
     case v0  {
         Uh43Cons(v2, v3, v4) -> {
-            let v5 = method494(v4, v1)
-            let #(v340, v341, v342, v343, v344, v345, v346) =
+            let v5 = method495(v4, v1)
+            let #(v377, v378, v379, v380, v381, v382, v383, v384) =
                 case v3  {
                     Uh44ShownPost(v6) -> {
                         let v7 = ""
                         let v8 = erlang_term_coerce(v7)
-                        let v10 = erlang_term_coerce("id")
+                        let v10 = erlang_term_coerce("kind")
                         let v11 = erlang_term_coerce(v8)
                         let v12 = "maps"
                         let v13 = atom.create(v12)
@@ -27,151 +27,91 @@ pub fn method494(v0: Uh43, v1: Uh40) -> Uh40 {
                         let v19 = [v10, ..v18]
                         let v20 = erlang_term_apply(v13, v15, v19)
                         let v21 = erlang_term_coerce(v20)
-                        let v22 = "erlang"
-                        let v23 = atom.create(v22)
-                        let v24 = "is_binary"
-                        let v25 = atom.create(v24)
-                        let v26 = []
-                        let v27 = [v21, ..v26]
-                        let v28 = erlang_term_apply(v23, v25, v27)
-                        let v29 = erlang_term_coerce(v28)
-                        let v38 =
-                            case v29 {
+                        let v22 = erlang_term_coerce(v21)
+                        let v23 = v22 == "retweet"
+                        let v106 =
+                            case v23 {
                                 True -> {
-                                    erlang_term_coerce(v21)
+                                    let v24 = erlang_term_coerce(v7)
+                                    let v26 = erlang_term_coerce("retweet_author")
+                                    let v27 = erlang_term_coerce(v24)
+                                    let v28 = atom.create(v12)
+                                    let v29 = atom.create(v14)
+                                    let v30 = []
+                                    let v31 = [v27, ..v30]
+                                    let v32 = [v6, ..v31]
+                                    let v33 = [v26, ..v32]
+                                    let v34 = erlang_term_apply(v28, v29, v33)
+                                    let v35 = erlang_term_coerce(v34)
+                                    let v36 = erlang_term_coerce(v35)
+                                    Us101RepostOf(v36)
                                 }
                                 False -> {
-                                    let v31 = atom.create(v22)
-                                    let v33 = atom.create("integer_to_binary")
-                                    let v34 = []
-                                    let v35 = [v21, ..v34]
-                                    let v36 = erlang_term_apply(v31, v33, v35)
-                                    erlang_term_coerce(v36)
-                                }
-                            }
-                        let v39 = erlang_term_coerce(v7)
-                        let v41 = erlang_term_coerce("created_at")
-                        let v42 = erlang_term_coerce(v39)
-                        let v43 = atom.create(v12)
-                        let v44 = atom.create(v14)
-                        let v45 = []
-                        let v46 = [v42, ..v45]
-                        let v47 = [v6, ..v46]
-                        let v48 = [v41, ..v47]
-                        let v49 = erlang_term_apply(v43, v44, v48)
-                        let v50 = erlang_term_coerce(v49)
-                        let v51 = erlang_term_coerce(v50)
-                        let v52 = erlang_term_coerce(v7)
-                        let v53 = "text"
-                        let v54 = erlang_term_coerce(v53)
-                        let v55 = erlang_term_coerce(v52)
-                        let v56 = atom.create(v12)
-                        let v57 = atom.create(v14)
-                        let v58 = []
-                        let v59 = [v55, ..v58]
-                        let v60 = [v6, ..v59]
-                        let v61 = [v54, ..v60]
-                        let v62 = erlang_term_apply(v56, v57, v61)
-                        let v63 = erlang_term_coerce(v62)
-                        let v64 = erlang_term_coerce(v63)
-                        let v65 = "0"
-                        let v68 = Heap0(l0: v38, l1: v2, l2: v51, l3: v64, l4: v65, l5: v65, l6: v65, l7: Uh3Nil, l8: Uh41Nil)
-                        let v69 = erlang_term_coerce(v7)
-                        let v71 = erlang_term_coerce("kind")
-                        let v72 = erlang_term_coerce(v69)
-                        let v73 = atom.create(v12)
-                        let v74 = atom.create(v14)
-                        let v75 = []
-                        let v76 = [v72, ..v75]
-                        let v77 = [v6, ..v76]
-                        let v78 = [v71, ..v77]
-                        let v79 = erlang_term_apply(v73, v74, v78)
-                        let v80 = erlang_term_coerce(v79)
-                        let v81 = erlang_term_coerce(v80)
-                        let v82 = v81 == "retweet"
-                        let v163 =
-                            case v82 {
-                                True -> {
-                                    let v83 = erlang_term_coerce(v7)
-                                    let v85 = erlang_term_coerce("retweet_author")
-                                    let v86 = erlang_term_coerce(v83)
-                                    let v87 = atom.create(v12)
-                                    let v88 = atom.create(v14)
-                                    let v89 = []
-                                    let v90 = [v86, ..v89]
-                                    let v91 = [v6, ..v90]
-                                    let v92 = [v85, ..v91]
-                                    let v93 = erlang_term_apply(v87, v88, v92)
-                                    let v94 = erlang_term_coerce(v93)
-                                    let v95 = erlang_term_coerce(v94)
-                                    Us101RepostOf(v95)
-                                }
-                                False -> {
-                                    let v97 = v81 == "reply"
-                                    case v97 {
+                                    let v38 = v22 == "reply"
+                                    case v38 {
                                         True -> {
-                                            let v98 = erlang_term_coerce(v7)
-                                            let v100 = erlang_term_coerce("reply_to_user")
-                                            let v101 = erlang_term_coerce(v98)
-                                            let v102 = atom.create(v12)
-                                            let v103 = atom.create(v14)
-                                            let v104 = []
-                                            let v105 = [v101, ..v104]
-                                            let v106 = [v6, ..v105]
-                                            let v107 = [v100, ..v106]
-                                            let v108 = erlang_term_apply(v102, v103, v107)
-                                            let v109 = erlang_term_coerce(v108)
-                                            let v110 = erlang_term_coerce(v109)
-                                            Us101ReplyTo(v110)
+                                            let v39 = erlang_term_coerce(v7)
+                                            let v41 = erlang_term_coerce("reply_to_user")
+                                            let v42 = erlang_term_coerce(v39)
+                                            let v43 = atom.create(v12)
+                                            let v44 = atom.create(v14)
+                                            let v45 = []
+                                            let v46 = [v42, ..v45]
+                                            let v47 = [v6, ..v46]
+                                            let v48 = [v41, ..v47]
+                                            let v49 = erlang_term_apply(v43, v44, v48)
+                                            let v50 = erlang_term_coerce(v49)
+                                            let v51 = erlang_term_coerce(v50)
+                                            Us101ReplyTo(v51)
                                         }
                                         False -> {
-                                            let v112 = v81 == "quote"
-                                            case v112 {
+                                            let v53 = v22 == "quote"
+                                            case v53 {
                                                 True -> {
-                                                    let v113 = erlang_term_coerce(v7)
-                                                    let v115 = erlang_term_coerce("quote")
-                                                    let v116 = erlang_term_coerce(v113)
-                                                    let v117 = atom.create(v12)
-                                                    let v118 = atom.create(v14)
-                                                    let v119 = []
-                                                    let v120 = [v116, ..v119]
-                                                    let v121 = [v6, ..v120]
-                                                    let v122 = [v115, ..v121]
-                                                    let v123 = erlang_term_apply(v117, v118, v122)
-                                                    let v124 = erlang_term_coerce(v123)
-                                                    let v125 = atom.create(v22)
-                                                    let v127 = atom.create("is_map")
-                                                    let v128 = []
-                                                    let v129 = [v124, ..v128]
-                                                    let v130 = erlang_term_apply(v125, v127, v129)
-                                                    let v131 = erlang_term_coerce(v130)
-                                                    case v131 {
+                                                    let v54 = erlang_term_coerce(v7)
+                                                    let v56 = erlang_term_coerce("quote")
+                                                    let v57 = erlang_term_coerce(v54)
+                                                    let v58 = atom.create(v12)
+                                                    let v59 = atom.create(v14)
+                                                    let v60 = []
+                                                    let v61 = [v57, ..v60]
+                                                    let v62 = [v6, ..v61]
+                                                    let v63 = [v56, ..v62]
+                                                    let v64 = erlang_term_apply(v58, v59, v63)
+                                                    let v65 = erlang_term_coerce(v64)
+                                                    let v67 = atom.create("erlang")
+                                                    let v69 = atom.create("is_map")
+                                                    let v70 = []
+                                                    let v71 = [v65, ..v70]
+                                                    let v72 = erlang_term_apply(v67, v69, v71)
+                                                    let v73 = erlang_term_coerce(v72)
+                                                    case v73 {
                                                         True -> {
-                                                            let v132 = erlang_term_coerce(v7)
-                                                            let v134 = erlang_term_coerce("author")
-                                                            let v135 = erlang_term_coerce(v132)
-                                                            let v136 = atom.create(v12)
-                                                            let v137 = atom.create(v14)
-                                                            let v138 = []
-                                                            let v139 = [v135, ..v138]
-                                                            let v140 = [v124, ..v139]
-                                                            let v141 = [v134, ..v140]
-                                                            let v142 = erlang_term_apply(v136, v137, v141)
-                                                            let v143 = erlang_term_coerce(v142)
-                                                            let v144 = erlang_term_coerce(v143)
-                                                            let v145 = erlang_term_coerce(v7)
-                                                            let v146 = erlang_term_coerce(v53)
-                                                            let v147 = erlang_term_coerce(v145)
-                                                            let v148 = atom.create(v12)
-                                                            let v149 = atom.create(v14)
-                                                            let v150 = []
-                                                            let v151 = [v147, ..v150]
-                                                            let v152 = [v124, ..v151]
-                                                            let v153 = [v146, ..v152]
-                                                            let v154 = erlang_term_apply(v148, v149, v153)
-                                                            let v155 = erlang_term_coerce(v154)
-                                                            let v156 = erlang_term_coerce(v155)
-                                                            Us101QuoteOf(v144, v156)
+                                                            let v74 = erlang_term_coerce(v7)
+                                                            let v76 = erlang_term_coerce("author")
+                                                            let v77 = erlang_term_coerce(v74)
+                                                            let v78 = atom.create(v12)
+                                                            let v79 = atom.create(v14)
+                                                            let v80 = []
+                                                            let v81 = [v77, ..v80]
+                                                            let v82 = [v65, ..v81]
+                                                            let v83 = [v76, ..v82]
+                                                            let v84 = erlang_term_apply(v78, v79, v83)
+                                                            let v85 = erlang_term_coerce(v84)
+                                                            let v86 = erlang_term_coerce(v85)
+                                                            let v87 = erlang_term_coerce(v7)
+                                                            let v89 = erlang_term_coerce("text")
+                                                            let v90 = erlang_term_coerce(v87)
+                                                            let v91 = atom.create(v12)
+                                                            let v92 = atom.create(v14)
+                                                            let v93 = []
+                                                            let v94 = [v90, ..v93]
+                                                            let v95 = [v65, ..v94]
+                                                            let v96 = [v89, ..v95]
+                                                            let v97 = erlang_term_apply(v91, v92, v96)
+                                                            let v98 = erlang_term_coerce(v97)
+                                                            let v99 = erlang_term_coerce(v98)
+                                                            Us101QuoteOf(v86, v99)
                                                         }
                                                         False -> Us101QuoteOf(v7, v7)
                                                     }
@@ -182,31 +122,121 @@ pub fn method494(v0: Uh43, v1: Uh40) -> Uh40 {
                                     }
                                 }
                             }
-                        let v164 = []
-                        let v165 = erlang_term_coerce(v164)
-                        let v166 = "media"
-                        let v167 = erlang_term_coerce(v166)
-                        let v168 = erlang_term_coerce(v165)
-                        let v169 = atom.create(v12)
-                        let v170 = atom.create(v14)
-                        let v171 = []
-                        let v172 = [v168, ..v171]
-                        let v173 = [v6, ..v172]
-                        let v174 = [v167, ..v173]
-                        let v175 = erlang_term_apply(v169, v170, v174)
-                        let v176 = erlang_term_coerce(v175)
-                        let v177 = "lists"
-                        let v178 = atom.create(v177)
-                        let v179 = "reverse"
-                        let v180 = atom.create(v179)
-                        let v181 = []
-                        let v182 = [v176, ..v181]
-                        let v183 = erlang_term_apply(v178, v180, v182)
-                        let v185 = items_from_300(v183, Uh29Nil)
-                        let v187 = method495(v185, Uh29Nil)
-                        let v189 = method496(v187, Uh42Nil)
+                        let v108 =
+                            case v106  {
+                                Us101RepostOf(v107) -> True
+                                _ -> False
+                            }
+                        let v141 =
+                            case v108 {
+                                True -> v7
+                                False -> {
+                                    let v109 = erlang_term_coerce(v7)
+                                    let v111 = erlang_term_coerce("author_id")
+                                    let v112 = erlang_term_coerce(v109)
+                                    let v113 = atom.create(v12)
+                                    let v114 = atom.create(v14)
+                                    let v115 = []
+                                    let v116 = [v112, ..v115]
+                                    let v117 = [v6, ..v116]
+                                    let v118 = [v111, ..v117]
+                                    let v119 = erlang_term_apply(v113, v114, v118)
+                                    let v120 = erlang_term_coerce(v119)
+                                    let v121 = erlang_term_coerce(v120)
+                                    let v122 = v121 != ""
+                                    let v137 =
+                                        case v122 {
+                                            True -> {
+                                                let v123 = erlang_term_coerce(v7)
+                                                let v125 = erlang_term_coerce("author_avatar")
+                                                let v126 = erlang_term_coerce(v123)
+                                                let v127 = atom.create(v12)
+                                                let v128 = atom.create(v14)
+                                                let v129 = []
+                                                let v130 = [v126, ..v129]
+                                                let v131 = [v6, ..v130]
+                                                let v132 = [v125, ..v131]
+                                                let v133 = erlang_term_apply(v127, v128, v132)
+                                                let v134 = erlang_term_coerce(v133)
+                                                let v135 = erlang_term_coerce(v134)
+                                                v135 != ""
+                                            }
+                                            False -> False
+                                        }
+                                    case v137 {
+                                        True -> {
+                                            let v138 = { "/media/avatars/" } <> { v121 }
+                                            let v139 = { v138 } <> { ".jpg" }
+                                            v139
+                                        }
+                                        False -> v7
+                                    }
+                                }
+                            }
+                        let v142 = erlang_term_coerce(v7)
+                        let v144 = erlang_term_coerce("favorite_count")
+                        let v145 = erlang_term_coerce(v142)
+                        let v146 = atom.create(v12)
+                        let v147 = atom.create(v14)
+                        let v148 = []
+                        let v149 = [v145, ..v148]
+                        let v150 = [v6, ..v149]
+                        let v151 = [v144, ..v150]
+                        let v152 = erlang_term_apply(v146, v147, v151)
+                        let v153 = erlang_term_coerce(v152)
+                        let v154 = "erlang"
+                        let v155 = atom.create(v154)
+                        let v156 = "is_binary"
+                        let v157 = atom.create(v156)
+                        let v158 = []
+                        let v159 = [v153, ..v158]
+                        let v160 = erlang_term_apply(v155, v157, v159)
+                        let v161 = erlang_term_coerce(v160)
+                        let v169 =
+                            case v161 {
+                                True -> True
+                                False -> {
+                                    let v162 = atom.create(v154)
+                                    let v164 = atom.create("is_integer")
+                                    let v165 = []
+                                    let v166 = [v153, ..v165]
+                                    let v167 = erlang_term_apply(v162, v164, v166)
+                                    erlang_term_coerce(v167)
+                                }
+                            }
+                        let v189 =
+                            case v169 {
+                                True -> {
+                                    let v170 = atom.create(v154)
+                                    let v171 = atom.create(v156)
+                                    let v172 = []
+                                    let v173 = [v153, ..v172]
+                                    let v174 = erlang_term_apply(v170, v171, v173)
+                                    let v175 = erlang_term_coerce(v174)
+                                    let v184 =
+                                        case v175 {
+                                            True -> {
+                                                erlang_term_coerce(v153)
+                                            }
+                                            False -> {
+                                                let v177 = atom.create(v154)
+                                                let v179 = atom.create("integer_to_binary")
+                                                let v180 = []
+                                                let v181 = [v153, ..v180]
+                                                let v182 = erlang_term_apply(v177, v179, v181)
+                                                erlang_term_coerce(v182)
+                                            }
+                                        }
+                                    let v185 = count_of_text_10(v184)
+                                    case v185  {
+                                        Us3None -> 0
+                                        Us3Some(v186) -> v186
+                                    }
+                                }
+                                False -> 0
+                            }
                         let v190 = erlang_term_coerce(v7)
-                        let v192 = erlang_term_coerce("quote")
+                        let v192 = erlang_term_coerce("conversation_count")
                         let v193 = erlang_term_coerce(v190)
                         let v194 = atom.create(v12)
                         let v195 = atom.create(v14)
@@ -216,235 +246,255 @@ pub fn method494(v0: Uh43, v1: Uh40) -> Uh40 {
                         let v199 = [v192, ..v198]
                         let v200 = erlang_term_apply(v194, v195, v199)
                         let v201 = erlang_term_coerce(v200)
-                        let v202 = atom.create(v22)
-                        let v204 = atom.create("is_map")
-                        let v205 = []
-                        let v206 = [v201, ..v205]
-                        let v207 = erlang_term_apply(v202, v204, v206)
-                        let v208 = erlang_term_coerce(v207)
-                        let v209 = v208 == False
-                        let v234 =
-                            case v209 {
-                                True -> Uh42Nil
-                                False -> {
-                                    let v211 = []
-                                    let v212 = erlang_term_coerce(v211)
-                                    let v213 = erlang_term_coerce(v166)
-                                    let v214 = erlang_term_coerce(v212)
-                                    let v215 = atom.create(v12)
-                                    let v216 = atom.create(v14)
-                                    let v217 = []
-                                    let v218 = [v214, ..v217]
-                                    let v219 = [v201, ..v218]
-                                    let v220 = [v213, ..v219]
-                                    let v221 = erlang_term_apply(v215, v216, v220)
-                                    let v222 = erlang_term_coerce(v221)
-                                    let v223 = atom.create(v177)
-                                    let v224 = atom.create(v179)
-                                    let v225 = []
-                                    let v226 = [v222, ..v225]
-                                    let v227 = erlang_term_apply(v223, v224, v226)
-                                    let v229 = items_from_300(v227, Uh29Nil)
-                                    let v231 = method495(v229, Uh29Nil)
-                                    method496(v231, Uh42Nil)
-                                }
-                            }
-                        let v235 = erlang_term_coerce(v7)
-                        let v237 = erlang_term_coerce("favorite_count")
-                        let v238 = erlang_term_coerce(v235)
-                        let v239 = atom.create(v12)
-                        let v240 = atom.create(v14)
-                        let v241 = []
-                        let v242 = [v238, ..v241]
-                        let v243 = [v6, ..v242]
-                        let v244 = [v237, ..v243]
-                        let v245 = erlang_term_apply(v239, v240, v244)
-                        let v246 = erlang_term_coerce(v245)
-                        let v247 = atom.create(v22)
-                        let v248 = atom.create(v24)
-                        let v249 = []
-                        let v250 = [v246, ..v249]
-                        let v251 = erlang_term_apply(v247, v248, v250)
-                        let v252 = erlang_term_coerce(v251)
-                        let v260 =
-                            case v252 {
+                        let v202 = atom.create(v154)
+                        let v203 = atom.create(v156)
+                        let v204 = []
+                        let v205 = [v201, ..v204]
+                        let v206 = erlang_term_apply(v202, v203, v205)
+                        let v207 = erlang_term_coerce(v206)
+                        let v215 =
+                            case v207 {
                                 True -> True
                                 False -> {
-                                    let v253 = atom.create(v22)
-                                    let v255 = atom.create("is_integer")
-                                    let v256 = []
-                                    let v257 = [v246, ..v256]
-                                    let v258 = erlang_term_apply(v253, v255, v257)
-                                    erlang_term_coerce(v258)
+                                    let v208 = atom.create(v154)
+                                    let v210 = atom.create("is_integer")
+                                    let v211 = []
+                                    let v212 = [v201, ..v211]
+                                    let v213 = erlang_term_apply(v208, v210, v212)
+                                    erlang_term_coerce(v213)
                                 }
                             }
-                        let v280 =
-                            case v260 {
+                        let v235 =
+                            case v215 {
                                 True -> {
-                                    let v261 = atom.create(v22)
-                                    let v262 = atom.create(v24)
-                                    let v263 = []
-                                    let v264 = [v246, ..v263]
-                                    let v265 = erlang_term_apply(v261, v262, v264)
-                                    let v266 = erlang_term_coerce(v265)
-                                    let v275 =
-                                        case v266 {
+                                    let v216 = atom.create(v154)
+                                    let v217 = atom.create(v156)
+                                    let v218 = []
+                                    let v219 = [v201, ..v218]
+                                    let v220 = erlang_term_apply(v216, v217, v219)
+                                    let v221 = erlang_term_coerce(v220)
+                                    let v230 =
+                                        case v221 {
                                             True -> {
-                                                erlang_term_coerce(v246)
+                                                erlang_term_coerce(v201)
                                             }
                                             False -> {
-                                                let v268 = atom.create(v22)
-                                                let v270 = atom.create("integer_to_binary")
-                                                let v271 = []
-                                                let v272 = [v246, ..v271]
-                                                let v273 = erlang_term_apply(v268, v270, v272)
-                                                erlang_term_coerce(v273)
+                                                let v223 = atom.create(v154)
+                                                let v225 = atom.create("integer_to_binary")
+                                                let v226 = []
+                                                let v227 = [v201, ..v226]
+                                                let v228 = erlang_term_apply(v223, v225, v227)
+                                                erlang_term_coerce(v228)
                                             }
                                         }
-                                    let v276 = count_of_text_10(v275)
-                                    case v276  {
+                                    let v231 = count_of_text_10(v230)
+                                    case v231  {
                                         Us3None -> 0
-                                        Us3Some(v277) -> v277
+                                        Us3Some(v232) -> v232
                                     }
                                 }
                                 False -> 0
                             }
-                        let v281 = erlang_term_coerce(v7)
-                        let v283 = erlang_term_coerce("conversation_count")
-                        let v284 = erlang_term_coerce(v281)
-                        let v285 = atom.create(v12)
-                        let v286 = atom.create(v14)
-                        let v287 = []
-                        let v288 = [v284, ..v287]
-                        let v289 = [v6, ..v288]
-                        let v290 = [v283, ..v289]
-                        let v291 = erlang_term_apply(v285, v286, v290)
-                        let v292 = erlang_term_coerce(v291)
-                        let v293 = atom.create(v22)
-                        let v294 = atom.create(v24)
+                        let v236 = erlang_term_coerce(v7)
+                        let v238 = erlang_term_coerce("lang")
+                        let v239 = erlang_term_coerce(v236)
+                        let v240 = atom.create(v12)
+                        let v241 = atom.create(v14)
+                        let v242 = []
+                        let v243 = [v239, ..v242]
+                        let v244 = [v6, ..v243]
+                        let v245 = [v238, ..v244]
+                        let v246 = erlang_term_apply(v240, v241, v245)
+                        let v247 = erlang_term_coerce(v246)
+                        let v248 = erlang_term_coerce(v247)
+                        let v249 = erlang_term_coerce(v7)
+                        let v251 = erlang_term_coerce("id")
+                        let v252 = erlang_term_coerce(v249)
+                        let v253 = atom.create(v12)
+                        let v254 = atom.create(v14)
+                        let v255 = []
+                        let v256 = [v252, ..v255]
+                        let v257 = [v6, ..v256]
+                        let v258 = [v251, ..v257]
+                        let v259 = erlang_term_apply(v253, v254, v258)
+                        let v260 = erlang_term_coerce(v259)
+                        let v261 = atom.create(v154)
+                        let v262 = atom.create(v156)
+                        let v263 = []
+                        let v264 = [v260, ..v263]
+                        let v265 = erlang_term_apply(v261, v262, v264)
+                        let v266 = erlang_term_coerce(v265)
+                        let v275 =
+                            case v266 {
+                                True -> {
+                                    erlang_term_coerce(v260)
+                                }
+                                False -> {
+                                    let v268 = atom.create(v154)
+                                    let v270 = atom.create("integer_to_binary")
+                                    let v271 = []
+                                    let v272 = [v260, ..v271]
+                                    let v273 = erlang_term_apply(v268, v270, v272)
+                                    erlang_term_coerce(v273)
+                                }
+                            }
+                        let v276 = erlang_term_coerce(v7)
+                        let v278 = erlang_term_coerce("created_at")
+                        let v279 = erlang_term_coerce(v276)
+                        let v280 = atom.create(v12)
+                        let v281 = atom.create(v14)
+                        let v282 = []
+                        let v283 = [v279, ..v282]
+                        let v284 = [v6, ..v283]
+                        let v285 = [v278, ..v284]
+                        let v286 = erlang_term_apply(v280, v281, v285)
+                        let v287 = erlang_term_coerce(v286)
+                        let v288 = erlang_term_coerce(v287)
+                        let v289 = erlang_term_coerce(v7)
+                        let v291 = erlang_term_coerce("text")
+                        let v292 = erlang_term_coerce(v289)
+                        let v293 = atom.create(v12)
+                        let v294 = atom.create(v14)
                         let v295 = []
                         let v296 = [v292, ..v295]
-                        let v297 = erlang_term_apply(v293, v294, v296)
-                        let v298 = erlang_term_coerce(v297)
-                        let v306 =
-                            case v298 {
-                                True -> True
+                        let v297 = [v6, ..v296]
+                        let v298 = [v291, ..v297]
+                        let v299 = erlang_term_apply(v293, v294, v298)
+                        let v300 = erlang_term_coerce(v299)
+                        let v301 = erlang_term_coerce(v300)
+                        let v302 = "0"
+                        let v305 = Heap0(l0: v275, l1: v2, l2: v288, l3: v301, l4: v302, l5: v302, l6: v302, l7: Uh3Nil, l8: Uh41Nil)
+                        let v306 = []
+                        let v307 = erlang_term_coerce(v306)
+                        let v308 = "media"
+                        let v309 = erlang_term_coerce(v308)
+                        let v310 = erlang_term_coerce(v307)
+                        let v311 = atom.create(v12)
+                        let v312 = atom.create(v14)
+                        let v313 = []
+                        let v314 = [v310, ..v313]
+                        let v315 = [v6, ..v314]
+                        let v316 = [v309, ..v315]
+                        let v317 = erlang_term_apply(v311, v312, v316)
+                        let v318 = erlang_term_coerce(v317)
+                        let v319 = "lists"
+                        let v320 = atom.create(v319)
+                        let v321 = "reverse"
+                        let v322 = atom.create(v321)
+                        let v323 = []
+                        let v324 = [v318, ..v323]
+                        let v325 = erlang_term_apply(v320, v322, v324)
+                        let v327 = items_from_300(v325, Uh29Nil)
+                        let v329 = method496(v327, Uh29Nil)
+                        let v331 = method497(v329, Uh42Nil)
+                        let v332 = erlang_term_coerce(v7)
+                        let v334 = erlang_term_coerce("quote")
+                        let v335 = erlang_term_coerce(v332)
+                        let v336 = atom.create(v12)
+                        let v337 = atom.create(v14)
+                        let v338 = []
+                        let v339 = [v335, ..v338]
+                        let v340 = [v6, ..v339]
+                        let v341 = [v334, ..v340]
+                        let v342 = erlang_term_apply(v336, v337, v341)
+                        let v343 = erlang_term_coerce(v342)
+                        let v344 = atom.create(v154)
+                        let v346 = atom.create("is_map")
+                        let v347 = []
+                        let v348 = [v343, ..v347]
+                        let v349 = erlang_term_apply(v344, v346, v348)
+                        let v350 = erlang_term_coerce(v349)
+                        let v351 = v350 == False
+                        let v376 =
+                            case v351 {
+                                True -> Uh42Nil
                                 False -> {
-                                    let v299 = atom.create(v22)
-                                    let v301 = atom.create("is_integer")
-                                    let v302 = []
-                                    let v303 = [v292, ..v302]
-                                    let v304 = erlang_term_apply(v299, v301, v303)
-                                    erlang_term_coerce(v304)
+                                    let v353 = []
+                                    let v354 = erlang_term_coerce(v353)
+                                    let v355 = erlang_term_coerce(v308)
+                                    let v356 = erlang_term_coerce(v354)
+                                    let v357 = atom.create(v12)
+                                    let v358 = atom.create(v14)
+                                    let v359 = []
+                                    let v360 = [v356, ..v359]
+                                    let v361 = [v343, ..v360]
+                                    let v362 = [v355, ..v361]
+                                    let v363 = erlang_term_apply(v357, v358, v362)
+                                    let v364 = erlang_term_coerce(v363)
+                                    let v365 = atom.create(v319)
+                                    let v366 = atom.create(v321)
+                                    let v367 = []
+                                    let v368 = [v364, ..v367]
+                                    let v369 = erlang_term_apply(v365, v366, v368)
+                                    let v371 = items_from_300(v369, Uh29Nil)
+                                    let v373 = method496(v371, Uh29Nil)
+                                    method497(v373, Uh42Nil)
                                 }
                             }
-                        let v326 =
-                            case v306 {
-                                True -> {
-                                    let v307 = atom.create(v22)
-                                    let v308 = atom.create(v24)
-                                    let v309 = []
-                                    let v310 = [v292, ..v309]
-                                    let v311 = erlang_term_apply(v307, v308, v310)
-                                    let v312 = erlang_term_coerce(v311)
-                                    let v321 =
-                                        case v312 {
-                                            True -> {
-                                                erlang_term_coerce(v292)
-                                            }
-                                            False -> {
-                                                let v314 = atom.create(v22)
-                                                let v316 = atom.create("integer_to_binary")
-                                                let v317 = []
-                                                let v318 = [v292, ..v317]
-                                                let v319 = erlang_term_apply(v314, v316, v318)
-                                                erlang_term_coerce(v319)
-                                            }
-                                        }
-                                    let v322 = count_of_text_10(v321)
-                                    case v322  {
-                                        Us3None -> 0
-                                        Us3Some(v323) -> v323
-                                    }
-                                }
-                                False -> 0
-                            }
-                        let v327 = erlang_term_coerce(v7)
-                        let v329 = erlang_term_coerce("lang")
-                        let v330 = erlang_term_coerce(v327)
-                        let v331 = atom.create(v12)
-                        let v332 = atom.create(v14)
-                        let v333 = []
-                        let v334 = [v330, ..v333]
-                        let v335 = [v6, ..v334]
-                        let v336 = [v329, ..v335]
-                        let v337 = erlang_term_apply(v331, v332, v336)
-                        let v338 = erlang_term_coerce(v337)
-                        let v339 = erlang_term_coerce(v338)
-                        #(v68, v163, v189, v234, v280, v326, v339)
+                        #(v305, v106, v331, v376, v189, v235, v248, v141)
                     }
                 }
-            Uh40Cons(v340, v341, v342, v343, v344, v345, v346, v5)
+            Uh40Cons(v377, v378, v379, v380, v381, v382, v383, v384, v5)
         }
         Uh43Nil -> v1
     }
 }
 
-pub fn length_from_498(v0: Int, v1: Uh37) -> Int {
+pub fn length_from_499(v0: Int, v1: Uh37) -> Int {
     case v1  {
         Uh37Cons(v2, v3, v4) -> {
             let v5 = spiral_wrap_signed(v0 + 1, 32)
-            length_from_498(v5, v4)
+            length_from_499(v5, v4)
         }
         Uh37Nil -> v0
     }
 }
 
-pub fn consumed_497(v0: Uh36, v1: Uh36) -> Uh13 {
+pub fn consumed_498(v0: Uh36, v1: Uh36) -> Uh13 {
     case v0  {
         Uh36Cons(v3, v4) -> {
-            let v6 = length_from_498(0, v3)
+            let v6 = length_from_499(0, v3)
             let v12 =
                 case v1  {
                     Uh36Cons(v8, v9) -> v8
                     Uh36Nil -> Uh37Nil
                 }
-            let v13 = length_from_498(0, v12)
+            let v13 = length_from_499(0, v12)
             let v14 = spiral_wrap_signed(v6 - v13, 32)
             let v19 =
                 case v1  {
                     Uh36Cons(v15, v16) -> v16
                     Uh36Nil -> Uh36Nil
                 }
-            let v20 = consumed_497(v4, v19)
+            let v20 = consumed_498(v4, v19)
             Uh13Cons(v14, v20)
         }
         Uh36Nil -> Uh13Nil
     }
 }
 
-pub fn page_dir_475(v0: String, v1: String, v2: Uh36, _v3: Uh3, v4: Uh13, v5: Int) -> #(Uh40, Uh13) {
+pub fn page_dir_476(v0: String, v1: String, v2: Uh36, _v3: Uh3, v4: Uh13, v5: Int) -> #(Uh40, Uh13) {
     let v6 = v1 == "up"
     let v9 =
         case v6 {
             True -> {
-                method476(v2, Uh36Nil)
+                method477(v2, Uh36Nil)
             }
             False -> v2
         }
-    let #(v10, v11) = merged_from_478(v0, v1, v9, v4, v5)
-    let v13 = method492(v10, Uh43Nil)
-    let v15 = method493(v13, Uh43Nil)
-    let v17 = method494(v15, Uh40Nil)
-    let v18 = consumed_497(v9, v11)
+    let #(v10, v11) = merged_from_479(v0, v1, v9, v4, v5)
+    let v13 = method493(v10, Uh43Nil)
+    let v15 = method494(v13, Uh43Nil)
+    let v17 = method495(v15, Uh40Nil)
+    let v18 = consumed_498(v9, v11)
     #(v17, v18)
 }
 
-pub fn trusted_503(v0: String) -> Us108 {
+pub fn trusted_504(v0: String) -> Us108 {
     Us108Markup(v0)
 }
 
-pub fn entity_512(v0: String) -> String {
+pub fn entity_513(v0: String) -> String {
     let v1 = v0 == "&"
     case v1 {
         True -> {
@@ -480,7 +530,7 @@ pub fn entity_512(v0: String) -> String {
     }
 }
 
-pub fn run_of_510(v0: String, v1: Int, v2: Int) -> String {
+pub fn run_of_511(v0: String, v1: Int, v2: Int) -> String {
     let v3 = v2 <= v1
     case v3 {
         True -> {
@@ -493,15 +543,15 @@ pub fn run_of_510(v0: String, v1: Int, v2: Int) -> String {
     }
 }
 
-pub fn escape_step_511(v0: String, v1: Int, v2: Int, v3: String) -> #(Int, String) {
+pub fn escape_step_512(v0: String, v1: Int, v2: Int, v3: String) -> #(Int, String) {
     let v4 = spiral_string_index(v0, v1)
-    let v5 = entity_512(v4)
+    let v5 = entity_513(v4)
     let v6 = v5 == ""
     case v6 {
         True -> #(v2, v3)
         False -> {
             let v7 = spiral_wrap_signed(v1 + 1, 32)
-            let v8 = run_of_510(v0, v2, v1)
+            let v8 = run_of_511(v0, v2, v1)
             let v9 = { v3 } <> { v8 }
             let v10 = { v9 } <> { v5 }
             #(v7, v10)
@@ -509,49 +559,49 @@ pub fn escape_step_511(v0: String, v1: Int, v2: Int, v3: String) -> #(Int, Strin
     }
 }
 
-pub fn escape_from_509(v0: String, v1: Int, v2: Int, v3: String) -> String {
+pub fn escape_from_510(v0: String, v1: Int, v2: Int, v3: String) -> String {
     let v4 = spiral_string_length(v0)
     let v5 = v1 >= v4
     case v5 {
         True -> {
-            let v6 = run_of_510(v0, v2, v1)
+            let v6 = run_of_511(v0, v2, v1)
             let v7 = { v3 } <> { v6 }
             v7
         }
         False -> {
-            let #(v8, v9) = escape_step_511(v0, v1, v2, v3)
+            let #(v8, v9) = escape_step_512(v0, v1, v2, v3)
             let v10 = spiral_wrap_signed(v1 + 1, 32)
-            escape_from_509(v0, v10, v8, v9)
+            escape_from_510(v0, v10, v8, v9)
         }
     }
 }
 
-pub fn escape_508(v0: String) -> Us108 {
-    let v4 = escape_from_509(v0, 0, 0, "")
+pub fn escape_509(v0: String) -> Us108 {
+    let v4 = escape_from_510(v0, 0, 0, "")
     Us108Markup(v4)
 }
 
-pub fn markup_text_517(v0: Us108) -> String {
+pub fn markup_text_518(v0: Us108) -> String {
     case v0  {
         Us108Markup(v1) -> v1
     }
 }
 
-pub fn attribute_516(v0: String, v1: String) -> String {
+pub fn attribute_517(v0: String, v1: String) -> String {
     let v2 = { " " } <> { v1 }
     let v3 = { v2 } <> { "=\"" }
-    let v4 = escape_508(v0)
-    let v5 = markup_text_517(v4)
+    let v4 = escape_509(v0)
+    let v5 = markup_text_518(v4)
     let v6 = { v3 } <> { v5 }
     let v7 = { v6 } <> { "\"" }
     v7
 }
 
-pub fn attributes_515(v0: Uh51) -> String {
+pub fn attributes_516(v0: Uh51) -> String {
     case v0  {
         Uh51Cons(v1, v2, v3) -> {
-            let v4 = attribute_516(v2, v1)
-            let v5 = attributes_515(v3)
+            let v4 = attribute_517(v2, v1)
+            let v5 = attributes_516(v3)
             let v6 = { v4 } <> { v5 }
             v6
         }
@@ -561,12 +611,12 @@ pub fn attributes_515(v0: Uh51) -> String {
     }
 }
 
-pub fn element_514(v0: String, v1: Uh51, v2: Us108) -> Us108 {
+pub fn element_515(v0: String, v1: Uh51, v2: Us108) -> Us108 {
     let v3 = { "<" } <> { v0 }
-    let v4 = attributes_515(v1)
+    let v4 = attributes_516(v1)
     let v5 = { v3 } <> { v4 }
     let v6 = { v5 } <> { ">" }
-    let v7 = markup_text_517(v2)
+    let v7 = markup_text_518(v2)
     let v8 = { v6 } <> { v7 }
     let v9 = { v8 } <> { "</" }
     let v10 = { v9 } <> { v0 }
@@ -574,213 +624,213 @@ pub fn element_514(v0: String, v1: Uh51, v2: Us108) -> Us108 {
     Us108Markup(v11)
 }
 
-pub fn anchor_513(v0: String, v1: Us108) -> Us108 {
+pub fn anchor_514(v0: String, v1: Us108) -> Us108 {
     let v5 = Uh51Cons("href", v0, Uh51Nil)
-    element_514("a", v5, v1)
+    element_515("a", v5, v1)
 }
 
-pub fn joined_523(v0: Us108, v1: Us108) -> Us108 {
-    let v2 = markup_text_517(v0)
-    let v3 = markup_text_517(v1)
+pub fn joined_524(v0: Us108, v1: Us108) -> Us108 {
+    let v2 = markup_text_518(v0)
+    let v3 = markup_text_518(v1)
     let v4 = { v2 } <> { v3 }
     Us108Markup(v4)
 }
 
-pub fn quoted_522(v0: String) -> Us108 {
+pub fn quoted_523(v0: String) -> Us108 {
     let v1 = "\""
-    let v2 = trusted_503(v1)
-    let v3 = escape_508(v0)
-    let v4 = joined_523(v2, v3)
-    let v5 = trusted_503(v1)
-    joined_523(v4, v5)
+    let v2 = trusted_504(v1)
+    let v3 = escape_509(v0)
+    let v4 = joined_524(v2, v3)
+    let v5 = trusted_504(v1)
+    joined_524(v4, v5)
 }
 
-pub fn image_521(v0: String, v1: String) -> Us108 {
-    let v3 = trusted_503("<img src=")
-    let v4 = quoted_522(v1)
-    let v5 = joined_523(v3, v4)
-    let v7 = trusted_503(" alt=")
-    let v8 = joined_523(v5, v7)
-    let v9 = quoted_522(v0)
-    let v10 = joined_523(v8, v9)
-    let v12 = trusted_503(">")
-    joined_523(v10, v12)
+pub fn image_522(v0: String, v1: String) -> Us108 {
+    let v3 = trusted_504("<img src=")
+    let v4 = quoted_523(v1)
+    let v5 = joined_524(v3, v4)
+    let v7 = trusted_504(" alt=")
+    let v8 = joined_524(v5, v7)
+    let v9 = quoted_523(v0)
+    let v10 = joined_524(v8, v9)
+    let v12 = trusted_504(">")
+    joined_524(v10, v12)
 }
 
-pub fn badge_525(v0: String, v1: String, v2: String) -> Us108 {
-    let v3 = image_521(v2, v1)
-    anchor_513(v0, v3)
+pub fn badge_526(v0: String, v1: String, v2: String) -> Us108 {
+    let v3 = image_522(v2, v1)
+    anchor_514(v0, v3)
 }
 
-pub fn wrap_519(v0: String, v1: Us108) -> Us108 {
-    element_514(v0, Uh51Nil, v1)
+pub fn wrap_520(v0: String, v1: Us108) -> Us108 {
+    element_515(v0, Uh51Nil, v1)
 }
 
-pub fn code_of_518(v0: String) -> Us108 {
-    let v2 = escape_508(v0)
-    wrap_519("code", v2)
+pub fn code_of_519(v0: String) -> Us108 {
+    let v2 = escape_509(v0)
+    wrap_520("code", v2)
 }
 
-pub fn linked_507(v0: String, v1: String) -> Us108 {
-    let v2 = escape_508(v0)
-    anchor_513(v1, v2)
+pub fn linked_508(v0: String, v1: String) -> Us108 {
+    let v2 = escape_509(v0)
+    anchor_514(v1, v2)
 }
 
-pub fn link_html_524(v0: String, v1: String) -> Us108 {
-    linked_507(v1, v0)
+pub fn link_html_525(v0: String, v1: String) -> Us108 {
+    linked_508(v1, v0)
 }
 
-pub fn pic_520(v0: String, v1: String) -> Us108 {
-    image_521(v1, v0)
+pub fn pic_521(v0: String, v1: String) -> Us108 {
+    image_522(v1, v0)
 }
 
-pub fn strong_526(v0: Us108) -> Us108 {
-    wrap_519("strong", v0)
+pub fn strong_527(v0: Us108) -> Us108 {
+    wrap_520("strong", v0)
 }
 
-pub fn inline_by_506(v0: fn(Uh46) -> Us108, v1: Uh45) -> Us108 {
+pub fn inline_by_507(v0: fn(Uh46) -> Us108, v1: Uh45) -> Us108 {
     case v1  {
-        Uh45AutoLink(v15) -> linked_507(v15, v15)
-        Uh45Code(v4) -> code_of_518(v4)
-        Uh45Image(v12, v13) -> pic_520(v13, v12)
-        Uh45Link(v9, v10) -> link_html_524(v10, v9)
-        Uh45LinkedImage(v17, v18, v19) -> badge_525(v19, v18, v17)
+        Uh45AutoLink(v15) -> linked_508(v15, v15)
+        Uh45Code(v4) -> code_of_519(v4)
+        Uh45Image(v12, v13) -> pic_521(v13, v12)
+        Uh45Link(v9, v10) -> link_html_525(v10, v9)
+        Uh45LinkedImage(v17, v18, v19) -> badge_526(v19, v18, v17)
         Uh45Strong(v6) -> {
             let v7 = v0(v6)
-            strong_526(v7)
+            strong_527(v7)
         }
-        Uh45Text(v2) -> escape_508(v2)
+        Uh45Text(v2) -> escape_509(v2)
     }
 }
 
-pub fn inlines_html_505(v0: Uh46) -> Us108 {
+pub fn inlines_html_506(v0: Uh46) -> Us108 {
     case v0  {
         Uh46Cons(v1, v2) -> {
             let v3 = closure152(Nil)
-            let v4 = inline_by_506(v3, v1)
-            let v5 = inlines_html_505(v2)
-            joined_523(v4, v5)
+            let v4 = inline_by_507(v3, v1)
+            let v5 = inlines_html_506(v2)
+            joined_524(v4, v5)
         }
         Uh46Nil -> {
-            trusted_503("")
+            trusted_504("")
         }
     }
 }
 
 pub fn closure152(capt: Nil) -> fn(Uh46) -> Us108 {
     fn (v0) {
-        inlines_html_505(v0)
+        inlines_html_506(v0)
     }
 }
 
-pub fn items_html_504(v0: Uh47) -> Us108 {
+pub fn items_html_505(v0: Uh47) -> Us108 {
     case v0  {
         Uh47Cons(v1, v2) -> {
-            let v4 = trusted_503("<li>")
-            let v5 = inlines_html_505(v1)
-            let v6 = joined_523(v4, v5)
-            let v8 = trusted_503("</li>\n")
-            let v9 = joined_523(v6, v8)
-            let v10 = items_html_504(v2)
-            joined_523(v9, v10)
+            let v4 = trusted_504("<li>")
+            let v5 = inlines_html_506(v1)
+            let v6 = joined_524(v4, v5)
+            let v8 = trusted_504("</li>\n")
+            let v9 = joined_524(v6, v8)
+            let v10 = items_html_505(v2)
+            joined_524(v9, v10)
         }
         Uh47Nil -> {
-            trusted_503("")
+            trusted_504("")
         }
     }
 }
 
-pub fn bullets_html_502(v0: Uh47) -> Us108 {
-    let v2 = trusted_503("<ul>\n")
-    let v3 = items_html_504(v0)
-    let v4 = joined_523(v2, v3)
-    let v6 = trusted_503("</ul>\n")
-    joined_523(v4, v6)
+pub fn bullets_html_503(v0: Uh47) -> Us108 {
+    let v2 = trusted_504("<ul>\n")
+    let v3 = items_html_505(v0)
+    let v4 = joined_524(v2, v3)
+    let v6 = trusted_504("</ul>\n")
+    joined_524(v4, v6)
 }
 
-pub fn code_open_528(v0: String) -> Us108 {
+pub fn code_open_529(v0: String) -> Us108 {
     let v1 = v0 == ""
     case v1 {
         True -> {
-            trusted_503("<pre><code>")
+            trusted_504("<pre><code>")
         }
         False -> {
-            let v5 = trusted_503("<pre><code class=\"language-")
-            let v6 = escape_508(v0)
-            let v7 = joined_523(v5, v6)
-            let v9 = trusted_503("\">")
-            joined_523(v7, v9)
+            let v5 = trusted_504("<pre><code class=\"language-")
+            let v6 = escape_509(v0)
+            let v7 = joined_524(v5, v6)
+            let v9 = trusted_504("\">")
+            joined_524(v7, v9)
         }
     }
 }
 
-pub fn code_html_529(v0: Uh3) -> Us108 {
+pub fn code_html_530(v0: Uh3) -> Us108 {
     case v0  {
         Uh3Cons(v1, v2) -> {
-            let v3 = escape_508(v1)
-            let v5 = trusted_503("\n")
-            let v6 = joined_523(v3, v5)
-            let v7 = code_html_529(v2)
-            joined_523(v6, v7)
+            let v3 = escape_509(v1)
+            let v5 = trusted_504("\n")
+            let v6 = joined_524(v3, v5)
+            let v7 = code_html_530(v2)
+            joined_524(v6, v7)
         }
         Uh3Nil -> {
-            trusted_503("")
+            trusted_504("")
         }
     }
 }
 
-pub fn pre_html_527(v0: String, v1: Uh3) -> Us108 {
-    let v2 = code_open_528(v0)
-    let v3 = code_html_529(v1)
-    let v4 = joined_523(v2, v3)
-    let v6 = trusted_503("</code></pre>\n")
-    joined_523(v4, v6)
+pub fn pre_html_528(v0: String, v1: Uh3) -> Us108 {
+    let v2 = code_open_529(v0)
+    let v3 = code_html_530(v1)
+    let v4 = joined_524(v2, v3)
+    let v6 = trusted_504("</code></pre>\n")
+    joined_524(v4, v6)
 }
 
-pub fn level_tag_531(v0: Us105) -> String {
+pub fn level_tag_532(v0: Us105) -> String {
     let v7 = spiral_array_from_list([ "H1", "H2", "H3", "H4", "H5", "H6" ])
     let v8 = case v0 { Us105H1 -> 0 Us105H2 -> 1 Us105H3 -> 2 Us105H4 -> 3 Us105H5 -> 4 Us105H6 -> 5 }
     let v9 = spiral_array_get(v7, v8)
     v9 |> string.lowercase
 }
 
-pub fn heading_html_530(v0: Uh46, v1: Us105) -> Us108 {
-    let v2 = level_tag_531(v1)
-    let v3 = inlines_html_505(v0)
-    let v4 = wrap_519(v2, v3)
-    let v6 = trusted_503("\n")
-    joined_523(v4, v6)
+pub fn heading_html_531(v0: Uh46, v1: Us105) -> Us108 {
+    let v2 = level_tag_532(v1)
+    let v3 = inlines_html_506(v0)
+    let v4 = wrap_520(v2, v3)
+    let v6 = trusted_504("\n")
+    joined_524(v4, v6)
 }
 
-pub fn digit_535(v0: Int) -> String {
+pub fn digit_536(v0: Int) -> String {
     let v1 = spiral_wrap_signed(v0, 32)
     let v3 = spiral_wrap_signed(v1 + 1, 32)
-    run_of_510("0123456789", v1, v3)
+    run_of_511("0123456789", v1, v3)
 }
 
-pub fn show_i64_534(v0: Int) -> String {
+pub fn show_i64_535(v0: Int) -> String {
     let v1 = v0 < 10
     case v1 {
-        True -> digit_535(v0)
+        True -> digit_536(v0)
         False -> {
             let v3 = v0 / 10
-            let v4 = show_i64_534(v3)
+            let v4 = show_i64_535(v3)
             let v5 = v0 % 10
-            let v6 = digit_535(v5)
+            let v6 = digit_536(v5)
             let v7 = { v4 } <> { v6 }
             v7
         }
     }
 }
 
-pub fn ordered_open_533(v0: Int) -> String {
+pub fn ordered_open_534(v0: Int) -> String {
     let v1 = v0 == 1
     case v1 {
         True -> {
             "<ol>\n"
         }
         False -> {
-            let v3 = show_i64_534(v0)
+            let v3 = show_i64_535(v0)
             let v4 = { "<ol start=\"" } <> { v3 }
             let v5 = { v4 } <> { "\">\n" }
             v5
@@ -788,28 +838,28 @@ pub fn ordered_open_533(v0: Int) -> String {
     }
 }
 
-pub fn numbered_html_532(v0: Uh47, v1: Int) -> Us108 {
-    let v2 = ordered_open_533(v1)
-    let v3 = trusted_503(v2)
-    let v4 = items_html_504(v0)
-    let v5 = joined_523(v3, v4)
-    let v7 = trusted_503("</ol>\n")
-    joined_523(v5, v7)
+pub fn numbered_html_533(v0: Uh47, v1: Int) -> Us108 {
+    let v2 = ordered_open_534(v1)
+    let v3 = trusted_504(v2)
+    let v4 = items_html_505(v0)
+    let v5 = joined_524(v3, v4)
+    let v7 = trusted_504("</ol>\n")
+    joined_524(v5, v7)
 }
 
-pub fn para_html_536(v0: Uh46) -> Us108 {
-    let v2 = trusted_503("<p>")
-    let v3 = inlines_html_505(v0)
-    let v4 = joined_523(v2, v3)
-    let v6 = trusted_503("</p>\n")
-    joined_523(v4, v6)
+pub fn para_html_537(v0: Uh46) -> Us108 {
+    let v2 = trusted_504("<p>")
+    let v3 = inlines_html_506(v0)
+    let v4 = joined_524(v2, v3)
+    let v6 = trusted_504("</p>\n")
+    joined_524(v4, v6)
 }
 
-pub fn hr_537() -> Us108 {
-    trusted_503("<hr>\n")
+pub fn hr_538() -> Us108 {
+    trusted_504("<hr>\n")
 }
 
-pub fn align_head_542(v0: Uh48) -> #(Us107, Uh48) {
+pub fn align_head_543(v0: Uh48) -> #(Us107, Uh48) {
     case v0  {
         Uh48Cons(v1, v2) -> #(v1, v2)
         Uh48Nil -> {
@@ -818,7 +868,7 @@ pub fn align_head_542(v0: Uh48) -> #(Us107, Uh48) {
     }
 }
 
-pub fn align_attr_544(v0: Us107) -> String {
+pub fn align_attr_545(v0: Us107) -> String {
     case v0  {
         Us107AlignCenter -> {
             " style=\"text-align: center\""
@@ -835,92 +885,67 @@ pub fn align_attr_544(v0: Us107) -> String {
     }
 }
 
-pub fn cell_html_543(v0: String, v1: Us107, v2: Uh46) -> Us108 {
+pub fn cell_html_544(v0: String, v1: Us107, v2: Uh46) -> Us108 {
     let v3 = { "<" } <> { v0 }
-    let v4 = align_attr_544(v1)
+    let v4 = align_attr_545(v1)
     let v5 = { v3 } <> { v4 }
     let v6 = { v5 } <> { ">" }
-    let v7 = trusted_503(v6)
-    let v8 = inlines_html_505(v2)
-    let v9 = joined_523(v7, v8)
+    let v7 = trusted_504(v6)
+    let v8 = inlines_html_506(v2)
+    let v9 = joined_524(v7, v8)
     let v10 = { "</" } <> { v0 }
     let v11 = { v10 } <> { ">" }
-    let v12 = trusted_503(v11)
-    joined_523(v9, v12)
+    let v12 = trusted_504(v11)
+    joined_524(v9, v12)
 }
 
-pub fn cells_html_541(v0: String, v1: Uh48, v2: Uh47) -> Us108 {
+pub fn cells_html_542(v0: String, v1: Uh48, v2: Uh47) -> Us108 {
     case v2  {
         Uh47Cons(v5, v6) -> {
-            let #(v7, v8) = align_head_542(v1)
-            let v9 = cell_html_543(v0, v7, v5)
-            let v10 = cells_html_541(v0, v8, v6)
-            joined_523(v9, v10)
+            let #(v7, v8) = align_head_543(v1)
+            let v9 = cell_html_544(v0, v7, v5)
+            let v10 = cells_html_542(v0, v8, v6)
+            joined_524(v9, v10)
         }
         Uh47Nil -> {
-            trusted_503("")
+            trusted_504("")
         }
     }
 }
 
-pub fn row_html_540(v0: String, v1: Uh48, v2: Uh47) -> Us108 {
-    let v4 = trusted_503("<tr>")
-    let v5 = cells_html_541(v0, v1, v2)
-    let v6 = joined_523(v4, v5)
-    let v8 = trusted_503("</tr>\n")
-    joined_523(v6, v8)
+pub fn row_html_541(v0: String, v1: Uh48, v2: Uh47) -> Us108 {
+    let v4 = trusted_504("<tr>")
+    let v5 = cells_html_542(v0, v1, v2)
+    let v6 = joined_524(v4, v5)
+    let v8 = trusted_504("</tr>\n")
+    joined_524(v6, v8)
 }
 
-pub fn rows_html_545(v0: Uh48, v1: Uh49) -> Us108 {
+pub fn rows_html_546(v0: Uh48, v1: Uh49) -> Us108 {
     case v1  {
         Uh49Cons(v2, v3) -> {
-            let v5 = row_html_540("td", v0, v2)
-            let v6 = rows_html_545(v0, v3)
-            joined_523(v5, v6)
+            let v5 = row_html_541("td", v0, v2)
+            let v6 = rows_html_546(v0, v3)
+            joined_524(v5, v6)
         }
         Uh49Nil -> {
-            trusted_503("")
+            trusted_504("")
         }
     }
 }
 
-pub fn table_html_539(v0: Uh48, v1: Uh47, v2: Uh49) -> Us108 {
-    let v4 = trusted_503("<table>\n<thead>\n")
-    let v6 = row_html_540("th", v0, v1)
-    let v7 = joined_523(v4, v6)
-    let v9 = trusted_503("</thead>\n<tbody>\n")
-    let v10 = joined_523(v7, v9)
-    let v11 = rows_html_545(v0, v2)
-    let v12 = joined_523(v10, v11)
-    let v14 = trusted_503("</tbody>\n</table>\n")
-    joined_523(v12, v14)
+pub fn table_html_540(v0: Uh48, v1: Uh47, v2: Uh49) -> Us108 {
+    let v4 = trusted_504("<table>\n<thead>\n")
+    let v6 = row_html_541("th", v0, v1)
+    let v7 = joined_524(v4, v6)
+    let v9 = trusted_504("</thead>\n<tbody>\n")
+    let v10 = joined_524(v7, v9)
+    let v11 = rows_html_546(v0, v2)
+    let v12 = joined_524(v10, v11)
+    let v14 = trusted_504("</tbody>\n</table>\n")
+    joined_524(v12, v14)
 }
 
-pub fn table_of_538(v0: Uh49, v1: Uh47, v2: Uh48) -> Us108 {
-    table_html_539(v2, v1, v0)
-}
-
-pub fn block_html_501(v0: Us106) -> Us108 {
-    case v0  {
-        Us106Bullets(v6) -> bullets_html_502(v6)
-        Us106CodeBlock(v11, v12) -> pre_html_527(v11, v12)
-        Us106Heading(v1, v2) -> heading_html_530(v2, v1)
-        Us106Numbered(v8, v9) -> numbered_html_532(v9, v8)
-        Us106Paragraph(v4) -> para_html_536(v4)
-        Us106Rule -> hr_537()
-        Us106Table(v15, v16, v17) -> table_of_538(v17, v16, v15)
-    }
-}
-
-pub fn blocks_html_500(v0: Uh50) -> Us108 {
-    case v0  {
-        Uh50Cons(v1, v2) -> {
-            let v3 = block_html_501(v1)
-            let v4 = blocks_html_500(v2)
-            joined_523(v3, v4)
-        }
-        Uh50Nil -> {
-            trusted_503("")
-        }
-    }
+pub fn table_of_539(v0: Uh49, v1: Uh47, v2: Uh48) -> Us108 {
+    table_html_540(v2, v1, v0)
 }
